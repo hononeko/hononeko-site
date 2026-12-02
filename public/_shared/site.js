@@ -14,22 +14,28 @@ function announce(message) {
   });
 }
 
-for (const button of document.querySelectorAll("button.copy[data-copy]")) {
+for (const button of document.querySelectorAll("button.copy[data-copy], button.copy[data-copy-text]")) {
   const label = button.textContent;
   let timer;
   button.addEventListener("click", async () => {
-    const source = document.querySelector(button.dataset.copy);
-    if (!source) return;
+    const source = button.dataset.copy ? document.querySelector(button.dataset.copy) : null;
+    const text = button.dataset.copyText ?? source?.textContent.trim();
+    if (!text) return;
     clearTimeout(timer);
     try {
-      await navigator.clipboard.writeText(source.textContent.trim());
+      await navigator.clipboard.writeText(text);
       button.textContent = "Copied";
       button.dataset.copied = "";
-      announce("Command copied to clipboard");
+      announce(button.dataset.copyText ? "Agent setup prompt copied to clipboard" : "Command copied to clipboard");
     } catch {
-      button.textContent = "Press Ctrl+C";
-      getSelection()?.selectAllChildren(source);
-      announce("Command selected. Press Control C to copy");
+      if (source) {
+        button.textContent = "Press Ctrl+C";
+        getSelection()?.selectAllChildren(source);
+        announce("Command selected. Press Control C to copy");
+      } else {
+        window.prompt("Copy this prompt:", text);
+        announce("Copy the prompt from the dialog");
+      }
     }
     timer = setTimeout(() => {
       button.textContent = label;

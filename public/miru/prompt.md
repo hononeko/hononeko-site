@@ -1,0 +1,114 @@
+# Agent Setup Instructions: miru
+
+You are helping the user deploy **miru**, a lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex and Jellyfin (`https://github.com/hononeko/miru`).
+
+When configuring options beyond the basics below (OIDC, PostgreSQL leader election, Ingress/HTTPRoute, NetworkPolicy, Prometheus metrics, Tautulli API, webhooks, or stream guardrails), fetch and consult the official Miru repo docs listed in [References](#references).
+
+## Guardrails
+
+- Always generate strong 32+ character secrets for `AUTH_SESSION_SECRET` (unless `AUTH_MODE=none`) and `MIRU_ENCRYPTION_KEY` (e.g., `openssl rand -base64 48`).
+- **Keep `MIRU_ENCRYPTION_KEY` stable across restarts and upgrades**—rotating it without migration makes previously saved Plex/Jellyfin credentials unreadable.
+- Never commit `.env` files, session secrets, encryption keys, or media server tokens to git.
+- Confirm the user's choices below and target directory or Kubernetes context before creating files or applying changes.
+
+## 1. Gather deployment choices from the user
+
+Check available tooling (`command -v docker kubectl helm openssl || true`) and ask the user:
+
+1. **Deployment target:** **Docker Compose** (single-host / homelab) or **Kubernetes (Helm chart)**.
+2. **Database:**
+   - **SQLite** (default, zero extra services):
+     - On Docker Compose: ask where to store the database—default Docker named volume (`miru-data:/data`, inherits UID/GID `10001` automatically) or a host bind-mount directory (if bind-mounting, `chown 10001:10001 <dir>` first).
+     - On Kubernetes: uses a PVC at `/data` by default (keep `strategy.type: Recreate` or `StatefulSet`).
+   - **PostgreSQL** (`DB_ENGINE=postgres`):
+     - Ask whether they want to **reuse an existing PostgreSQL server** (get host/port/db/user and secret strategy) or **deploy a PostgreSQL container alongside Miru** (documented in `docs/docker-compose.yml` using `postgres:17-alpine`). With PostgreSQL, Miru stores nothing on disk, so the `/data` volume/PVC is omitted.
+     - On Kubernetes with PostgreSQL, ask if they want zero-downtime `RollingUpdate` with `leaderElection.enabled: true`.
+3. **Authentication (`AUTH_MODE`):**
+   - `local` (default) — username/password via first-run Admin setup (or `MIRU_ADMIN_USERNAME` + `MIRU_ADMIN_PASSWORD`, 12+ chars with upper, lower, and digit).
+   - `oidc` (or `local` + `OIDC_ENABLED=true` for both) — requires `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, and `OIDC_REDIRECT_URI` (`<public-url>/api/v1/auth/oidc/callback`); optional `OIDC_ADMIN_GROUPS` / `OIDC_USER_GROUPS`.
+   - `none` — no login (trusted networks / local dev only; `AUTH_SESSION_SECRET` not required).
+4. **Reverse proxy / exposure (optional):** If Miru will sit behind a trusted reverse proxy, Ingress, or Gateway API `HTTPRoute`, set `MIRU_TRUST_PROXY_HEADERS=true` (`server.trustProxyHeaders: true`) and ensure SSE at `/api/v1/streams/events` does not buffer or time out early.
+5. **Tautulli compatibility API (optional):** Ask whether the user uses **Kometa**, **Seerr**, or other tools with a Tautulli integration; if so, enable `ENABLE_TAUTULLI_COMPAT_API=true` (exposes the compatible subset at `/api/v2`; see `docs/tautulli-api.md`).
+
+## 2. Deploy Miru
+
+### Option A: Docker Compose
+
+Fetch the official template (`https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml` for `:1` SemVer tracking, or `https://github.com/hononeko/miru/releases/latest/download/docker-compose.yml` for a version-pinned release) into the user's chosen directory:
+
+```sh
+mkdir -p miru && cd miru
+curl -fsSLO https://github.com/hononeko/miru/releases/latest/download/docker-compose.yml
+```
+
+Create `.env` (permissions `0600`) with generated secrets (plus `POSTGRES_PASSWORD`, `OIDC_CLIENT_SECRET`, etc. as needed):
+
+```sh
+cat > .env <<EOF
+AUTH_SESSION_SECRET=$(openssl rand -base64 48)
+MIRU_ENCRYPTION_KEY=$(openssl rand -base64 48)
+EOF
+chmod 600 .env
+```
+
+Adapt `docker-compose.yml` to the user's answers before starting:
+- **SQLite bind-mount:** replace `miru-data:/data` with `<host-dir>:/data` after running `chown 10001:10001 <host-dir>`.
+- **PostgreSQL (bundled or external):** replace `DB_ENGINE`/`SQLITE_PATH` with `DB_ENGINE=postgres`, `DATABASE_URL=jdbc:postgresql://<host>:5432/<db>`, `DATABASE_USER`, and `DATABASE_PASSWORD`; drop `miru-data`. For a bundled `postgres:17-alpine` service with `depends_on: condition: service_healthy`, follow the commented PostgreSQL section at the bottom of `docs/docker-compose.yml`.
+- **Auth / OIDC:** set `AUTH_MODE` (and `OIDC_*` vars if using OIDC; remove `AUTH_SESSION_SECRET` if `AUTH_MODE=none`).
+- **Tautulli compatibility API:** add `ENABLE_TAUTULLI_COMPAT_API: "true"` if the user wants Kometa / Seerr integration.
+- **Host-network Plex/Jellyfin on Linux:** uncomment `extra_hosts: ["host.docker.internal:host-gateway"]` if connecting to a media server on the Docker host.
+
+Start Miru:
+
+```sh
+docker compose up -d
+```
+
+### Option B: Kubernetes (Helm chart)
+
+Requires Kubernetes 1.26+ and Helm 3.14+. Confirm `kubectl config current-context` first. Fetch `https://github.com/hononeko/miru/blob/main/charts/miru/README.md` for full values (external secrets, PostgreSQL + leader election, Ingress, Gateway API `HTTPRoute`, `NetworkPolicy`, Prometheus/Grafana).
+
+Create the namespace with the `restricted` Pod Security Standard enforced (`--create-namespace` does not add the PSS label):
+
+```sh
+kubectl create namespace miru
+kubectl label namespace miru pod-security.kubernetes.io/enforce=restricted
+```
+
+Install from GHCR (or use `existingSecret` for External Secrets / Sealed Secrets / SOPS, and pass a `values.yaml` for PostgreSQL, OIDC, or Ingress/HTTPRoute):
+
+```sh
+helm install miru oci://ghcr.io/hononeko/charts/miru \
+  --namespace miru \
+  --set auth.sessionSecret="$(openssl rand -base64 48)" \
+  --set security.encryptionKey="$(openssl rand -base64 48)"
+```
+
+## 3. Verify health
+
+- **Docker Compose:**
+  ```sh
+  docker compose ps
+  curl -fsS http://localhost:8080/healthz
+  curl -fsS http://localhost:8080/readyz
+  ```
+- **Kubernetes:**
+  ```sh
+  kubectl -n miru rollout status deployment/miru
+  kubectl -n miru port-forward svc/miru 8080:8080
+  ```
+
+## 4. First-run setup
+
+Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPRoute URL), complete first-run admin setup (if `AUTH_MODE=local`), and connect their **Plex** or **Jellyfin** server from **Admin** (or import existing Tautulli SQLite history from Admin).
+
+## References
+
+- Homepage: https://miru.hononeko.app/
+- Repository & README: https://github.com/hononeko/miru
+- Docker Compose template (SQLite, PostgreSQL, OIDC): https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml
+- Helm chart README: https://github.com/hononeko/miru/blob/main/charts/miru/README.md
+- Environment variables reference: https://github.com/hononeko/miru/blob/main/docs/environment-variables.md
+- Security profile: https://github.com/hononeko/miru/blob/main/docs/security.md
+- Tautulli compatibility API: https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md
+- Webhooks: https://github.com/hononeko/miru/blob/main/docs/webhooks.md

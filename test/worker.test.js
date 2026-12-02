@@ -41,6 +41,13 @@ describe("fetch", () => {
     expect(await res.text()).toBe("sshx page");
   });
 
+  test("serves a tool's agent setup prompt at /prompt.md", async () => {
+    const assets = fakeAssets({ "/sshx/prompt.md": { body: "# sshx" } });
+    const res = await get("https://sshx.hononeko.app/prompt.md", assets);
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe("# sshx");
+  });
+
   test("serves the hub on the apex", async () => {
     const assets = fakeAssets({ "/hub/": { body: "hub page" } });
     expect(await (await get("https://hononeko.app/", assets)).text()).toBe("hub page");
@@ -98,6 +105,15 @@ describe("fetch", () => {
 describe("site layout", () => {
   test("every site and the hub has an index page", () => {
     for (const site of [...SITES, "hub"]) expect(existsSync(`public/${site}/index.html`)).toBe(true);
+  });
+
+  test("every tool has an agent prompt.md and a hero copy button pointing to it", () => {
+    for (const site of SITES) {
+      expect(existsSync(`public/${site}/prompt.md`), site).toBe(true);
+      const html = readFileSync(`public/${site}/index.html`, "utf8");
+      expect(html, site).toContain(`data-copy-text="Fetch and follow the setup instructions for ${site} from https://${site}.hononeko.app/prompt.md"`);
+      expect(html, site).toContain('href="/prompt.md"');
+    }
   });
 
   test("every custom domain in wrangler.jsonc is the apex or a known site", () => {
