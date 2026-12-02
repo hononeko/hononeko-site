@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>hononeko</title>
-  <meta name="description" content="Homelab and everyday tools from hononeko: command-line apps like sshx and doppel, the koshin Renovate orchestrator, the miru media server monitor, container images, and more.">
+  <meta name="description" content="Open-source homelab projects and everyday tools from hononeko: miru media server telemetry, the koshin Renovate orchestrator, and CLI tools like sshx and doppel.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="hononeko">
-  <meta property="og:description" content="Homelab and everyday tools.">
+  <meta property="og:description" content="Open-source homelab projects and everyday tools.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="hononeko">
   <meta property="og:url" content="https://hononeko.app/">
@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=2">
+  <link rel="stylesheet" href="/_shared/theme.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,7 +30,7 @@
     "name": "hononeko",
     "url": "https://hononeko.app/",
     "logo": "https://hononeko.app/_shared/logo.webp",
-    "description": "Homelab and everyday tools: command-line apps, container images and the pieces in between.",
+    "description": "Open-source homelab projects and everyday tools: self-hosted services, container images, and single-binary CLI apps.",
     "sameAs": [
       "https://github.com/hononeko"
     ]
@@ -54,7 +54,7 @@
       <div class="hero-body hub-hero">
         <img class="hub-logo" src="/_shared/logo.webp" alt="The hononeko logo: an orange tabby in front of forested mountains." width="128" height="128">
         <h1 class="app-name">hononeko</h1>
-        <p class="lede">Homelab and everyday tools: command-line apps, container images and the pieces in between. Each one does one job, and leaves your setup the way it found it.</p>
+        <p class="lede">Open-source homelab projects and everyday tools: self-hosted services, container images, and single-binary CLI apps.</p>
       </div>
     </div>
     <div class="ridges" aria-hidden="true"><span class="far"></span><span class="near"></span><span class="front"></span></div>
@@ -67,22 +67,43 @@
           <h2>Projects</h2>
           <p>Self-hosted services and cluster software for homelabs and teams.</p>
         </div>
-        <div class="grid">
-          <article class="card tool">
-            <h3><a href="https://miru.hononeko.app/">miru</a></h3>
-            <ul class="tags"><li>Plex</li><li>Jellyfin</li><li>Kotlin</li></ul>
-            <p>Lightweight media server telemetry, live stream monitor, playback history tracker, and library analytics with a SvelteKit PWA.</p>
-<pre class="term" tabindex="0"><span class="p">$ </span>docker run -p 8080:8080 \
-    ghcr.io/hononeko/miru</pre>
-            <span class="go" aria-hidden="true">miru.hononeko.app →</span>
+        <div class="projects">
+          <article class="card project">
+            <div class="project-copy">
+              <h3><a href="https://miru.hononeko.app/">miru</a></h3>
+              <ul class="tags"><li>Plex</li><li>Jellyfin</li><li>Kotlin</li><li>Docker / K8s</li></ul>
+              <p>Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics with an installable SvelteKit PWA.</p>
+              <div class="project-links">
+                <span class="go" aria-hidden="true">miru.hononeko.app →</span>
+                <a class="sub-link" href="https://github.com/hononeko/miru">GitHub</a>
+              </div>
+            </div>
+            <figure class="project-media">
+              <img src="/_shared/screenshots/miru-web.webp" width="1440" height="1363" loading="lazy" decoding="async" alt="Miru Live Activity desktop dashboard showing active Plex and Jellyfin streams and bandwidth telemetry.">
+            </figure>
           </article>
-          <article class="card tool">
-            <h3><a href="https://koshin.hononeko.app/">koshin</a></h3>
-            <ul class="tags"><li>Renovate</li><li>Kubernetes</li><li>Kotlin</li></ul>
-            <p>Runs Renovate on Kubernetes when webhooks say there's work, starting worker Jobs on demand and none while the queue is empty.</p>
+
+          <article class="card project">
+            <div class="project-copy">
+              <h3><a href="https://koshin.hononeko.app/">koshin</a></h3>
+              <ul class="tags"><li>Renovate</li><li>Kubernetes</li><li>Kotlin</li></ul>
+              <p>Runs Renovate on Kubernetes when webhooks say there's work, starting worker Jobs on demand and none while the queue is empty—no operator or autoscaler needed.</p>
+              <div class="project-links">
+                <span class="go" aria-hidden="true">koshin.hononeko.app →</span>
+                <a class="sub-link" href="https://github.com/hononeko/koshin">GitHub</a>
+              </div>
+            </div>
+            <div class="project-arch">
+              <ol class="flow" aria-label="koshin execution flow">
+                <li><span>Webhook</span></li>
+                <li><span>Proxy</span></li>
+                <li><span>NATS</span></li>
+                <li><span>Job</span></li>
+                <li><span>Scale to 0</span></li>
+              </ol>
 <pre class="term" tabindex="0"><span class="p">$ </span>C=oci://ghcr.io/hononeko/charts
-<span class="p">$ </span>helm install koshin $C/koshin</pre>
-            <span class="go" aria-hidden="true">koshin.hononeko.app →</span>
+<span class="p">$ </span>helm install koshin $C/koshin -n koshin</pre>
+            </div>
           </article>
         </div>
       </div>
@@ -114,16 +135,35 @@
         </div>
       </div>
     </section>
+
+    <section class="pillars-band" aria-label="How hononeko software is built">
+      <div class="wrap">
+        <ul class="pillars">
+          <li>
+            <h3>Open source &amp; self-hostable</h3>
+            <p>MIT and Apache-2.0 licensed, shipped as multi-arch container images, Helm charts, and static binaries on GitHub and GHCR.</p>
+          </li>
+          <li>
+            <h3>Agent-ready setup</h3>
+            <p>Every project and tool publishes a <code>/prompt.md</code> you can copy straight into a coding agent to install or deploy it.</p>
+          </li>
+          <li>
+            <h3>Plain primitives</h3>
+            <p>Standard SSH and Git config, Docker Compose, and vanilla Kubernetes—no proprietary wrappers, telemetry, or lock-in.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
     <div class="wrap">
       <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
       <nav aria-label="Footer">
+        <a href="https://miru.hononeko.app/">miru</a>
+        <a href="https://koshin.hononeko.app/">koshin</a>
         <a href="https://sshx.hononeko.app/">sshx</a>
         <a href="https://doppel.hononeko.app/">doppel</a>
-        <a href="https://koshin.hononeko.app/">koshin</a>
-        <a href="https://miru.hononeko.app/">miru</a>
         <a href="https://github.com/hononeko">GitHub</a>
       </nav>
     </div>
