@@ -69,12 +69,11 @@
       </nav>
 
       <div class="hero-body">
-        <span class="eyebrow">Git accounts per folder</span>
         <h1 class="app-name">doppel</h1>
         <p class="lede">Every repo commits as the right Git account. Repos under <code>~/projects/work</code> commit, push and sign as your work identity; everything else stays personal. You never switch anything by hand.</p>
 
         <div class="install">
-          <code id="install-cmd">go install github.com/hononeko/doppel@latest</code>
+          <code id="install-cmd" tabindex="0">go install github.com/hononeko/doppel@latest</code>
           <button class="copy" type="button" data-copy="#install-cmd">Copy</button>
         </div>
 
@@ -90,7 +89,7 @@
   <main id="main">
     <div class="wrap">
       <figure class="shot">
-        <img src="/_shared/screenshots/doppel.png" width="1024" height="579" alt="The doppel account browser: two accounts on the left, and the default account's identity, keys and signing on the right.">
+        <img src="/_shared/screenshots/doppel.webp" width="1024" height="579" decoding="async" alt="The doppel account browser: two accounts on the left, and the default account's identity, keys and signing on the right.">
       </figure>
     </div>
 
@@ -135,7 +134,7 @@
           <h2>Quick start</h2>
           <p>Linux and macOS. Needs Git 2.34+ and OpenSSH 8.2+; <code>gh</code> is optional, for uploads.</p>
         </div>
-<pre class="term"><span class="p">$ </span>doppel add            <span class="c"># a wizard: identity, hosts, folders, keys, signing</span>
+<pre class="term" tabindex="0"><span class="p">$ </span>doppel add            <span class="c"># a wizard: identity, hosts, folders, keys, signing</span>
 <span class="p">$ </span>doppel                <span class="c"># the account browser</span>
 <span class="p">$ </span>doppel whoami         <span class="c"># which account applies here, and why</span>
 <span class="p">$ </span>doppel test           <span class="c"># log in to each host and sign a test message</span>

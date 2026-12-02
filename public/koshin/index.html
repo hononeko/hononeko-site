@@ -69,12 +69,11 @@
       </nav>
 
       <div class="hero-body">
-        <span class="eyebrow">Renovate orchestrator</span>
         <h1 class="app-name">koshin</h1>
         <p class="lede">Renovate on Kubernetes, run when there's work to do. A proxy coalesces GitHub and GitLab webhooks and starts worker Jobs on demand, so nothing runs while the queue is empty, and no autoscaler is needed.</p>
 
         <div class="install">
-          <code id="install-cmd">helm install koshin oci://ghcr.io/hononeko/charts/koshin -n koshin --create-namespace --set proxy.existingSecret=koshin-proxy --set worker.existingSecret=koshin-worker</code>
+          <code id="install-cmd" tabindex="0">helm install koshin oci://ghcr.io/hononeko/charts/koshin -n koshin --create-namespace --set proxy.existingSecret=koshin-proxy --set worker.existingSecret=koshin-worker</code>
           <button class="copy" type="button" data-copy="#install-cmd">Copy</button>
         </div>
 
@@ -129,7 +128,7 @@
           <h2>Quick start</h2>
           <p>Kubernetes 1.30+, with no operator or autoscaler. The <code>minimal</code> profile runs one NATS and Valkey; <code>ha</code> survives losing a node.</p>
         </div>
-<pre class="term"><span class="p">$ </span>kubectl create namespace koshin
+<pre class="term" tabindex="0"><span class="p">$ </span>kubectl create namespace koshin
 <span class="p">$ </span>kubectl -n koshin create secret generic koshin-proxy \
     --from-literal=GITHUB_WEBHOOK_SECRET=... \
     --from-literal=INTERNAL_TRIGGER_TOKEN="$(openssl rand -hex 24)"

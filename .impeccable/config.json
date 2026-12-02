@@ -1,0 +1,15 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-02T10:45:32.820Z",
+        "reason": "AGENTS.md & user confirmed: Montserrat is pinned as --font-display for headings across hononeko.app"
+      }
+    ]
+  }
+}
