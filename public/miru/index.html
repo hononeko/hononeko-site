@@ -81,7 +81,13 @@
 
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/hononeko/miru">View on GitHub</a>
-          <a class="btn btn-ghost" href="https://github.com/hononeko/miru/blob/main/docs/k8s/README.md">Kubernetes guide</a>
+          <a class="btn btn-ghost" href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md">Kubernetes guide</a>
+        </div>
+
+        <div class="agent-setup">
+          <span class="agent-label">Using an AI agent?</span>
+          <button class="copy btn-agent" type="button" data-copy-text="Fetch and follow the setup instructions for miru from https://miru.hononeko.app/prompt.md">Copy setup prompt</button>
+          <a class="agent-link" href="/prompt.md">Read prompt.md</a>
         </div>
       </div>
     </div>
@@ -237,7 +243,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Quick start</h2>
-          <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex from Admin. For Kubernetes, start from the example Kustomize manifests in <a href="https://github.com/hononeko/miru/blob/main/docs/k8s/README.md"><code>docs/k8s/</code></a>. Every setting is listed in the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
+          <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex or Jellyfin from Admin. For Kubernetes, install the <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md">Helm chart</a> (<code>oci://ghcr.io/hononeko/charts/miru</code>). Every setting is listed in the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
         </div>
 <pre class="term" tabindex="0"><span class="p">$ </span>mkdir miru &amp;&amp; cd miru
 <span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/hononeko/miru/main/docs/docker-compose.yml
