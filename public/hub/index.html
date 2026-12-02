@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css">
+  <link rel="stylesheet" href="/_shared/theme.css?v=2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,6 +45,7 @@
       <nav class="nav" aria-label="Main">
         <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
         <ul>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#tools">Tools</a></li>
           <li><a href="https://github.com/hononeko">GitHub</a></li>
         </ul>
@@ -60,11 +61,38 @@
   </header>
 
   <main id="main">
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <p>Self-hosted services and cluster software for homelabs and teams.</p>
+        </div>
+        <div class="grid">
+          <article class="card tool">
+            <h3><a href="https://miru.hononeko.app/">miru</a></h3>
+            <ul class="tags"><li>Plex</li><li>Jellyfin</li><li>Kotlin</li></ul>
+            <p>Lightweight media server telemetry, live stream monitor, playback history tracker, and library analytics with a SvelteKit PWA.</p>
+<pre class="term" tabindex="0"><span class="p">$ </span>docker run -p 8080:8080 \
+    ghcr.io/hononeko/miru</pre>
+            <span class="go" aria-hidden="true">miru.hononeko.app →</span>
+          </article>
+          <article class="card tool">
+            <h3><a href="https://koshin.hononeko.app/">koshin</a></h3>
+            <ul class="tags"><li>Renovate</li><li>Kubernetes</li><li>Kotlin</li></ul>
+            <p>Runs Renovate on Kubernetes when webhooks say there's work, starting worker Jobs on demand and none while the queue is empty.</p>
+<pre class="term" tabindex="0"><span class="p">$ </span>C=oci://ghcr.io/hononeko/charts
+<span class="p">$ </span>helm install koshin $C/koshin</pre>
+            <span class="go" aria-hidden="true">koshin.hononeko.app →</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="tools">
       <div class="wrap">
         <div class="section-head">
           <h2>Tools</h2>
-          <p>Pick one to see what it does and how to install it.</p>
+          <p>Single-binary command-line apps for everyday workflows.</p>
         </div>
         <div class="grid">
           <article class="card tool">
@@ -82,22 +110,6 @@
 <pre class="term" tabindex="0"><span class="p">$ </span>doppel add work --folder ~/work
 <span class="p">$ </span>doppel whoami</pre>
             <span class="go" aria-hidden="true">doppel.hononeko.app →</span>
-          </article>
-          <article class="card tool">
-            <h3><a href="https://koshin.hononeko.app/">koshin</a></h3>
-            <ul class="tags"><li>Renovate</li><li>Kubernetes</li><li>Kotlin</li></ul>
-            <p>Runs Renovate on Kubernetes when webhooks say there's work, starting worker Jobs on demand and none while the queue is empty.</p>
-<pre class="term" tabindex="0"><span class="p">$ </span>C=oci://ghcr.io/hononeko/charts
-<span class="p">$ </span>helm install koshin $C/koshin</pre>
-            <span class="go" aria-hidden="true">koshin.hononeko.app →</span>
-          </article>
-          <article class="card tool">
-            <h3><a href="https://miru.hononeko.app/">miru</a></h3>
-            <ul class="tags"><li>Plex</li><li>Telemetry</li><li>Kotlin</li></ul>
-            <p>Lightweight media server telemetry, live stream monitor, playback history tracker, and library analytics with a SvelteKit PWA.</p>
-<pre class="term" tabindex="0"><span class="p">$ </span>docker run -p 8080:8080 \
-    ghcr.io/hononeko/miru</pre>
-            <span class="go" aria-hidden="true">miru.hononeko.app →</span>
           </article>
         </div>
       </div>

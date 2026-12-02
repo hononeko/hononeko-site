@@ -128,7 +128,7 @@ describe("site layout", () => {
     for (const page of [...[...SITES, "hub"].map((s) => `public/${s}/index.html`), "public/_shared/404.html"]) {
       const html = readFileSync(page, "utf8");
       for (const [, path] of html.matchAll(/(?:src|href)="(\/_shared\/[^"]+)"/g)) {
-        expect(existsSync(`public${path}`), `${page} → ${path}`).toBe(true);
+        expect(existsSync(`public${path.split("?")[0]}`), `${page} → ${path}`).toBe(true);
       }
     }
   });
