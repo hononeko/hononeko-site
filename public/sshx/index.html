@@ -69,12 +69,11 @@
       </nav>
 
       <div class="hero-body">
-        <span class="eyebrow">SSH host manager</span>
         <h1 class="app-name">sshx</h1>
         <p class="lede">Your SSH hosts, without hand-editing <code>~/.ssh/config</code>. Search and connect from a terminal UI, add hosts with a guided wizard, and keep every comment and directive you wrote.</p>
 
         <div class="install">
-          <code id="install-cmd">go install github.com/hononeko/sshx@latest</code>
+          <code id="install-cmd" tabindex="0">go install github.com/hononeko/sshx@latest</code>
           <button class="copy" type="button" data-copy="#install-cmd">Copy</button>
         </div>
 
@@ -90,7 +89,7 @@
   <main id="main">
     <div class="wrap">
       <figure class="shot">
-        <img src="/_shared/screenshots/sshx.png" width="1362" height="715" alt="The sshx host browser: a host list on the left, and the selected host's target, port, key and quick actions on the right.">
+        <img src="/_shared/screenshots/sshx.webp" width="1362" height="715" decoding="async" alt="The sshx host browser: a host list on the left, and the selected host's target, port, key and quick actions on the right.">
       </figure>
     </div>
 
@@ -135,7 +134,7 @@
           <h2>Quick start</h2>
           <p>A single static binary for macOS, Linux and Windows. No runtime dependencies.</p>
         </div>
-<pre class="term"><span class="p">$ </span>sshx                                  <span class="c"># browse your hosts</span>
+<pre class="term" tabindex="0"><span class="p">$ </span>sshx                                  <span class="c"># browse your hosts</span>
 <span class="p">$ </span>sshx add admin@10.0.0.5:2202 backup   <span class="c"># add one, with the wizard filled in</span>
 <span class="p">$ </span>sshx backup                           <span class="c"># connect</span>
 <span class="p">$ </span>sshx backup uptime                    <span class="c"># run a command; ssh's exit code passes through</span>

@@ -71,12 +71,11 @@
       </nav>
 
       <div class="hero-body">
-        <span class="eyebrow">Media server telemetry</span>
         <h1 class="app-name">miru</h1>
         <p class="lede">Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics. Built with Kotlin, Ktor, Arrow-kt, and a SvelteKit PWA in a 73.5 MiB Distroless container.</p>
 
         <div class="install">
-          <code id="install-cmd">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:latest</code>
+          <code id="install-cmd" tabindex="0">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:latest</code>
           <button class="copy" type="button" data-copy="#install-cmd">Copy</button>
         </div>
 
@@ -92,7 +91,7 @@
   <main id="main">
     <div class="wrap">
       <figure class="shot-app">
-        <img src="/_shared/screenshots/miru-web.png" width="1440" height="1363" alt="Miru desktop Live Activity dashboard showing active Plex and Jellyfin streams, LAN and WAN bandwidth, live stream delivery breakdown, active session cards, and recently watched plays with posters.">
+        <img src="/_shared/screenshots/miru-web.webp" width="1440" height="1363" decoding="async" alt="Miru desktop Live Activity dashboard showing active Plex and Jellyfin streams, LAN and WAN bandwidth, live stream delivery breakdown, active session cards, and recently watched plays with posters.">
       </figure>
     </div>
 
@@ -104,11 +103,11 @@
         </div>
         <div class="shots-mobile">
           <figure class="shot-card">
-            <img src="/_shared/screenshots/miru-mobile-dark.png" width="390" height="844" alt="Miru mobile PWA dark theme showing Live Activity summary cards and active Plex and Jellyfin stream cards.">
+            <img src="/_shared/screenshots/miru-mobile-dark.webp" width="390" height="844" loading="lazy" decoding="async" alt="Miru mobile PWA dark theme showing Live Activity summary cards and active Plex and Jellyfin stream cards.">
             <figcaption>Mobile PWA · Dark theme</figcaption>
           </figure>
           <figure class="shot-card">
-            <img src="/_shared/screenshots/miru-mobile-light.png" width="390" height="844" alt="Miru mobile PWA light theme showing Live Activity summary cards and active Plex and Jellyfin stream cards.">
+            <img src="/_shared/screenshots/miru-mobile-light.webp" width="390" height="844" loading="lazy" decoding="async" alt="Miru mobile PWA light theme showing Live Activity summary cards and active Plex and Jellyfin stream cards.">
             <figcaption>Mobile PWA · Light theme</figcaption>
           </figure>
         </div>
@@ -162,7 +161,7 @@
             <span class="stat-value">18×</span>
             <h3>Faster live UI updates</h3>
             <p class="stat-note">Real-time WebSocket + SSE push updates the dashboard in half a second with 6.9× less live traffic than polling.</p>
-            <div class="bench-bars" aria-label="Live update latency comparison: Miru 0.53s vs Tautulli 9.5s">
+            <div class="bench-bars" role="group" aria-label="Live update latency comparison: Miru 0.53s vs Tautulli 9.5s">
               <div class="bench-row">
                 <div class="bench-meta"><span>Miru</span><strong>0.53 s</strong></div>
                 <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-6"></span></div>
@@ -178,7 +177,7 @@
             <span class="stat-value">126×</span>
             <h3>Higher concurrent analytics throughput</h3>
             <p class="stat-note">An in-memory stats cache, cleared on every new play, serves 10 clients 30-day stats at 2.7 ms median on PostgreSQL. Paginated history, straight from the database, runs at 2,354 req/s.</p>
-            <div class="bench-bars" aria-label="Concurrent 30-day analytics throughput comparison: Miru 3,390 req/s vs Tautulli 27 req/s">
+            <div class="bench-bars" role="group" aria-label="Concurrent 30-day analytics throughput comparison: Miru 3,390 req/s vs Tautulli 27 req/s">
               <div class="bench-row">
                 <div class="bench-meta"><span>Miru (PG)</span><strong>3,390 req/s</strong></div>
                 <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-100"></span></div>
@@ -194,7 +193,7 @@
             <span class="stat-value">6×</span>
             <h3>Faster cached artwork</h3>
             <p class="stat-note">In-memory poster caching serves repeated thumbnails at 0.81 ms median across 10 clients — paired with a 73.5 MiB Distroless image.</p>
-            <div class="bench-bars" aria-label="Cached artwork throughput comparison: Miru 9,632 req/s vs Tautulli 1,550 req/s">
+            <div class="bench-bars" role="group" aria-label="Cached artwork throughput comparison: Miru 9,632 req/s vs Tautulli 1,550 req/s">
               <div class="bench-row">
                 <div class="bench-meta"><span>Miru</span><strong>9,632 req/s</strong></div>
                 <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-100"></span></div>
@@ -240,7 +239,7 @@
           <h2>Quick start</h2>
           <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex from Admin. For Kubernetes, start from the example Kustomize manifests in <a href="https://github.com/hononeko/miru/blob/main/docs/k8s/README.md"><code>docs/k8s/</code></a>. Every setting is listed in the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
         </div>
-<pre class="term"><span class="p">$ </span>mkdir miru &amp;&amp; cd miru
+<pre class="term" tabindex="0"><span class="p">$ </span>mkdir miru &amp;&amp; cd miru
 <span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/hononeko/miru/main/docs/docker-compose.yml
 <span class="p">$ </span>cat &gt; .env &lt;&lt;EOF
 AUTH_SESSION_SECRET=$(openssl rand -base64 48)

@@ -39,6 +39,19 @@
   --accent: var(--tabby);
   --accent-text: var(--tabby-deep);
   --on-accent: #16302a;
+  --hero-text: #16302a;
+  --hero-lede: #16302a;
+  --nav-hover: rgb(255 255 255 / 35%);
+  --btn-bg: var(--pine);
+  --btn-bg-hover: var(--pine-deep);
+  --btn-text: #ffffff;
+  --btn-ghost-hover: rgb(255 255 255 / 20%);
+  --tag-text: var(--pine);
+  --foot-text: #b7cfc0;
+  --foot-brand: #e7ebe4;
+  --chrome-red: #ff6159;
+  --chrome-yellow: #ffbd2e;
+  --chrome-green: #28c941;
   --sky-top: #f4a259;
   --sky-bottom: #fce3c2;
   --ridge-far: #8fb09c;
@@ -69,6 +82,14 @@
     --accent: #f08a3c;
     --accent-text: #f4a259;
     --on-accent: #1a0e05;
+    --hero-text: #e7ebe4;
+    --hero-lede: #d6dcd6;
+    --nav-hover: rgb(255 255 255 / 10%);
+    --btn-bg: var(--accent);
+    --btn-bg-hover: var(--tabby-soft);
+    --btn-text: var(--on-accent);
+    --btn-ghost-hover: rgb(0 0 0 / 20%);
+    --tag-text: #b7cfc0;
     --sky-top: #3b2a22;
     --sky-bottom: #7a4a2a;
     --ridge-far: #2f4a3c;
@@ -90,6 +111,14 @@
   --accent: #f08a3c;
   --accent-text: #f4a259;
   --on-accent: #1a0e05;
+  --hero-text: #e7ebe4;
+  --hero-lede: #d6dcd6;
+  --nav-hover: rgb(255 255 255 / 10%);
+  --btn-bg: var(--accent);
+  --btn-bg-hover: var(--tabby-soft);
+  --btn-text: var(--on-accent);
+  --btn-ghost-hover: rgb(0 0 0 / 20%);
+  --tag-text: #b7cfc0;
   --sky-top: #3b2a22;
   --sky-bottom: #7a4a2a;
   --ridge-far: #2f4a3c;
@@ -118,10 +147,15 @@ body {
   background: var(--bg);
   color: var(--text);
   font: 400 1.0625rem/1.65 var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--text);
 }
 
 main {
@@ -222,6 +256,18 @@ pre {
   top: 16px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Header & hero: a dusk sky over the spruce ridges */
 
 .hero {
@@ -288,7 +334,7 @@ pre {
   flex: none;
   align-items: center;
   gap: 10px;
-  color: #16302a;
+  color: var(--hero-text);
   text-decoration: none;
   font: 700 1.35rem/1 var(--font-brand);
 }
@@ -324,70 +370,28 @@ pre {
 
 .nav ul a {
   display: block;
-  padding: 8px clamp(5px, 1.6vw, 12px);
+  padding: 10px clamp(8px, 1.6vw, 14px);
   border-radius: 999px;
-  color: #16302a;
+  color: var(--hero-text);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
 }
 
 .nav ul a:hover {
-  background: rgb(255 255 255 / 35%);
+  background: var(--nav-hover);
 }
 
 .hero-body {
   padding-block: clamp(24px, 6vw, 64px) 0;
   max-width: 720px;
-  color: #16302a;
+  color: var(--hero-text);
 }
 
 .hero-body .lede {
   font-size: clamp(1.1rem, 2.2vw, 1.3rem);
-  color: #16302a;
+  color: var(--hero-lede);
   max-width: 60ch;
-}
-
-.eyebrow {
-  display: inline-block;
-  font: 700 0.8rem/1 var(--font-sans);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--pine);
-  background: rgb(255 255 255 / 55%);
-  padding: 7px 11px;
-  border-radius: 999px;
-  margin-bottom: 18px;
-}
-
-/* In dark mode the sky is dusk-brown, so hero text goes light. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) :is(.brand, .nav ul a, .hero-body) {
-    color: #e7ebe4;
-  }
-  :root:not([data-theme="light"]) .hero-body .lede {
-    color: #d6dcd6;
-  }
-  :root:not([data-theme="light"]) .eyebrow {
-    color: #e7ebe4;
-    background: rgb(0 0 0 / 22%);
-  }
-  :root:not([data-theme="light"]) .nav ul a:hover {
-    background: rgb(255 255 255 / 10%);
-  }
-}
-
-:root[data-theme="dark"] :is(.brand, .nav ul a, .hero-body) {
-  color: #e7ebe4;
-}
-
-:root[data-theme="dark"] .hero-body .lede {
-  color: #d6dcd6;
-}
-
-:root[data-theme="dark"] .eyebrow {
-  color: #e7ebe4;
-  background: rgb(0 0 0 / 22%);
 }
 
 /* Buttons & install box */
@@ -417,12 +421,12 @@ pre {
 }
 
 .btn-primary {
-  background: var(--pine);
-  color: #fff;
+  background: var(--btn-bg);
+  color: var(--btn-text);
 }
 
 .btn-primary:hover {
-  background: var(--pine-deep);
+  background: var(--btn-bg-hover);
 }
 
 .btn-ghost {
@@ -431,7 +435,7 @@ pre {
 }
 
 .btn-ghost:hover {
-  background: rgb(255 255 255 / 20%);
+  background: var(--btn-ghost-hover);
 }
 
 .install {
@@ -469,12 +473,13 @@ pre {
 
 .copy {
   flex: none;
+  min-height: 44px;
   font: 600 0.85rem/1 var(--font-sans);
   color: var(--code-text);
   background: rgb(255 255 255 / 8%);
   border: 1px solid rgb(255 255 255 / 15%);
   border-radius: 8px;
-  padding: 9px 12px;
+  padding: 10px 14px;
   cursor: pointer;
 }
 
@@ -557,10 +562,10 @@ main section {
   display: block;
   height: 30px;
   background:
-    radial-gradient(circle at 18px 15px, #ff6159 5px, transparent 5.5px),
-    radial-gradient(circle at 36px 15px, #ffbd2e 5px, transparent 5.5px),
-    radial-gradient(circle at 54px 15px, #28c941 5px, transparent 5.5px),
-    #112019;
+    radial-gradient(circle at 18px 15px, var(--chrome-red) 5px, transparent 5.5px),
+    radial-gradient(circle at 36px 15px, var(--chrome-yellow) 5px, transparent 5.5px),
+    radial-gradient(circle at 54px 15px, var(--chrome-green) 5px, transparent 5.5px),
+    var(--code-bg);
 }
 
 .grid {
@@ -747,6 +752,7 @@ pre.term .p {
 }
 
 .tool {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -755,7 +761,8 @@ pre.term .p {
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.tool:hover {
+.tool:hover,
+.tool:has(h3 a:focus-visible) {
   transform: translateY(-3px);
   border-color: var(--accent);
 }
@@ -769,6 +776,18 @@ pre.term .p {
   display: none;
 }
 
+.tool h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tool h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
 .tool .go {
   margin-top: auto;
   color: var(--accent-text);
@@ -776,6 +795,8 @@ pre.term .p {
 }
 
 .tool pre.term {
+  position: relative;
+  z-index: 1;
   font-size: 0.82rem;
   padding: 14px 16px;
   box-shadow: none;
@@ -793,27 +814,17 @@ pre.term .p {
 .tags li {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--pine);
+  color: var(--tag-text);
   background: color-mix(in srgb, var(--pine-mist) 30%, transparent);
   border-radius: 999px;
   padding: 3px 10px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tags li {
-    color: #b7cfc0;
-  }
-}
-
-:root[data-theme="dark"] .tags li {
-  color: #b7cfc0;
 }
 
 /* Footer: the forest floor */
 
 .foot {
   background: var(--pine-deep);
-  color: #b7cfc0;
+  color: var(--foot-text);
   padding-block: 36px;
   font-size: 0.95rem;
 }
@@ -827,7 +838,7 @@ pre.term .p {
 }
 
 .foot .brand {
-  color: #e7ebe4;
+  color: var(--foot-brand);
   font-size: 1.18rem;
 }
 
@@ -843,7 +854,14 @@ pre.term .p {
 .foot nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 4px 8px;
+}
+
+.foot nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
 }
 
 @media (max-width: 600px) {
@@ -877,17 +895,4 @@ pre.term .p {
   .tool:hover {
     transform: none;
   }
-}
-
-/* On the dusk sky, a pine button disappears; use tabby orange instead. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .btn-primary {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-}
-
-:root[data-theme="dark"] .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
 }
