@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T08:08:00Z",
+  "title": "Design System: hononeko",
+  "extensions": {
+    "colorMeta": {
+      "tabby": {
+        "role": "primary",
+        "displayName": "Tabby Orange",
+        "canonical": "#e07a2c",
+        "tonalRamp": ["#2e1505", "#522509", "#7c390f", "#a84b18", "#e07a2c", "#f4a259", "#f9cba0", "#fef2e6"]
+      },
+      "tabby-deep": {
+        "role": "primary",
+        "displayName": "Deep Tabby",
+        "canonical": "#a84b18",
+        "tonalRamp": ["#291003", "#4c1f08", "#78330f", "#a84b18", "#cf6a2d", "#eb9962", "#f7caa8", "#fdf2e9"]
+      },
+      "tabby-soft": {
+        "role": "primary",
+        "displayName": "Soft Tabby",
+        "canonical": "#f4a259",
+        "tonalRamp": ["#331b08", "#5b3211", "#894d1b", "#bd6d2b", "#e38c43", "#f4a259", "#fad0a8", "#fef4ea"]
+      },
+      "tabby-dark-accent": {
+        "role": "primary",
+        "displayName": "Dark-Mode Tabby Accent",
+        "canonical": "#f08a3c",
+        "tonalRamp": ["#311706", "#592b0c", "#874314", "#bc601f", "#f08a3c", "#f6aa6e", "#fad3b2", "#fef3ea"]
+      },
+      "pine": {
+        "role": "secondary",
+        "displayName": "Spruce Pine",
+        "canonical": "#1f4d3a",
+        "tonalRamp": ["#07150f", "#0f291e", "#173c2d", "#1f4d3a", "#326d54", "#59927a", "#9bc2b1", "#e5f0eb"]
+      },
+      "pine-deep": {
+        "role": "secondary",
+        "displayName": "Deep Pine",
+        "canonical": "#12301f",
+        "tonalRamp": ["#050e09", "#0b1e13", "#12301f", "#1e4b32", "#316b4b", "#589172", "#9ac0ab", "#e6f0ea"]
+      },
+      "pine-near": {
+        "role": "secondary",
+        "displayName": "Near Pine",
+        "canonical": "#2a5a43",
+        "tonalRamp": ["#091710", "#132d21", "#1e4432", "#2a5a43", "#3f7b5e", "#689e83", "#a5c9b7", "#e8f2ed"]
+      },
+      "pine-mist": {
+        "role": "secondary",
+        "displayName": "Pine Mist",
+        "canonical": "#8fb09c",
+        "tonalRamp": ["#131d17", "#23352a", "#375141", "#50715d", "#6e917c", "#8fb09c", "#bdd3c5", "#eef4f0"]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone Canvas",
+        "canonical": "#f5f7f5",
+        "tonalRamp": ["#171b17", "#2d332d", "#485048", "#687168", "#8d968d", "#b5bdb5", "#dce1dc", "#f5f7f5"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Paper Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#181a18", "#303330", "#4d524d", "#6f756f", "#969c96", "#bec3be", "#e2e5e2", "#ffffff"]
+      },
+      "surface-tinted": {
+        "role": "neutral",
+        "displayName": "Tinted Surface",
+        "canonical": "#e9eee9",
+        "tonalRamp": ["#151a15", "#293229", "#424f42", "#617061", "#859585", "#adb9ad", "#d2dbd2", "#e9eee9"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Spruce Ink",
+        "canonical": "#16302a",
+        "tonalRamp": ["#081411", "#102420", "#16302a", "#264d44", "#3d6e63", "#649388", "#a2c2ba", "#e7f0ee"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Sage Muted",
+        "canonical": "#4d6359",
+        "tonalRamp": ["#121815", "#212c27", "#35463e", "#4d6359", "#6a8378", "#8ea59b", "#bccbc4", "#edf2ef"]
+      },
+      "border-light": {
+        "role": "neutral",
+        "displayName": "Stone Border",
+        "canonical": "#d6dcd6",
+        "tonalRamp": ["#161a16", "#2b322b", "#454f45", "#657165", "#899689", "#b0bbb0", "#d6dcd6", "#f2f4f2"]
+      },
+      "night-bg": {
+        "role": "neutral",
+        "displayName": "Night Forest Canvas",
+        "canonical": "#030705",
+        "tonalRamp": ["#030705", "#0b1610", "#162a1f", "#274434", "#416350", "#688977", "#a2bba9", "#e5eee8"]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Forest Surface",
+        "canonical": "#08130d",
+        "tonalRamp": ["#040b07", "#08130d", "#12271b", "#224130", "#3a614c", "#628873", "#9fbba9", "#e6efe9"]
+      },
+      "night-surface-2": {
+        "role": "neutral",
+        "displayName": "Dark Spruce Terminal",
+        "canonical": "#112019",
+        "tonalRamp": ["#060d0a", "#112019", "#1d372b", "#2e5342", "#47735f", "#6e9884", "#a8c5b7", "#e8f1ec"]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "Mist Ink",
+        "canonical": "#e7ebe4",
+        "tonalRamp": ["#171b15", "#2d342a", "#485244", "#687463", "#8d9a88", "#b4bfb0", "#d4dcd1", "#e7ebe4"]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Sage Muted",
+        "canonical": "#a9bbaf",
+        "tonalRamp": ["#151b17", "#27332b", "#3e5044", "#5a7262", "#7c9584", "#a9bbaf", "#cbd7cf", "#f0f4f1"]
+      },
+      "night-border": {
+        "role": "neutral",
+        "displayName": "Night Spruce Border",
+        "canonical": "#1e3026",
+        "tonalRamp": ["#0a120d", "#15231b", "#1e3026", "#314d3d", "#4b6f5b", "#729682", "#aac4b5", "#eaf1ed"]
+      },
+      "sky-bottom-light": {
+        "role": "primary",
+        "displayName": "Dusk Horizon Peach",
+        "canonical": "#fce3c2",
+        "tonalRamp": ["#31200f", "#583c1e", "#855d32", "#b8844c", "#dfa96f", "#f4c895", "#fce3c2", "#fef6eb"]
+      },
+      "sun-light": {
+        "role": "primary",
+        "displayName": "Low Sun Cream",
+        "canonical": "#fff1dc",
+        "tonalRamp": ["#322717", "#59472c", "#876d47", "#ba9a6b", "#e0c192", "#f5ddb9", "#fff1dc", "#fffaf2"]
+      },
+      "sky-top-dark": {
+        "role": "primary",
+        "displayName": "Night Dusk Umber",
+        "canonical": "#3b2a22",
+        "tonalRamp": ["#150e0b", "#271b16", "#3b2a22", "#594136", "#7c5f51", "#a38678", "#cbb8af", "#f2ece9"]
+      },
+      "sky-bottom-dark": {
+        "role": "primary",
+        "displayName": "Night Dusk Copper",
+        "canonical": "#7a4a2a",
+        "tonalRamp": ["#1f1209", "#3c2312", "#5a351c", "#7a4a2a", "#a36942", "#c8926d", "#e3c0a7", "#f7ece4"]
+      },
+      "code-bg": {
+        "role": "neutral",
+        "displayName": "Terminal Spruce",
+        "canonical": "#112019",
+        "tonalRamp": ["#060d0a", "#112019", "#1d372b", "#2e5342", "#47735f", "#6e9884", "#a8c5b7", "#e8f1ec"]
+      },
+      "code-text": {
+        "role": "neutral",
+        "displayName": "Terminal Ink",
+        "canonical": "#e7ebe4",
+        "tonalRamp": ["#171b15", "#2d342a", "#485244", "#687463", "#8d9a88", "#b4bfb0", "#d4dcd1", "#e7ebe4"]
+      },
+      "method-get-bg": {
+        "role": "tertiary",
+        "displayName": "GET / 2xx Wash",
+        "canonical": "#e1ede6",
+        "tonalRamp": ["#0d1d15", "#183526", "#27523c", "#3b7558", "#599979", "#87b9a0", "#bdd9cb", "#e1ede6"]
+      },
+      "method-get-fg": {
+        "role": "tertiary",
+        "displayName": "GET / 2xx Ink",
+        "canonical": "#14402e",
+        "tonalRamp": ["#06160f", "#0d2b1f", "#14402e", "#226148", "#388566", "#60aa8c", "#9cd4b5", "#e4f4eb"]
+      },
+      "method-post-bg": {
+        "role": "tertiary",
+        "displayName": "POST / 4xx Wash",
+        "canonical": "#fae4ce",
+        "tonalRamp": ["#2f1a0a", "#553013", "#824c21", "#b56e35", "#dc9458", "#f0ba8b", "#fae4ce", "#fdf5ec"]
+      },
+      "method-post-fg": {
+        "role": "tertiary",
+        "displayName": "POST / 4xx Ink",
+        "canonical": "#8c3c10",
+        "tonalRamp": ["#240e02", "#451c06", "#692c0b", "#8c3c10", "#b85c29", "#db8858", "#f4b276", "#fcf0e6"]
+      },
+      "method-put-bg": {
+        "role": "tertiary",
+        "displayName": "PUT / 3xx Wash",
+        "canonical": "#e2ecf4",
+        "tonalRamp": ["#0e1a24", "#1b3144", "#2c4d69", "#426f94", "#6292ba", "#8eb4d4", "#bfd5e8", "#e2ecf4"]
+      },
+      "method-put-fg": {
+        "role": "tertiary",
+        "displayName": "PUT / 3xx Ink",
+        "canonical": "#1b496b",
+        "tonalRamp": ["#071622", "#102e45", "#1b496b", "#2a6996", "#4389bc", "#6ca8d4", "#9ac6e8", "#e6f1fa"]
+      },
+      "method-patch-bg": {
+        "role": "tertiary",
+        "displayName": "PATCH / Leader Wash",
+        "canonical": "#f3ead4",
+        "tonalRamp": ["#261e0c", "#473918", "#6f5a28", "#9d803e", "#c3a661", "#dcc58f", "#f3ead4", "#fbf8f0"]
+      },
+      "method-patch-fg": {
+        "role": "tertiary",
+        "displayName": "PATCH / Leader Ink",
+        "canonical": "#6b4a0d",
+        "tonalRamp": ["#1f1503", "#3d2a07", "#543a0a", "#6b4a0d", "#946a1c", "#be9240", "#e8c97d", "#faf2df"]
+      },
+      "method-delete-bg": {
+        "role": "tertiary",
+        "displayName": "DELETE / 5xx Wash",
+        "canonical": "#f7e1df",
+        "tonalRamp": ["#2c1210", "#51221e", "#7e3731", "#b0524a", "#d67971", "#eaa59f", "#f7e1df", "#fcf3f2"]
+      },
+      "method-delete-fg": {
+        "role": "tertiary",
+        "displayName": "DELETE / 5xx Ink",
+        "canonical": "#8c241c",
+        "tonalRamp": ["#240806", "#46110d", "#691a14", "#8c241c", "#b54037", "#d96d65", "#f2a19b", "#fcece9"]
+      }
+    },
+    "typographyMeta": {
+      "brand": {
+        "displayName": "Brand (Josefin Sans)",
+        "purpose": "Reserved exclusively for the hononeko wordmark and hero app names (.app-name)."
+      },
+      "display": {
+        "displayName": "Display (Montserrat)",
+        "purpose": "Standard h1 headlines and benchmark hero metric callouts."
+      },
+      "headline": {
+        "displayName": "Headline (Montserrat)",
+        "purpose": "Major section headings (h2) on landing and documentation pages."
+      },
+      "title": {
+        "displayName": "Title (Montserrat)",
+        "purpose": "Card headings, hub project titles, and API domain group headings (h3)."
+      },
+      "body": {
+        "displayName": "Body (System UI)",
+        "purpose": "Primary prose, hero ledes, and technical guide paragraphs."
+      },
+      "label": {
+        "displayName": "Label (Montserrat Uppercase)",
+        "purpose": "Sticky rail group labels, endpoint drawer subheadings (h4), and API table headers."
+      },
+      "mono": {
+        "displayName": "Monospace (System Mono)",
+        "purpose": "Shell commands, endpoint paths, HTTP method/status chips, counts, and parameter types."
+      }
+    },
+    "shadows": [
+      {
+        "name": "surface-lift",
+        "value": "0 1px 2px rgb(18 48 31 / 6%), 0 8px 24px rgb(18 48 31 / 8%)",
+        "purpose": "Default ambient pine-tinted elevation on cards, screenshots, install bars, and standalone terminal blocks (dark mode: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%))."
+      },
+      {
+        "name": "logo-ring",
+        "value": "0 0 0 2px #12301f",
+        "purpose": "Crisp pine ring separating the circular nav brand mark from the warm dusk sky."
+      },
+      {
+        "name": "hub-logo-lift",
+        "value": "0 0 0 4px #12301f, 0 12px 28px rgb(18 48 31 / 30%)",
+        "purpose": "Prominent pine-ringed shadow for the centered hub hero tabby emblem."
+      }
+    ],
+    "motion": [
+      {
+        "name": "interactive-ease",
+        "value": "0.15s ease",
+        "purpose": "Hover background, border-color, and subtle vertical lift (-1px buttons, -3px hub cards). Disabled under prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "ledger-hover",
+        "value": "0.12s ease",
+        "purpose": "Crisp background transition on API endpoint disclosure summary rows."
+      }
+    ],
+    "breakpoints": [
+      { "name": "api-stack", "value": "1020px" },
+      { "name": "hub-stack", "value": "820px" },
+      { "name": "docs-compact", "value": "760px" },
+      { "name": "nav-wordmark-hide", "value": "600px" },
+      { "name": "mobile-shots-stack", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill CTA used for primary hero and empty-state actions.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">OpenAPI 3.1 YAML</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-family: var(--font-sans, system-ui, sans-serif); font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid transparent; background: var(--btn-bg, #1f4d3a); color: var(--btn-text, #ffffff); transition: transform 0.15s ease, background-color 0.15s ease; } .ds-btn-primary:hover { background: var(--btn-bg-hover, #12301f); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 3px solid var(--accent, #e07a2c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined secondary pill action paired next to Primary Button in hero mastheads.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Compatibility</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-family: var(--font-sans, system-ui, sans-serif); font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid currentColor; background: transparent; color: var(--hero-text, #16302a); transition: transform 0.15s ease, background-color 0.15s ease; } .ds-btn-ghost:hover { background: var(--btn-ghost-hover, rgb(255 255 255 / 20%)); transform: translateY(-1px); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--accent, #e07a2c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Copy Utility Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Compact clipboard button embedded in install bars and dark spruce code headers.",
+      "html": "<button class=\"ds-btn-copy\" type=\"button\">Copy</button>",
+      "css": ".ds-btn-copy { min-height: 44px; padding: 10px 14px; border-radius: 8px; font: 600 0.85rem/1 var(--font-sans, system-ui, sans-serif); color: var(--code-text, #e7ebe4); background: #112019; border: 1px solid rgb(255 255 255 / 15%); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-btn-copy:hover { background: #1d3228; } .ds-btn-copy:active { background: var(--tabby-soft, #f4a259); color: var(--code-bg, #112019); border-color: var(--tabby-soft, #f4a259); } .ds-btn-copy:focus-visible { outline: 3px solid var(--accent, #e07a2c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Feature Card",
+      "kind": "card",
+      "refersTo": "card-default",
+      "description": "Standard content card punctuated by hononeko's rotated 45-degree tabby diamond marker.",
+      "html": "<article class=\"ds-card\"><h3>Live streams as they happen</h3><p>Connects to Plex's WebSocket feed and pushes stream starts, pauses, and stops over SSE.</p></article>",
+      "css": ".ds-card { background: var(--surface, #ffffff); color: var(--text, #16302a); border: 1px solid var(--border, #d6dcd6); border-radius: var(--radius, 14px); padding: 22px 22px 18px; box-shadow: var(--shadow, 0 1px 2px rgb(18 48 31 / 6%), 0 8px 24px rgb(18 48 31 / 8%)); font-family: var(--font-sans, system-ui, sans-serif); } .ds-card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 0.5em; font-family: var(--font-display, 'Montserrat', sans-serif); font-size: 1.15rem; font-weight: 700; line-height: 1.15; } .ds-card h3::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--accent, #e07a2c); transform: rotate(45deg); } .ds-card p { margin: 0; color: var(--muted, #4d6359); font-size: 0.98rem; line-height: 1.65; }"
+    },
+    {
+      "name": "API Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Live client-side filter field in the sticky API directory toolbar.",
+      "html": "<input class=\"ds-search\" type=\"search\" placeholder=\"Filter 95 endpoints by path, summary, or parameter…\" aria-label=\"Filter endpoints\">",
+      "css": ".ds-search { width: 100%; min-height: 42px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border, #d6dcd6); background: var(--surface, #ffffff); color: var(--text, #16302a); caret-color: var(--accent, #e07a2c); font: 400 0.94rem/1.3 var(--font-sans, system-ui, sans-serif); } .ds-search::placeholder { color: var(--muted, #4d6359); } .ds-search:focus-visible { outline: 3px solid var(--accent, #e07a2c); outline-offset: 3px; }"
+    },
+    {
+      "name": "API Filter Pill",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Toggleable monospace filter chip for HTTP methods and access tiers.",
+      "html": "<div class=\"ds-pill-row\"><button type=\"button\" class=\"ds-pill\" aria-pressed=\"true\">ALL</button><button type=\"button\" class=\"ds-pill\" aria-pressed=\"false\">GET</button><button type=\"button\" class=\"ds-pill\" aria-pressed=\"false\">POST</button></div>",
+      "css": ".ds-pill-row { display: flex; gap: 6px; flex-wrap: wrap; } .ds-pill { min-height: 36px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border, #d6dcd6); background: var(--surface, #ffffff); color: var(--text, #16302a); font: 600 0.78rem/1 var(--font-mono, ui-monospace, monospace); cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; } .ds-pill:hover { background: var(--surface-2, #e9eee9); } .ds-pill[aria-pressed='true'] { background: var(--pine, #1f4d3a); border-color: var(--pine, #1f4d3a); color: #ffffff; } .ds-pill:focus-visible { outline: 3px solid var(--accent, #e07a2c); outline-offset: 3px; }"
+    },
+    {
+      "name": "HTTP Method Badges",
+      "kind": "chip",
+      "refersTo": "badge-method-get",
+      "description": "Semantic monospace method chips used in the API endpoint ledger.",
+      "html": "<div class=\"ds-methods\"><span class=\"ds-m ds-m-get\">GET</span><span class=\"ds-m ds-m-post\">POST</span><span class=\"ds-m ds-m-put\">PUT</span><span class=\"ds-m ds-m-patch\">PATCH</span><span class=\"ds-m ds-m-delete\">DELETE</span></div>",
+      "css": ".ds-methods { display: flex; gap: 6px; flex-wrap: wrap; } .ds-m { display: inline-block; min-width: 62px; text-align: center; padding: 4px 8px; border-radius: 6px; font: 700 0.74rem/1.1 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.02em; } .ds-m-get { background: var(--method-get-bg, #e1ede6); color: var(--method-get-fg, #14402e); } .ds-m-post { background: var(--method-post-bg, #fae4ce); color: var(--method-post-fg, #8c3c10); } .ds-m-put { background: var(--method-put-bg, #e2ecf4); color: var(--method-put-fg, #1b496b); } .ds-m-patch { background: var(--method-patch-bg, #f3ead4); color: var(--method-patch-fg, #6b4a0d); } .ds-m-delete { background: var(--method-delete-bg, #f7e1df); color: var(--method-delete-fg, #8c241c); }"
+    },
+    {
+      "name": "Terminal Code Block",
+      "kind": "custom",
+      "refersTo": "code-terminal",
+      "description": "Persistent dark-spruce command block with tabby prompt prefix and copy header.",
+      "html": "<div class=\"ds-code-wrap\"><div class=\"ds-code-bar\"><span>Quick-start · Filtered playback history</span><button class=\"ds-copy-sm\" type=\"button\">Copy</button></div><pre class=\"ds-term\"><span class=\"ds-p\">$ </span>curl -fsS -H \"X-Api-Key: $MIRU_API_KEY\" \"http://localhost:8080/api/v1/history\"</pre></div>",
+      "css": ".ds-code-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px 8px 14px; background: var(--code-bg, #112019); color: var(--code-muted, #8fb09c); border-bottom: 1px solid rgb(255 255 255 / 10%); border-radius: 12px 12px 0 0; font: 400 0.78rem/1.2 var(--font-mono, ui-monospace, monospace); } .ds-copy-sm { min-height: 32px; padding: 6px 10px; border-radius: 8px; font: 600 0.78rem/1 var(--font-sans, system-ui, sans-serif); color: var(--code-text, #e7ebe4); background: rgb(255 255 255 / 8%); border: 1px solid rgb(255 255 255 / 15%); cursor: pointer; } .ds-copy-sm:hover { background: rgb(255 255 255 / 14%); } .ds-term { margin: 0; padding: 13px 15px; background: var(--code-bg, #112019); color: var(--code-text, #e7ebe4); border-radius: 0 0 12px 12px; font: 400 0.82rem/1.6 var(--font-mono, ui-monospace, monospace); overflow-x: auto; } .ds-p { color: var(--tabby-soft, #f4a259); user-select: none; }"
+    },
+    {
+      "name": "API Endpoint Ledger Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "Flat pine-ruled disclosure row pairing method badge, path, summary, and auth tier.",
+      "html": "<div class=\"ds-ledger\"><details class=\"ds-ep\"><summary class=\"ds-ep-head\"><span class=\"ds-ep-m\">GET</span><code class=\"ds-ep-path\">/api/v1/streams/events</code><span class=\"ds-ep-sum\">Subscribe to live stream SSE feed</span><span class=\"ds-ep-badge\">Leader</span></summary><div class=\"ds-ep-body\">Uncompressed <code>text/event-stream</code> push feed with 15-second keepalives.</div></details></div>",
+      "css": ".ds-ledger { border-top: 2px solid var(--pine, #1f4d3a); border-bottom: 1px solid var(--border, #d6dcd6); background: var(--surface, #ffffff); padding: 6px 10px; font-family: var(--font-sans, system-ui, sans-serif); } .ds-ep-head { display: grid; grid-template-columns: 74px minmax(0, 1.05fr) minmax(0, 1fr) auto; align-items: center; gap: 10px 14px; padding: 11px 14px; cursor: pointer; list-style: none; transition: background-color 0.12s ease; } .ds-ep-head:hover, .ds-ep[open] > .ds-ep-head { background: var(--surface-2, #e9eee9); } .ds-ep-head:focus-visible { outline: 3px solid var(--accent, #e07a2c); outline-offset: 2px; border-radius: 6px; } .ds-ep-m { text-align: center; padding: 4px 8px; border-radius: 6px; background: var(--method-get-bg, #e1ede6); color: var(--method-get-fg, #14402e); font: 700 0.74rem/1.1 var(--font-mono, ui-monospace, monospace); } .ds-ep-path { font: 600 0.86rem/1.3 var(--font-mono, ui-monospace, monospace); color: var(--text, #16302a); } .ds-ep-sum { font-size: 0.88rem; color: var(--muted, #4d6359); } .ds-ep-badge { font: 600 0.72rem/1 var(--font-mono, ui-monospace, monospace); padding: 4px 8px; border-radius: 999px; background: var(--method-patch-bg, #f3ead4); color: var(--method-patch-fg, #6b4a0d); } .ds-ep-body { padding: 14px 16px; border-top: 1px solid var(--border, #d6dcd6); background: var(--bg, #f5f7f5); font-size: 0.88rem; color: var(--muted, #4d6359); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dusk-and-Spruce Field Manual",
+    "overview": "hononeko pairs the warmth of an orange tabby at sunset with the calm utility of a forest ranger's technical notebook. Every page opens with a dusk sky gradient, a low sun disc, and three silhouetted spruce ridges before stepping onto clean stone-tinted paper (or deep pine night in dark mode). The visual tone is direct, factual, and zero-bloat: real terminal commands, verifiable screenshots, and dense technical ledgers take center stage without marketing chrome or third-party frameworks.\n\nAcross the hub, tool landing pages, and API reference surfaces, structure is carried by pine green (--pine, --pine-deep) while tabby orange (--tabby, --tabby-deep, --tabby-soft) is reserved for focus, selection, active highlights, and semantic emphasis. Dark spruce terminal surfaces (--code-bg) anchor shell commands, curl examples, and code blocks across both light and dark themes so technical snippets stay immediately recognizable.",
+    "keyCharacteristics": [
+      "Warm dusk-to-spruce masthead with three layered ridge silhouettes on every page.",
+      "Single shared stylesheet (public/_shared/theme.css) with strict light and dark token parity and zero inline styles.",
+      "Geometric brand lettering (Josefin Sans) and sturdy display headings (Montserrat) paired with native system prose and monospace technical telemetry.",
+      "Crisp tonal layering and pine-ruled ledgers for dense reference surfaces like the Miru REST API directory.",
+      "Accessible by default: 3px tabby focus outlines, 44px touch targets on primary interactive links/buttons, 320px responsive support, and prefers-reduced-motion fallbacks."
+    ],
+    "rules": [
+      {
+        "name": "The One-Theme Rule",
+        "body": "Every color lives as a CSS custom property on :root in public/_shared/theme.css with matching overrides in both @media (prefers-color-scheme: dark) and :root[data-theme=\"dark\"]. Individual pages never declare local colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabby-on-Pine Rule",
+        "body": "Pine green carries structure and primary light-mode actions; tabby orange is reserved for focus, links, active accents, and dark-mode primary buttons so its warmth never dilutes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brand-Face Reserve Rule",
+        "body": "Josefin Sans is used only for the hononeko wordmark and hero app names (.app-name); every other heading uses Montserrat and body copy stays in the native system font stack.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "All counts, benchmark numbers, HTTP status codes, and step indexes use monospace or font-variant-numeric: tabular-nums so columns align cleanly.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Ledger Rule",
+        "body": "Standalone marketing cards and screenshots carry --shadow, while dense reference tables, API ledgers, filter pills, and nested drawer code blocks stay flat with 1px borders and 2px pine top rules.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Calm-Motion Rule",
+        "body": "Interactive lift is subtle (translateY(-1px) on buttons, -3px on hub project cards, 0.15s ease) and disabled completely under prefers-reduced-motion: reduce.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do define every new color as a :root token in public/_shared/theme.css with matching dark-mode values in both @media (prefers-color-scheme: dark) and :root[data-theme=\"dark\"].",
+      "Do keep the dusk sky gradient, low sun, three spruce ridges, and pine-ringed logo on every page masthead.",
+      "Do reserve Josefin Sans for the hononeko brand mark and hero .app-name, using Montserrat for all other headings and system fonts for body and monospace code.",
+      "Do use native HTML disclosures (<details>/<summary>), semantic tables, and flat 2px pine-ruled ledgers for dense reference documentation instead of nested shadowed cards.",
+      "Do preserve 44px minimum touch targets on primary navigation/footer links and copy actions, 3px tabby focus outlines, and prefers-reduced-motion fallbacks."
+    ],
+    "donts": [
+      "Don't add inline <style> blocks, inline <script> tags, or third-party font/CDN requests—the Cloudflare Worker enforces default-src 'self'.",
+      "Don't hardcode raw hex colors in page markup or component rules outside :root tokens.",
+      "Don't apply heavy shadows or rounded card frames to every row of a dense reference table or endpoint directory.",
+      "Don't use tabby orange as a large page-body background; keep it focused on the dusk sky, accents, links, and dark-mode primary CTAs.",
+      "Don't break cross-site separation with relative links between subdomains; link sibling tools by full https://<tool>.hononeko.app/ URLs and serve shared assets from /_shared/."
+    ]
+  }
+}
