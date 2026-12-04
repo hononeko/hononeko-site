@@ -218,4 +218,21 @@ describe("discovery", () => {
       expect(data.url).toBe(`https://${host}/`);
     });
   }
+
+  test("miru.hononeko.app/api/ meets layout, CSP, and discovery rules", () => {
+    const html = readFileSync("public/miru/api/index.html", "utf8");
+    expect(html).not.toMatch(/<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>/);
+    expect(html).not.toMatch(/<style|\sstyle="/);
+    expect(html).toContain('<link rel="canonical" href="https://miru.hononeko.app/api/">');
+    expect(html).toContain('<meta property="og:url" content="https://miru.hononeko.app/api/">');
+    expect(readFileSync("public/miru/sitemap.xml", "utf8")).toContain("<loc>https://miru.hononeko.app/api/</loc>");
+    for (const [, path] of html.matchAll(/(?:src|href)="(\/_shared\/[^"]+)"/g)) {
+      expect(existsSync(`public${path.split("?")[0]}`), path).toBe(true);
+    }
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    expect(blocks.length).toBe(1);
+    const data = JSON.parse(blocks[0][1]);
+    expect(data["@context"]).toBe("https://schema.org");
+    expect(data.url).toBe("https://miru.hononeko.app/api/");
+  });
 });

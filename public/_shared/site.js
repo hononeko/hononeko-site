@@ -19,7 +19,8 @@ for (const button of document.querySelectorAll("button.copy[data-copy], button.c
   let timer;
   button.addEventListener("click", async () => {
     const source = button.dataset.copy ? document.querySelector(button.dataset.copy) : null;
-    const text = button.dataset.copyText ?? source?.textContent.trim();
+    const raw = button.dataset.copyText ?? source?.textContent.trim();
+    const text = raw?.replace(/^\$ /gm, "");
     if (!text) return;
     clearTimeout(timer);
     try {
@@ -42,4 +43,121 @@ for (const button of document.querySelectorAll("button.copy[data-copy], button.c
       delete button.dataset.copied;
     }, 1600);
   });
+}
+
+// API reference explorer: instant search, method & auth tier filtering, expand/collapse, and section tracking.
+const explorer = document.querySelector("[data-api-explorer]");
+if (explorer) {
+  const searchInput = document.getElementById("api-search");
+  const countEl = document.getElementById("api-count");
+  const emptyEl = document.getElementById("api-empty");
+  const resetBtn = document.getElementById("api-reset");
+  const expandBtn = document.getElementById("api-expand-all");
+  const methodButtons = [...explorer.querySelectorAll("[data-filter-method]")];
+  const authButtons = [...explorer.querySelectorAll("[data-filter-auth]")];
+  const groups = [...explorer.querySelectorAll("[data-api-group]")];
+  const endpoints = [...explorer.querySelectorAll(".api-ep")];
+  const total = endpoints.length;
+
+  let activeMethod = "ALL";
+  let activeAuth = "ALL";
+
+  // Collapse the mobile jump menu on narrow viewports by default so content leads immediately.
+  const mobileRail = document.querySelector(".api-rail-mobile");
+  if (mobileRail && window.matchMedia("(max-width: 1020px)").matches) {
+    mobileRail.open = false;
+  }
+
+  function applyFilters() {
+    const query = (searchInput?.value || "").trim().toLowerCase();
+    let visible = 0;
+
+    for (const group of groups) {
+      const items = [...group.querySelectorAll(".api-ep")];
+      let groupVisible = 0;
+      for (const ep of items) {
+        const matchMethod = activeMethod === "ALL" || ep.dataset.method === activeMethod;
+        const matchAuth =
+          activeAuth === "ALL" ||
+          (activeAuth === "leader" ? ep.dataset.leader === "1" : ep.dataset.auth === activeAuth);
+        const matchText = !query || (ep.dataset.search || "").includes(query);
+        const show = matchMethod && matchAuth && matchText;
+        ep.hidden = !show;
+        if (show) {
+          groupVisible++;
+          visible++;
+        }
+      }
+      group.hidden = groupVisible === 0;
+      const ct = group.querySelector("[data-group-count]");
+      if (ct) ct.textContent = String(groupVisible);
+    }
+
+    if (countEl) {
+      countEl.innerHTML = `Showing <strong>${visible}</strong> of ${total} endpoints`;
+    }
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  }
+
+  for (const btn of methodButtons) {
+    btn.addEventListener("click", () => {
+      activeMethod = btn.dataset.filterMethod || "ALL";
+      for (const b of methodButtons) b.setAttribute("aria-pressed", String(b === btn));
+      applyFilters();
+    });
+  }
+
+  for (const btn of authButtons) {
+    btn.addEventListener("click", () => {
+      activeAuth = btn.dataset.filterAuth || "ALL";
+      for (const b of authButtons) b.setAttribute("aria-pressed", String(b === btn));
+      applyFilters();
+    });
+  }
+
+  searchInput?.addEventListener("input", applyFilters);
+
+  resetBtn?.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    activeMethod = "ALL";
+    activeAuth = "ALL";
+    for (const b of methodButtons) b.setAttribute("aria-pressed", String(b.dataset.filterMethod === "ALL"));
+    for (const b of authButtons) b.setAttribute("aria-pressed", String(b.dataset.filterAuth === "ALL"));
+    applyFilters();
+    searchInput?.focus();
+  });
+
+  expandBtn?.addEventListener("click", () => {
+    const nextOpen = expandBtn.getAttribute("aria-pressed") !== "true";
+    for (const ep of endpoints) {
+      if (!ep.hidden) ep.open = nextOpen;
+    }
+    expandBtn.setAttribute("aria-pressed", String(nextOpen));
+    expandBtn.textContent = nextOpen ? "Collapse visible" : "Expand visible";
+  });
+
+  // Highlight active section in the sticky left rail, starting with Authentication at scrollY = 0.
+  const railLinks = new Map(
+    [...document.querySelectorAll("[data-rail-sec]")].map((a) => [a.dataset.railSec, a]),
+  );
+  const setActiveRail = (id) => {
+    for (const a of railLinks.values()) a.classList.remove("is-active");
+    railLinks.get(id)?.classList.add("is-active");
+  };
+  if (railLinks.has("authentication")) setActiveRail("authentication");
+  if ("IntersectionObserver" in window && railLinks.size > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          setActiveRail(entry.target.id);
+        }
+      },
+      { rootMargin: "-8% 0px -65% 0px", threshold: 0 },
+    );
+    for (const id of railLinks.keys()) {
+      const target = document.getElementById(id);
+      if (target) observer.observe(target);
+    }
+  }
 }
