@@ -28,13 +28,13 @@ Check available tooling (`command -v docker kubectl helm openssl || true`) and a
    - `oidc` (or `local` + `OIDC_ENABLED=true` for both) — requires `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, and `OIDC_REDIRECT_URI` (`<public-url>/api/v1/auth/oidc/callback`); optional `OIDC_ADMIN_GROUPS` / `OIDC_USER_GROUPS`.
    - `none` — no login (trusted networks / local dev only; `AUTH_SESSION_SECRET` not required).
 4. **Reverse proxy / exposure (optional):** If Miru will sit behind a trusted reverse proxy, Ingress, or Gateway API `HTTPRoute`, set `MIRU_TRUST_PROXY_HEADERS=true` (`server.trustProxyHeaders: true`) and ensure SSE at `/api/v1/streams/events` does not buffer or time out early.
-5. **Tautulli compatibility API (optional):** Ask whether the user uses **Kometa**, **Seerr**, or other tools with a Tautulli integration; if so, enable `ENABLE_TAUTULLI_COMPAT_API=true` (exposes the compatible subset at `/api/v2`; see `docs/tautulli-api.md`).
+5. **Tautulli compatibility API (optional):** Ask whether the user uses **Kometa**, **Seerr**, **Maintainerr**, **Homepage**, **Homarr**, or **Home Assistant**; if so, enable `ENABLE_TAUTULLI_COMPAT_API=true` (exposes the per-Plex-server compatible subset at `/tautulli/<slug>/api/v2`; see `docs/tautulli-api.md`).
 
 ## 2. Deploy Miru
 
 ### Option A: Docker Compose
 
-Fetch the official template (`https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml` for `:1` SemVer tracking, or `https://github.com/hononeko/miru/releases/latest/download/docker-compose.yml` for a version-pinned release) into the user's chosen directory:
+Fetch the official template (`https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml` for `:2` SemVer tracking, or `https://github.com/hononeko/miru/releases/latest/download/docker-compose.yml` for a version-pinned release) into the user's chosen directory:
 
 ```sh
 mkdir -p miru && cd miru
@@ -111,4 +111,5 @@ Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPR
 - Environment variables reference: https://github.com/hononeko/miru/blob/main/docs/environment-variables.md
 - Security profile: https://github.com/hononeko/miru/blob/main/docs/security.md
 - Tautulli compatibility API: https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md
+- Upgrading from 1.x to 2.0: https://github.com/hononeko/miru/blob/main/docs/upgrading/2.0.md
 - Webhooks: https://github.com/hononeko/miru/blob/main/docs/webhooks.md
