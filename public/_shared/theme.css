@@ -801,9 +801,12 @@ main section {
   opacity: 0.6;
 }
 
-.bench-w-1 { width: 1%; }
+.bench-w-3 { width: 3%; }
+.bench-w-4 { width: 4%; }
 .bench-w-6 { width: 6%; }
-.bench-w-16 { width: 16%; }
+.bench-w-8 { width: 8%; }
+.bench-w-19 { width: 19%; }
+.bench-w-22 { width: 22%; }
 .bench-w-100 { width: 100%; }
 
 .bench-note {

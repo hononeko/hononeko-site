@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>miru API · REST &amp; SSE Reference</title>
-  <meta name="description" content="Complete OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference for miru: authentication, RBAC scoping, RFC 7807 Problem Details, and all 95 endpoints.">
+  <meta name="description" content="Complete OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference for miru: authentication, RBAC scoping, RFC 7807 Problem Details, and all 97 endpoints.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru API · REST &amp; SSE Reference">
-  <meta property="og:description" content="Complete OpenAPI 3.1 REST and SSE reference for miru: authentication, RFC 7807 errors, live stream events, and all 95 endpoints.">
+  <meta property="og:description" content="Complete OpenAPI 3.1 REST and SSE reference for miru: authentication, RFC 7807 errors, live stream events, and all 97 endpoints.">
   <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -22,14 +22,14 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=4">
+  <link rel="stylesheet" href="/_shared/theme.css?v=5">
   <script src="/_shared/site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "miru REST & SSE API Reference",
-    "description": "OpenAPI 3.1 REST and Server-Sent Events API documentation for miru, covering authentication, RBAC scoping, RFC 7807 Problem Details, and all 95 endpoints.",
+    "description": "OpenAPI 3.1 REST and Server-Sent Events API documentation for miru, covering authentication, RBAC scoping, RFC 7807 Problem Details, and all 97 endpoints.",
     "url": "https://miru.hononeko.app/api/",
     "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
     "author": {
@@ -65,7 +65,7 @@
       <div class="hero-docs-row">
         <div class="hero-body">
           <h1 class="app-name">miru <span class="app-sub">REST API</span></h1>
-          <p class="lede">OpenAPI 3.1 contract for live stream SSE, playback history, library analytics, guardrails, webhooks, and admin workflows — 95 operations under <code>/api/v1</code>, probes, metrics, and opt-in <code>/api/v2</code>.</p>
+          <p class="lede">OpenAPI 3.1 contract for live stream SSE, playback history, library analytics, guardrails, webhooks, and admin workflows — 97 operations under <code>/api/v1</code>, probes, metrics, and opt-in <code>/api/v2</code>.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/hononeko/miru/blob/main/src/main/resources/openapi/openapi.yaml">OpenAPI 3.1 YAML</a>
@@ -86,7 +86,7 @@
               <h2 class="rail-heading">Guide</h2>
               <ul>
                 <li><a href="#authentication" class="is-active" data-rail-sec="authentication"><span>Authentication &amp; RBAC</span><span class="api-ct">3</span></a></li>
-                <li><a href="#endpoints" data-rail-sec="endpoints"><span>Endpoint Directory</span><span class="api-ct">95</span></a></li>
+                <li><a href="#endpoints" data-rail-sec="endpoints"><span>Endpoint Directory</span><span class="api-ct">97</span></a></li>
                 <li><a href="#conventions" data-rail-sec="conventions"><span>Conventions &amp; Limits</span></a></li>
                 <li><a href="#errors" data-rail-sec="errors"><span>RFC 7807 Errors</span><span class="api-ct">12</span></a></li>
                 <li><a href="#sse" data-rail-sec="sse"><span>SSE Live Events</span><span class="api-ct">6</span></a></li>
@@ -101,7 +101,7 @@
           <li><a href="#sec-users" data-rail-sec="sec-users"><span>Users</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-history" data-rail-sec="sec-history"><span>Playback History</span><span class="api-ct">2</span></a></li>
           <li><a href="#sec-stats" data-rail-sec="sec-stats"><span>Stats, Wrapped &amp; Highlights</span><span class="api-ct">7</span></a></li>
-          <li><a href="#sec-libraries" data-rail-sec="sec-libraries"><span>Libraries</span><span class="api-ct">8</span></a></li>
+          <li><a href="#sec-libraries" data-rail-sec="sec-libraries"><span>Libraries</span><span class="api-ct">10</span></a></li>
           <li><a href="#sec-media-artwork" data-rail-sec="sec-media-artwork"><span>Media &amp; Artwork Proxy</span><span class="api-ct">4</span></a></li>
           <li><a href="#sec-servers" data-rail-sec="sec-servers"><span>Servers &amp; Onboarding</span><span class="api-ct">13</span></a></li>
           <li><a href="#sec-admin-accounts" data-rail-sec="sec-admin-accounts"><span>Admin: Accounts &amp; API Keys</span><span class="api-ct">14</span></a></li>
@@ -149,12 +149,12 @@
         <section id="endpoints" class="api-explorer" data-api-explorer>
           <div class="api-section-top">
             <h2>Endpoint Directory</h2>
-            <p class="api-count" id="api-count" aria-live="polite">Showing <strong>95</strong> of 95 endpoints</p>
+            <p class="api-count" id="api-count" aria-live="polite">Showing <strong>97</strong> of 97 endpoints</p>
           </div>
 
           <div class="api-toolbar" role="search" aria-label="Filter API endpoints">
             <label class="sr-only" for="api-search">Filter endpoints by path, summary, or parameter</label>
-            <input id="api-search" class="api-search" type="search" placeholder="Filter 95 endpoints by path, summary, or parameter…" autocomplete="off" spellcheck="false">
+            <input id="api-search" class="api-search" type="search" placeholder="Filter 97 endpoints by path, summary, or parameter…" autocomplete="off" spellcheck="false">
             <div class="api-pills" role="group" aria-label="Filter by HTTP method">
               <button type="button" class="api-pill" data-filter-method="ALL" aria-pressed="true">ALL</button>
               <button type="button" class="api-pill" data-filter-method="GET" aria-pressed="false">GET</button>
@@ -675,7 +675,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>PrincipalResponse</code><span class="resp-desc">Updated principal profile</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Unsupported image format, invalid content type, or payload exceeds 512 KiB</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Missing, invalid, or expired credentials</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>PrincipalResponse</code><span class="resp-desc">Updated principal profile</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Empty body, unsupported image format, or invalid content type</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Missing, invalid, or expired credentials</span></li><li><span class="status-code s-4xx">413</span> <code>ProblemDetails</code><span class="resp-desc">Avatar payload exceeds 512 KiB</span></li>
                   </ul>
                 </div>
                 </div>
@@ -1139,7 +1139,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | episode | track | clip | live_tv</td><td>—</td></tr><tr><td><code>libraryId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>decision</code></td><td>query</td><td class="mono-cell">direct_play | direct_stream | audio_transcode | transcode</td><td>—</td></tr><tr><td><code>from</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>q</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>transcodeCause</code></td><td>query</td><td class="mono-cell">subtitle_burn_in | hdr_tone_mapping | resolution_or_bitrate | video_codec | audio_channels | audio_codec | subtitle_transcode | container_remux | other</td><td>—</td></tr><tr><td><code>player</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>platform</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>sortBy</code></td><td>query</td><td class="mono-cell">stopped_at | started_at | watched_duration | completion_percent | title</td><td><code>stopped_at</code></td></tr><tr><td><code>sortDir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>page</code></td><td>query</td><td class="mono-cell">integer (1..)</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | episode | track | clip | live_tv (repeatable, max 50)</td><td>—</td></tr><tr><td><code>libraryId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>decision</code></td><td>query</td><td class="mono-cell">direct_play | direct_stream | audio_transcode | transcode (repeatable, max 50)</td><td>—</td></tr><tr><td><code>from</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>q</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>transcodeCause</code></td><td>query</td><td class="mono-cell">subtitle_burn_in | hdr_tone_mapping | resolution_or_bitrate | video_codec | audio_channels | audio_codec | subtitle_transcode | container_remux | other (repeatable, max 50)</td><td>—</td></tr><tr><td><code>player</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>platform</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>sortBy</code></td><td>query</td><td class="mono-cell">stopped_at | started_at | watched_duration | completion_percent | title</td><td><code>stopped_at</code></td></tr><tr><td><code>sortDir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>page</code></td><td>query</td><td class="mono-cell">integer (1..)</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1490,9 +1490,9 @@
         <section class="api-group" id="sec-libraries" data-api-group>
           <div class="api-group-head">
             <h3>Libraries</h3>
-            <span class="api-group-ct" data-group-count>8</span>
+            <span class="api-group-ct" data-group-count>10</span>
           </div>
-          <p class="api-group-desc">Library sections, growth snapshots, recently added items, stale-storage hygiene reports, and manual sync triggers.</p>
+          <p class="api-group-desc">Library sections, growth snapshots, recently added items, storage ROI, stale-storage hygiene reports, and manual sync triggers.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/libraries list library sections accessible to the authenticated principal libraries auth  serverid">
               <summary class="ep-head">
@@ -1611,6 +1611,45 @@
                 </div>
               </div>
             </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/libraries/storage-roi summarize storage footprint vs. watch hours and video quality-tier roi across libraries (admin only) libraries admin  range serverid">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/libraries/storage-roi</code>
+                <span class="ep-sum">Summarize storage footprint vs. watch hours and video quality-tier ROI across libraries (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>range</code></td><td>query</td><td class="mono-cell">30d | 90d | 365d | all</td><td><code>90d</code></td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>LibraryStorageRoiResponse</code><span class="resp-desc">Aggregate, per-section, and video quality-tier storage ROI summary</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-96">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-96" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/libraries/storage-roi&quot;</pre>
+                </div>
+              </div>
+            </details>
             <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/libraries/{id} get metadata for a single accessible library section libraries auth  id serverid">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
@@ -1725,6 +1764,45 @@
                   <pre class="term term-sm" id="curl-ep-92" tabindex="0">curl -fsS \
   -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
   &quot;http://localhost:8080/api/v1/libraries/1/recent&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/libraries/{id}/storage-roi get storage roi and video-only quality-tier breakdown for a single library section (admin only) libraries admin  id range serverid">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/libraries/{id}/storage-roi</code>
+                <span class="ep-sum">Get storage ROI and video-only quality-tier breakdown for a single library section (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">30d | 90d | 365d | all</td><td><code>90d</code></td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>SectionStorageRoiResponse</code><span class="resp-desc">Section storage ROI and video quality-tier breakdown</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query or path parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Library section not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Ambiguous section key across multiple servers</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-97">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-97" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/libraries/1/storage-roi&quot;</pre>
                 </div>
               </div>
             </details>
@@ -2103,7 +2181,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>pinId</code></td><td>query</td><td class="mono-cell">integer</td><td>—</td></tr>
+                      <tr><td><code>pinId</code> <span class="req" aria-label="required">*</span></td><td>query</td><td class="mono-cell">integer</td><td>—</td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -2122,7 +2200,7 @@
                   </div>
                   <pre class="term term-sm" id="curl-ep-53" tabindex="0">curl -fsS \
   -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
-  &quot;http://localhost:8080/api/v1/admin/plex/oauth/servers&quot;</pre>
+  &quot;http://localhost:8080/api/v1/admin/plex/oauth/servers?pinId=42&quot;</pre>
                 </div>
               </div>
             </details>
@@ -2144,7 +2222,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>pinId</code></td><td class="mono-cell">integer</td></tr><tr><td><code>machineId</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>connectionUri</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr>
+                            <tr><td><code>pinId</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">integer</td></tr><tr><td><code>machineId</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>connectionUri</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr>
                           </tbody>
                         </table></div>
                 </div>
@@ -2163,7 +2241,7 @@
                   <pre class="term term-sm" id="curl-ep-54" tabindex="0">curl -fsS -X POST \
   -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;machineId&quot;:&quot;&lt;value&gt;&quot;,&quot;connectionUri&quot;:&quot;&lt;value&gt;&quot;}' \
+  -d '{&quot;pinId&quot;:42,&quot;machineId&quot;:&quot;&lt;value&gt;&quot;,&quot;connectionUri&quot;:&quot;&lt;value&gt;&quot;}' \
   &quot;http://localhost:8080/api/v1/admin/plex/oauth/select&quot;</pre>
                 </div>
               </div>
@@ -2529,7 +2607,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>username</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>password</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>email</code></td><td class="mono-cell">string</td></tr><tr><td><code>displayName</code></td><td class="mono-cell">string</td></tr><tr><td><code>role</code></td><td class="mono-cell">ADMIN | USER</td></tr><tr><td><code>linkedMediaUserIds</code></td><td class="mono-cell">string[]</td></tr>
+                            <tr><td><code>username</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>password</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>email</code></td><td class="mono-cell">string</td></tr><tr><td><code>displayName</code></td><td class="mono-cell">string</td></tr><tr><td><code>role</code></td><td class="mono-cell">ADMIN | USER</td></tr><tr><td><code>linkedMediaUserIds</code></td><td class="mono-cell">string[] (max 50)</td></tr>
                           </tbody>
                         </table></div>
                 </div>
@@ -2571,7 +2649,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>displayName</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>linkedMediaUserIds</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string[]</td></tr>
+                            <tr><td><code>displayName</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>linkedMediaUserIds</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string[] (1..50)</td></tr>
                           </tbody>
                         </table></div>
                 </div>
@@ -2810,7 +2888,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>AccountResponse</code><span class="resp-desc">Updated account</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Unsupported image format, invalid content type, or payload exceeds 512 KiB</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Account not found</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>AccountResponse</code><span class="resp-desc">Updated account</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Empty body, unsupported image format, or invalid content type</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Account not found</span></li><li><span class="status-code s-4xx">413</span> <code>ProblemDetails</code><span class="resp-desc">Avatar payload exceeds 512 KiB</span></li>
                   </ul>
                 </div>
                 </div>
@@ -2891,7 +2969,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>linkedMediaUserIds</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string[]</td></tr>
+                            <tr><td><code>linkedMediaUserIds</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string[] (max 50)</td></tr>
                           </tbody>
                         </table></div>
                 </div>
@@ -3270,7 +3348,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>name</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>url</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>enabled</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>subscribedEvents</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">WebhookEventType[]</td></tr><tr><td><code>signingSecret</code></td><td class="mono-cell">string</td></tr><tr><td><code>authHeaderName</code></td><td class="mono-cell">string</td></tr><tr><td><code>authHeaderValue</code></td><td class="mono-cell">string</td></tr><tr><td><code>cooldownSeconds</code></td><td class="mono-cell">integer</td></tr><tr><td><code>concurrentStreamThreshold</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bufferingSpikeThreshold</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bufferingWindowSeconds</code></td><td class="mono-cell">integer</td></tr><tr><td><code>transcode4kOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>transcodeSwOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>bandwidthThresholdMbps</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bandwidthWanOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>serverScope</code></td><td class="mono-cell">ALL | SELECTED</td></tr><tr><td><code>serverIds</code></td><td class="mono-cell">string[]</td></tr>
+                            <tr><td><code>name</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>url</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>enabled</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>subscribedEvents</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">WebhookEventType[]</td></tr><tr><td><code>signingSecret</code></td><td class="mono-cell">string</td></tr><tr><td><code>authHeaderName</code></td><td class="mono-cell">string</td></tr><tr><td><code>authHeaderValue</code></td><td class="mono-cell">string</td></tr><tr><td><code>cooldownSeconds</code></td><td class="mono-cell">integer</td></tr><tr><td><code>concurrentStreamThreshold</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bufferingSpikeThreshold</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bufferingWindowSeconds</code></td><td class="mono-cell">integer</td></tr><tr><td><code>transcode4kOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>transcodeSwOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>bandwidthThresholdMbps</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bandwidthWanOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>staleMediaUnwatchedDays</code></td><td class="mono-cell">integer (1..3650)</td></tr><tr><td><code>serverScope</code></td><td class="mono-cell">ALL | SELECTED</td></tr><tr><td><code>serverIds</code></td><td class="mono-cell">string[]</td></tr>
                           </tbody>
                         </table></div>
                 </div>
@@ -3319,7 +3397,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>name</code></td><td class="mono-cell">string</td></tr><tr><td><code>url</code></td><td class="mono-cell">string</td></tr><tr><td><code>enabled</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>subscribedEvents</code></td><td class="mono-cell">WebhookEventType[]</td></tr><tr><td><code>signingSecret</code></td><td class="mono-cell">string</td></tr><tr><td><code>clearSigningSecret</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>authHeaderName</code></td><td class="mono-cell">string</td></tr><tr><td><code>authHeaderValue</code></td><td class="mono-cell">string</td></tr><tr><td><code>clearAuthHeader</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>cooldownSeconds</code></td><td class="mono-cell">integer</td></tr><tr><td><code>concurrentStreamThreshold</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bufferingSpikeThreshold</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bufferingWindowSeconds</code></td><td class="mono-cell">integer</td></tr><tr><td><code>transcode4kOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>transcodeSwOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>bandwidthThresholdMbps</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bandwidthWanOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>serverScope</code></td><td class="mono-cell">ALL | SELECTED</td></tr><tr><td><code>serverIds</code></td><td class="mono-cell">string[]</td></tr>
+                            <tr><td><code>name</code></td><td class="mono-cell">string</td></tr><tr><td><code>url</code></td><td class="mono-cell">string</td></tr><tr><td><code>enabled</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>subscribedEvents</code></td><td class="mono-cell">WebhookEventType[]</td></tr><tr><td><code>signingSecret</code></td><td class="mono-cell">string</td></tr><tr><td><code>clearSigningSecret</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>authHeaderName</code></td><td class="mono-cell">string</td></tr><tr><td><code>authHeaderValue</code></td><td class="mono-cell">string</td></tr><tr><td><code>clearAuthHeader</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>cooldownSeconds</code></td><td class="mono-cell">integer</td></tr><tr><td><code>concurrentStreamThreshold</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bufferingSpikeThreshold</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bufferingWindowSeconds</code></td><td class="mono-cell">integer</td></tr><tr><td><code>transcode4kOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>transcodeSwOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>bandwidthThresholdMbps</code></td><td class="mono-cell">integer</td></tr><tr><td><code>bandwidthWanOnly</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>staleMediaUnwatchedDays</code></td><td class="mono-cell">integer (1..3650)</td></tr><tr><td><code>serverScope</code></td><td class="mono-cell">ALL | SELECTED</td></tr><tr><td><code>serverIds</code></td><td class="mono-cell">string[]</td></tr>
                           </tbody>
                         </table></div>
                 </div>
@@ -3478,7 +3556,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>targetId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>eventType</code></td><td>query</td><td class="mono-cell">transcode.started | stream.decision_changed | stream.concurrent_limit | stream.buffering_spike | bandwidth.threshold | stream.terminated | stream.terminate_failed | guardrail.warned | server.unreachable | server.recovered | server.realtime_degraded | server.realtime_restored | playback.started | playback.stopped | playback.paused | playback.resumed | playback.watched | library.item_added | library.sync_completed | library.sync_failed | user.new_device | user.added | user.access_revoked | auth.unlinked_user_login | auth.rate_limited | import.completed | import.failed | webhook.test</td><td>—</td></tr><tr><td><code>status</code></td><td>query</td><td class="mono-cell">DELIVERED | RETRYING | FAILED</td><td>—</td></tr><tr><td><code>limit</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr><tr><td><code>offset</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr>
+                      <tr><td><code>targetId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>eventType</code></td><td>query</td><td class="mono-cell">transcode.started | stream.decision_changed | stream.concurrent_limit | stream.buffering_spike | bandwidth.threshold | stream.terminated | stream.terminate_failed | guardrail.warned | server.unreachable | server.recovered | server.realtime_degraded | server.realtime_restored | playback.started | playback.stopped | playback.paused | playback.resumed | playback.watched | library.item_added | library.sync_completed | library.sync_failed | library.stale_media_detected | user.new_device | user.added | user.access_revoked | auth.unlinked_user_login | auth.rate_limited | import.completed | import.failed | webhook.test</td><td>—</td></tr><tr><td><code>status</code></td><td>query</td><td class="mono-cell">DELIVERED | RETRYING | FAILED</td><td>—</td></tr><tr><td><code>limit</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr><tr><td><code>offset</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -3994,9 +4072,9 @@
             <h3>Tautulli Compat (/api/v2)</h3>
             <span class="api-group-ct" data-group-count>1</span>
           </div>
-          <p class="api-group-desc">Opt-in Kometa and Seerr compatibility endpoint (ENABLE_TAUTULLI_COMPAT_API=true) authenticated with an Admin API key.</p>
+          <p class="api-group-desc">Opt-in Kometa, Seerr, and Maintainerr compatibility endpoint (ENABLE_TAUTULLI_COMPAT_API=true) authenticated with an Admin API key.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v2 answer a command of tautulli's api (administrator api keys only) tautulli compat (/api/v2) admin api key  cmd time_range stats_count stats_start stats_type stat_id section_id user_id rating_key media_type query_days grouping include_archived after before order_column order_dir start length draw">
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v2 answer a command of tautulli's api (administrator api keys only) tautulli compat (/api/v2) admin api key  cmd time_range stats_count stats_start stats_type stat_id section_id user_id rating_key parent_rating_key grandparent_rating_key media_type query_days grouping include_archived after before order_column order_dir start length draw">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v2</code>
@@ -4012,7 +4090,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>cmd</code> <span class="req" aria-label="required">*</span></td><td>query</td><td class="mono-cell">arnold | get_history | get_home_stats | get_item_user_stats | get_item_watch_time_stats | get_tautulli_info | get_user_watch_time_stats | status</td><td>—</td></tr><tr><td><code>time_range</code></td><td>query</td><td class="mono-cell">integer (0..36500)</td><td><code>30</code></td></tr><tr><td><code>stats_count</code></td><td>query</td><td class="mono-cell">integer (0..10000)</td><td><code>10</code></td></tr><tr><td><code>stats_start</code></td><td>query</td><td class="mono-cell">integer (0..10000)</td><td><code>0</code></td></tr><tr><td><code>stats_type</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>stat_id</code></td><td>query</td><td class="mono-cell">top_movies | popular_movies | top_tv | popular_tv | top_music | popular_music</td><td>—</td></tr><tr><td><code>section_id</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>user_id</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>media_type</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>query_days</code></td><td>query</td><td class="mono-cell">string</td><td><code>1,7,30,0</code></td></tr><tr><td><code>grouping</code></td><td>query</td><td class="mono-cell">0 | 1</td><td>—</td></tr><tr><td><code>include_archived</code></td><td>query</td><td class="mono-cell">0 | 1</td><td>—</td></tr><tr><td><code>after</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>before</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>order_column</code></td><td>query</td><td class="mono-cell">date | started | stopped | duration | full_title</td><td><code>date</code></td></tr><tr><td><code>order_dir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>start</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr><tr><td><code>length</code></td><td>query</td><td class="mono-cell">integer (1..1000)</td><td><code>25</code></td></tr><tr><td><code>draw</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>1</code></td></tr>
+                      <tr><td><code>cmd</code> <span class="req" aria-label="required">*</span></td><td>query</td><td class="mono-cell">arnold | get_children_metadata | get_history | get_home_stats | get_item_user_stats | get_item_watch_time_stats | get_metadata | get_tautulli_info | get_user_watch_time_stats | get_users | status</td><td>—</td></tr><tr><td><code>time_range</code></td><td>query</td><td class="mono-cell">integer (0..36500)</td><td><code>30</code></td></tr><tr><td><code>stats_count</code></td><td>query</td><td class="mono-cell">integer (0..10000)</td><td><code>10</code></td></tr><tr><td><code>stats_start</code></td><td>query</td><td class="mono-cell">integer (0..10000)</td><td><code>0</code></td></tr><tr><td><code>stats_type</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>stat_id</code></td><td>query</td><td class="mono-cell">top_movies | popular_movies | top_tv | popular_tv | top_music | popular_music</td><td>—</td></tr><tr><td><code>section_id</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>user_id</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>parent_rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>grandparent_rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>media_type</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>query_days</code></td><td>query</td><td class="mono-cell">string</td><td><code>1,7,30,0</code></td></tr><tr><td><code>grouping</code></td><td>query</td><td class="mono-cell">0 | 1</td><td>—</td></tr><tr><td><code>include_archived</code></td><td>query</td><td class="mono-cell">0 | 1</td><td>—</td></tr><tr><td><code>after</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>before</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>order_column</code></td><td>query</td><td class="mono-cell">date | started | stopped | duration | full_title</td><td><code>date</code></td></tr><tr><td><code>order_dir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>start</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr><tr><td><code>length</code></td><td>query</td><td class="mono-cell">integer (1..1000)</td><td><code>25</code></td></tr><tr><td><code>draw</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>1</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -4020,7 +4098,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>TautulliResponse</code><span class="resp-desc">The answer</span></li><li><span class="status-code s-4xx">400</span> <code>TautulliResponse</code><span class="resp-desc">Unknown command, or a parameter that is not supported or not valid</span></li><li><span class="status-code s-4xx">401</span> <code>TautulliResponse</code><span class="resp-desc">Missing or invalid API key</span></li><li><span class="status-code s-4xx">403</span> <code>TautulliResponse</code><span class="resp-desc">The API key does not belong to an administrator</span></li><li><span class="status-code s-4xx">404</span> <code>No content</code><span class="resp-desc">The Tautulli API is not enabled</span></li><li><span class="status-code s-5xx">500</span> <code>TautulliResponse</code><span class="resp-desc">Internal error</span></li><li><span class="status-code s-5xx">502</span> <code>TautulliResponse</code><span class="resp-desc">The media server is not connected</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>TautulliResponse</code><span class="resp-desc">The answer</span></li><li><span class="status-code s-4xx">400</span> <code>TautulliResponse</code><span class="resp-desc">Unknown command, or a parameter that is not supported or not valid</span></li><li><span class="status-code s-4xx">401</span> <code>TautulliResponse</code><span class="resp-desc">Missing or invalid API key</span></li><li><span class="status-code s-4xx">403</span> <code>TautulliResponse</code><span class="resp-desc">The API key does not belong to an administrator</span></li><li><span class="status-code s-4xx">404</span> <code>No content</code><span class="resp-desc">The Tautulli API is disabled, or the requested Plex item was not found</span></li><li><span class="status-code s-5xx">500</span> <code>TautulliResponse</code><span class="resp-desc">Internal error</span></li><li><span class="status-code s-5xx">502</span> <code>TautulliResponse</code><span class="resp-desc">The media server is unavailable or returned an incomplete media hierarchy</span></li>
                   </ul>
                 </div>
                 </div>
@@ -4051,12 +4129,12 @@
               <dd><code>*AtMs</code> is Unix epoch milliseconds, <code>*Ms</code> is milliseconds, and <code>*Sec</code> is seconds. <code>watchedDurationSec</code> is a single play; <code>watchDurationSec</code> is an aggregate total. Statistics default to UTC unless <code>tz</code> (IANA time zone) is passed.</dd>
             </div>
             <div class="conv-item">
-              <dt>Pagination styles</dt>
-              <dd><code>/api/v1/history</code> pages with 1-based <code>page</code> and <code>pageSize</code> (default <code>50</code>, max <code>100</code>). Guardrail audit, webhook deliveries, and stale media use <code>limit</code> and <code>offset</code>.</dd>
+              <dt>Pagination &amp; multi-select filtering</dt>
+              <dd><code>/api/v1/history</code> pages with 1-based <code>page</code> and <code>pageSize</code> (default <code>50</code>, max <code>100</code>), and accepts up to 50 repeated values (OR-matched) on <code>userId</code>, <code>mediaType</code>, <code>decision</code>, <code>transcodeCause</code>, <code>player</code>, and <code>platform</code>. Guardrail audit, webhook deliveries, and stale media use <code>limit</code> and <code>offset</code>.</dd>
             </div>
             <div class="conv-item">
               <dt>Request body limits</dt>
-              <dd>General JSON endpoints cap at <strong>64 KiB</strong> (<code>413</code>). Avatar uploads cap at <strong>512 KiB</strong>. Legacy Tautulli multipart imports cap at <strong>256 MiB</strong>; chunked staged uploads support up to <strong>1 GiB</strong> (8 MiB chunks, optional <code>gzip</code>).</dd>
+              <dd>General JSON endpoints cap at <strong>64 KiB</strong> (<code>413</code>). Avatar uploads cap at <strong>512 KiB</strong> (<code>413</code>). Legacy Tautulli multipart imports cap at <strong>256 MiB</strong>; chunked staged uploads support up to <strong>1 GiB</strong> (8 MiB chunks, optional <code>gzip</code>).</dd>
             </div>
             <div class="conv-item">
               <dt>Rate limiting</dt>
@@ -4109,7 +4187,7 @@
 
         <section id="sse" class="api-ref-section">
           <h2>SSE Live Events (<code>/api/v1/streams/events</code>)</h2>
-          <p class="api-group-desc">Uncompressed <code>text/event-stream</code> push feed. On connect, Miru sends an initial <code>snapshot</code> (and <code>server_status</code> when visible), followed by RBAC-filtered incremental frames and 15-second keepalives.</p>
+          <p class="api-group-desc">Uncompressed <code>text/event-stream</code> push feed. On connect, Miru sends an initial <code>snapshot</code> (and <code>server_status</code> when visible), followed by RBAC-filtered incremental frames and 15-second keepalives. Active streams close automatically if credentials are revoked or permissions change.</p>
           <div class="api-table-wrap">
             <table class="api-table">
               <thead><tr><th>Event</th><th>Payload</th></tr></thead>

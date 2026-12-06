@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>miru · Media server telemetry</title>
-  <meta name="description" content="miru is a lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service built with Kotlin/Ktor and a SvelteKit PWA in a 73.5 MiB Distroless container.">
+  <meta name="description" content="miru is a lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service built with Kotlin/Ktor and a SvelteKit PWA in a 76.9 MiB Distroless container.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru">
@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=4">
+  <link rel="stylesheet" href="/_shared/theme.css?v=5">
   <script src="/_shared/site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
@@ -73,7 +73,7 @@
 
       <div class="hero-body">
         <h1 class="app-name">miru</h1>
-        <p class="lede">Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics. Built with Kotlin, Ktor, Arrow-kt, and a SvelteKit PWA in a 73.5 MiB Distroless container.</p>
+        <p class="lede">Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics. Built with Kotlin, Ktor, Arrow-kt, and a SvelteKit PWA in a 76.9 MiB Distroless container.</p>
 
         <div class="install">
           <code id="install-cmd" tabindex="0">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:latest</code>
@@ -155,7 +155,7 @@
           </article>
           <article class="card">
             <h3>One small, self-contained image</h3>
-            <p>The API and installable PWA ship together in a 73.5 MiB Distroless container, complete with <code>/healthz</code>, <code>/readyz</code>, and a live OpenAPI spec.</p>
+            <p>The API and installable PWA ship together in a 76.9 MiB Distroless container, complete with <code>/healthz</code>, <code>/readyz</code>, and a live OpenAPI spec.</p>
           </article>
         </div>
       </div>
@@ -164,61 +164,73 @@
     <section id="benchmarks">
       <div class="wrap">
         <div class="section-head">
-          <h2>Measured against Tautulli</h2>
-          <p>Containerized side-by-side benchmarks against Tautulli v2.19.1 on a shared 10,000-play library under identical <code>2 vCPU / 512 MiB</code> limits.</p>
+          <h2>Measured against Tautulli &amp; Tracearr</h2>
+          <p>Containerized side-by-side benchmarks against Tautulli v2.19.1 and Tracearr v3.3.0 (TimescaleDB + Redis) on a shared 10,000-play library under identical <code>2 vCPU / 512 MiB</code> app limits.</p>
         </div>
 
         <div class="stats">
           <article class="stat">
-            <span class="stat-value">18×</span>
-            <h3>Faster live UI updates</h3>
-            <p class="stat-note">Real-time WebSocket + SSE push updates the dashboard in half a second with 6.9× less live traffic than polling.</p>
-            <div class="bench-bars" role="group" aria-label="Live update latency comparison: Miru 0.53s vs Tautulli 9.5s">
+            <span class="stat-value">5×–13×</span>
+            <h3>Higher uncached history throughput</h3>
+            <p class="stat-note">10 concurrent clients reading 50-row page-1 history straight from the database at 4.1 ms median — deep page 20 hits 2,516 req/s (up to 26× faster).</p>
+            <div class="bench-bars" role="group" aria-label="Concurrent uncached history throughput comparison: Miru SQLite 2,223 req/s, Tracearr 416 req/s, Tautulli 175 req/s">
               <div class="bench-row">
-                <div class="bench-meta"><span>Miru</span><strong>0.53 s</strong></div>
-                <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-6"></span></div>
+                <div class="bench-meta"><span>Miru (SQLite)</span><strong>2,223 req/s</strong></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-100"></span></div>
               </div>
               <div class="bench-row">
-                <div class="bench-meta"><span>Tautulli</span><span>9.5 s</span></div>
+                <div class="bench-meta"><span>Tracearr</span><span>416 req/s</span></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-19"></span></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta"><span>Tautulli</span><span>175 req/s</span></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-8"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="stat">
+            <span class="stat-value">8×–36×</span>
+            <h3>Faster uncached analytics</h3>
+            <p class="stat-note">All-time overview stats computed from Rollups v3 with the cache cleared before every request. Warm 10-client load reaches 7,120 req/s on PostgreSQL.</p>
+            <div class="bench-bars" role="group" aria-label="Uncached all-time analytics latency comparison: Miru SQLite 2.2 ms, Tracearr 17.0 ms, Tautulli 78.1 ms">
+              <div class="bench-row">
+                <div class="bench-meta"><span>Miru (SQLite)</span><strong>2.2 ms</strong></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-3"></span></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta"><span>Tracearr</span><span>17.0 ms</span></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-22"></span></div>
+              </div>
+              <div class="bench-row">
+                <div class="bench-meta"><span>Tautulli</span><span>78.1 ms</span></div>
                 <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-100"></span></div>
               </div>
             </div>
           </article>
 
           <article class="stat">
-            <span class="stat-value">126×</span>
-            <h3>Higher concurrent analytics throughput</h3>
-            <p class="stat-note">An in-memory stats cache, cleared on every new play, serves 10 clients 30-day stats at 2.7 ms median on PostgreSQL. Paginated history, straight from the database, runs at 2,354 req/s.</p>
-            <div class="bench-bars" role="group" aria-label="Concurrent 30-day analytics throughput comparison: Miru 3,390 req/s vs Tautulli 27 req/s">
+            <span class="stat-value">25×</span>
+            <h3>Smaller stack than Tracearr</h3>
+            <p class="stat-note">Single 76.9 MiB compressed Distroless container (194.8 MiB unpacked) with embedded SQLite — 4.4× less idle stack RAM and 3× lighter cold UI load than Tracearr.</p>
+            <div class="bench-bars" role="group" aria-label="Unpacked full-stack container image comparison: Miru SQLite 194.8 MiB, Tautulli 296.1 MiB, Tracearr stack 4,927.1 MiB">
               <div class="bench-row">
-                <div class="bench-meta"><span>Miru (PG)</span><strong>3,390 req/s</strong></div>
-                <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-100"></span></div>
+                <div class="bench-meta"><span>Miru (SQLite)</span><strong>194.8 MiB</strong></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-4"></span></div>
               </div>
               <div class="bench-row">
-                <div class="bench-meta"><span>Tautulli</span><span>27 req/s</span></div>
-                <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-1"></span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="stat">
-            <span class="stat-value">6×</span>
-            <h3>Faster cached artwork</h3>
-            <p class="stat-note">In-memory poster caching serves repeated thumbnails at 0.81 ms median across 10 clients — paired with a 73.5 MiB Distroless image.</p>
-            <div class="bench-bars" role="group" aria-label="Cached artwork throughput comparison: Miru 9,632 req/s vs Tautulli 1,550 req/s">
-              <div class="bench-row">
-                <div class="bench-meta"><span>Miru</span><strong>9,632 req/s</strong></div>
-                <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-100"></span></div>
+                <div class="bench-meta"><span>Tautulli</span><span>296.1 MiB</span></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-6"></span></div>
               </div>
               <div class="bench-row">
-                <div class="bench-meta"><span>Tautulli</span><span>1,550 req/s</span></div>
-                <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-16"></span></div>
+                <div class="bench-meta"><span>Tracearr (stack)</span><span>4,927.1 MiB</span></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-100"></span></div>
               </div>
             </div>
           </article>
         </div>
 
-        <p class="bench-note">Trade-off: Tautulli uses less RAM (82 MiB vs. Miru's 171–198 MiB JVM working set after an import and under load). See all SQLite, PostgreSQL, cold-start, and browser numbers in <a href="https://github.com/hononeko/miru/blob/main/docs/benchmarks.md"><code>docs/benchmarks.md</code></a>.</p>
+        <p class="bench-note">Trade-offs: Tautulli uses less RAM (109–110 MiB vs. Miru's 196–199 MiB SQLite / 255–257 MiB PostgreSQL stack, and 812–883 MiB for Tracearr) and paints earlier on cold load (196 ms vs. 252 ms LCP). Miru's intentional 500 ms live-event debounce updates the UI in ~0.52 s (18× faster than Tautulli's 9.5 s poll), while Tracearr's undebounced Socket.io pushes start/stop in 31–34 ms (pause in 2.03 s). See all SQLite, PostgreSQL, uncached vs. warm, cold-start (1.09 s), 10k-play import (1.41 s), and browser numbers in <a href="https://github.com/hononeko/miru/blob/main/docs/benchmarks.md"><code>docs/benchmarks.md</code></a>.</p>
       </div>
     </section>
 
