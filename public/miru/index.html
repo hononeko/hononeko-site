@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=5">
+  <link rel="stylesheet" href="/_shared/theme.css?v=6">
   <script src="/_shared/site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
@@ -210,27 +210,27 @@
           </article>
 
           <article class="stat">
-            <span class="stat-value">25×</span>
-            <h3>Smaller stack than Tracearr</h3>
-            <p class="stat-note">Single 76.9 MiB compressed Distroless container (194.8 MiB unpacked) with embedded SQLite — 4.4× less idle stack RAM and 3× lighter cold UI load than Tracearr.</p>
-            <div class="bench-bars" role="group" aria-label="Unpacked full-stack container image comparison: Miru SQLite 194.8 MiB, Tautulli 296.1 MiB, Tracearr stack 4,927.1 MiB">
+            <span class="stat-value">4.4×</span>
+            <h3>Less stack RAM than Tracearr</h3>
+            <p class="stat-note">Idle working set stays at 199.3 MiB on SQLite (255.1 MiB with PostgreSQL 17) in a single 76.9 MiB Distroless image — with 3× lighter cold UI load than Tracearr.</p>
+            <div class="bench-bars" role="group" aria-label="Idle full-stack RAM comparison: Miru SQLite 199.3 MiB, Tautulli 109.4 MiB, Tracearr stack 883.3 MiB">
               <div class="bench-row">
-                <div class="bench-meta"><span>Miru (SQLite)</span><strong>194.8 MiB</strong></div>
-                <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-4"></span></div>
+                <div class="bench-meta"><span>Miru (SQLite)</span><strong>199.3 MiB</strong></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-23"></span></div>
               </div>
               <div class="bench-row">
-                <div class="bench-meta"><span>Tautulli</span><span>296.1 MiB</span></div>
-                <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-6"></span></div>
+                <div class="bench-meta"><span>Tautulli</span><span>109.4 MiB</span></div>
+                <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-12"></span></div>
               </div>
               <div class="bench-row">
-                <div class="bench-meta"><span>Tracearr (stack)</span><span>4,927.1 MiB</span></div>
+                <div class="bench-meta"><span>Tracearr (stack)</span><span>883.3 MiB</span></div>
                 <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-100"></span></div>
               </div>
             </div>
           </article>
         </div>
 
-        <p class="bench-note">Trade-offs: Tautulli uses less RAM (109–110 MiB vs. Miru's 196–199 MiB SQLite / 255–257 MiB PostgreSQL stack, and 812–883 MiB for Tracearr) and paints earlier on cold load (196 ms vs. 252 ms LCP). Miru's intentional 500 ms live-event debounce updates the UI in ~0.52 s (18× faster than Tautulli's 9.5 s poll), while Tracearr's undebounced Socket.io pushes start/stop in 31–34 ms (pause in 2.03 s). See all SQLite, PostgreSQL, uncached vs. warm, cold-start (1.09 s), 10k-play import (1.41 s), and browser numbers in <a href="https://github.com/hononeko/miru/blob/main/docs/benchmarks.md"><code>docs/benchmarks.md</code></a>.</p>
+        <p class="bench-note">Trade-offs: Tautulli uses less RAM (109–110 MiB vs. Miru's 196–199 MiB SQLite / 255–257 MiB PostgreSQL stack under idle and active load) and paints earlier on cold load (196 ms vs. 252 ms LCP). Miru's intentional 500 ms live-event debounce updates the UI in ~0.52 s (18× faster than Tautulli's 9.5 s poll), while Tracearr's undebounced Socket.io pushes start/stop in 31–34 ms (pause in 2.03 s). See all SQLite, PostgreSQL, uncached vs. warm, cold-start (1.09 s), 10k-play import (1.41 s), and browser numbers in <a href="https://github.com/hononeko/miru/blob/main/docs/benchmarks.md"><code>docs/benchmarks.md</code></a>.</p>
       </div>
     </section>
 
