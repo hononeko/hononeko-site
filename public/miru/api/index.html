@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=5">
+  <link rel="stylesheet" href="/_shared/theme.css?v=6">
   <script src="/_shared/site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
@@ -65,7 +65,7 @@
       <div class="hero-docs-row">
         <div class="hero-body">
           <h1 class="app-name">miru <span class="app-sub">REST API</span></h1>
-          <p class="lede">OpenAPI 3.1 contract for live stream SSE, playback history, library analytics, guardrails, webhooks, and admin workflows — 97 operations under <code>/api/v1</code>, probes, metrics, and opt-in <code>/api/v2</code>.</p>
+          <p class="lede">OpenAPI 3.1 contract for live stream SSE, playback history, library analytics, guardrails, webhooks, and admin workflows — 97 operations under <code>/api/v1</code>, probes, metrics, and opt-in per-server <code>/tautulli/{serverRef}/api/v2</code>.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/hononeko/miru/blob/main/src/main/resources/openapi/openapi.yaml">OpenAPI 3.1 YAML</a>
@@ -103,13 +103,13 @@
           <li><a href="#sec-stats" data-rail-sec="sec-stats"><span>Stats, Wrapped &amp; Highlights</span><span class="api-ct">7</span></a></li>
           <li><a href="#sec-libraries" data-rail-sec="sec-libraries"><span>Libraries</span><span class="api-ct">10</span></a></li>
           <li><a href="#sec-media-artwork" data-rail-sec="sec-media-artwork"><span>Media &amp; Artwork Proxy</span><span class="api-ct">4</span></a></li>
-          <li><a href="#sec-servers" data-rail-sec="sec-servers"><span>Servers &amp; Onboarding</span><span class="api-ct">13</span></a></li>
+          <li><a href="#sec-servers" data-rail-sec="sec-servers"><span>Servers &amp; Onboarding</span><span class="api-ct">12</span></a></li>
           <li><a href="#sec-admin-accounts" data-rail-sec="sec-admin-accounts"><span>Admin: Accounts &amp; API Keys</span><span class="api-ct">14</span></a></li>
           <li><a href="#sec-admin-guardrails" data-rail-sec="sec-admin-guardrails"><span>Admin: Stream Guardrails</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-admin-webhooks" data-rail-sec="sec-admin-webhooks"><span>Admin: Outbound Webhooks</span><span class="api-ct">7</span></a></li>
           <li><a href="#sec-admin-jobs" data-rail-sec="sec-admin-jobs"><span>Admin: Scheduled Jobs</span><span class="api-ct">4</span></a></li>
           <li><a href="#sec-admin-imports" data-rail-sec="sec-admin-imports"><span>Admin: Tautulli Importer</span><span class="api-ct">7</span></a></li>
-          <li><a href="#sec-tautulli-v2" data-rail-sec="sec-tautulli-v2"><span>Tautulli Compat (/api/v2)</span><span class="api-ct">1</span></a></li>
+          <li><a href="#sec-tautulli-v2" data-rail-sec="sec-tautulli-v2"><span>Tautulli Compat (v2)</span><span class="api-ct">2</span></a></li>
               </ul>
             </div>
           </nav>
@@ -2057,41 +2057,10 @@
         <section class="api-group" id="sec-servers" data-api-group>
           <div class="api-group-head">
             <h3>Servers &amp; Onboarding</h3>
-            <span class="api-group-ct" data-group-count>13</span>
+            <span class="api-group-ct" data-group-count>12</span>
           </div>
-          <p class="api-group-desc">Configured media server status, settings, disconnect/delete lifecycle, Plex PIN OAuth, and Jellyfin Quick Connect.</p>
+          <p class="api-group-desc">Multi-instance media server status, manual connect, settings &amp; slugs, disconnect/delete lifecycle, Plex PIN OAuth, and Jellyfin Quick Connect.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/admin/plex/status get current plex connection status and credential source servers &amp; onboarding admin ">
-              <summary class="ep-head">
-                <span class="method m-get">GET</span>
-                <code class="ep-path">/api/v1/admin/plex/status</code>
-                <span class="ep-sum">Get current Plex connection status and credential source</span>
-                <span class="ep-badges">
-                  <span class="auth-badge auth-admin">Admin</span>
-                </span>
-              </summary>
-              <div class="ep-body">
-                <div class="ep-spec">
-                  
-                  
-                  <div class="ep-block">
-                  <h4>Responses</h4>
-                  <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>PlexConnectionStatus</code><span class="resp-desc">Plex connection status</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li>
-                  </ul>
-                </div>
-                </div>
-                <div class="ep-block ep-curl">
-                  <div class="code-bar">
-                    <span>cURL</span>
-                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-50">Copy</button>
-                  </div>
-                  <pre class="term term-sm" id="curl-ep-50" tabindex="0">curl -fsS \
-  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
-  &quot;http://localhost:8080/api/v1/admin/plex/status&quot;</pre>
-                </div>
-              </div>
-            </details>
             <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/plex/oauth/start start a plex pin oauth session servers &amp; onboarding admin leader">
               <summary class="ep-head">
                 <span class="method m-post">POST</span>
@@ -2222,7 +2191,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>pinId</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">integer</td></tr><tr><td><code>machineId</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>connectionUri</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr>
+                            <tr><td><code>pinId</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">integer</td></tr><tr><td><code>machineId</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>connectionUri</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr>
                           </tbody>
                         </table></div>
                 </div>
@@ -2246,37 +2215,6 @@
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/admin/jellyfin/status get current jellyfin connection status and credential source servers &amp; onboarding admin ">
-              <summary class="ep-head">
-                <span class="method m-get">GET</span>
-                <code class="ep-path">/api/v1/admin/jellyfin/status</code>
-                <span class="ep-sum">Get current Jellyfin connection status and credential source</span>
-                <span class="ep-badges">
-                  <span class="auth-badge auth-admin">Admin</span>
-                </span>
-              </summary>
-              <div class="ep-body">
-                <div class="ep-spec">
-                  
-                  
-                  <div class="ep-block">
-                  <h4>Responses</h4>
-                  <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>JellyfinConnectionStatus</code><span class="resp-desc">Jellyfin connection status</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li>
-                  </ul>
-                </div>
-                </div>
-                <div class="ep-block ep-curl">
-                  <div class="code-bar">
-                    <span>cURL</span>
-                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-55">Copy</button>
-                  </div>
-                  <pre class="term term-sm" id="curl-ep-55" tabindex="0">curl -fsS \
-  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
-  &quot;http://localhost:8080/api/v1/admin/jellyfin/status&quot;</pre>
-                </div>
-              </div>
-            </details>
             <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/jellyfin/quick-connect validate a jellyfin server url and initiate a quick connect session servers &amp; onboarding admin leader">
               <summary class="ep-head">
                 <span class="method m-post">POST</span>
@@ -2295,7 +2233,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>baseUrl</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr>
+                            <tr><td><code>baseUrl</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr>
                           </tbody>
                         </table></div>
                 </div>
@@ -2421,6 +2359,48 @@
                 </div>
               </div>
             </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/servers/connect connect a plex or jellyfin media server manually using its base url and token or api key (admin only) servers &amp; onboarding admin leader servertype baseurl token externalurl slug name">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/servers/connect</code>
+                <span class="ep-sum">Connect a Plex or Jellyfin media server manually using its base URL and token or API key (admin only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>serverType</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">plex | jellyfin</td></tr><tr><td><code>baseUrl</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>token</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr><tr><td><code>name</code></td><td class="mono-cell">string</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>ConnectMediaServerResponse</code><span class="resp-desc">Media server verified, persisted, and activated</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server type, URL, SSRF-blocked target, token, slug, name, or missing/invalid MIRU_ENCRYPTION_KEY</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Requested slug is already in use by another media server</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Rate limit exceeded for admin outbound server probes</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Upstream server rejected the credentials or could not be reached</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-98">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-98" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;serverType&quot;:&quot;plex&quot;,&quot;baseUrl&quot;:&quot;http://plex:32400&quot;,&quot;token&quot;:&quot;&lt;value&gt;&quot;,&quot;slug&quot;:&quot;plex-main&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/servers/connect&quot;</pre>
+                </div>
+              </div>
+            </details>
             <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/servers/{id}/disconnect disconnect a ui-configured media server while preserving its playback history, users, and libraries (admin only) servers &amp; onboarding admin leader id">
               <summary class="ep-head">
                 <span class="method m-post">POST</span>
@@ -2461,11 +2441,11 @@
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="PATCH" data-auth="admin" data-leader="0" data-search="patch /api/v1/admin/servers/{id} update configurable settings (external url) for a media server (admin only) servers &amp; onboarding admin  id">
+            <details class="api-ep" data-method="PATCH" data-auth="admin" data-leader="0" data-search="patch /api/v1/admin/servers/{id} update configurable settings (external url and/or slug) for a media server (admin only) servers &amp; onboarding admin  id externalurl slug">
               <summary class="ep-head">
                 <span class="method m-patch">PATCH</span>
                 <code class="ep-path">/api/v1/admin/servers/{id}</code>
-                <span class="ep-sum">Update configurable settings (external URL) for a media server (admin only)</span>
+                <span class="ep-sum">Update configurable settings (external URL and/or slug) for a media server (admin only)</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-admin">Admin</span>
                 </span>
@@ -2486,14 +2466,14 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr>
+                            <tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr>
                           </tbody>
                         </table></div>
                 </div>
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>AdminServerStatusDto</code><span class="resp-desc">Updated media server status</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server ID or external URL</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media server not found</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li>
+                    <li><span class="status-code s-2xx">200</span> <code>AdminServerStatusDto</code><span class="resp-desc">Updated media server status</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server ID, external URL, or slug</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media server not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Slug is already in use by another media server</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li>
                   </ul>
                 </div>
                 </div>
@@ -4069,16 +4049,16 @@
 
         <section class="api-group" id="sec-tautulli-v2" data-api-group>
           <div class="api-group-head">
-            <h3>Tautulli Compat (/api/v2)</h3>
-            <span class="api-group-ct" data-group-count>1</span>
+            <h3>Tautulli Compat (/tautulli/{serverRef})</h3>
+            <span class="api-group-ct" data-group-count>2</span>
           </div>
-          <p class="api-group-desc">Opt-in Kometa, Seerr, and Maintainerr compatibility endpoint (ENABLE_TAUTULLI_COMPAT_API=true) authenticated with an Admin API key.</p>
+          <p class="api-group-desc">Opt-in per-Plex-server Tautulli v2 compatibility API and Seerr deep-link redirect (ENABLE_TAUTULLI_COMPAT_API=true) for Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v2 answer a command of tautulli's api (administrator api keys only) tautulli compat (/api/v2) admin api key  cmd time_range stats_count stats_start stats_type stat_id section_id user_id rating_key parent_rating_key grandparent_rating_key media_type query_days grouping include_archived after before order_column order_dir start length draw">
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /tautulli/{serverref}/api/v2 answer a command of tautulli's api for a specific plex server (administrator api keys only) tautulli compat (/tautulli/{serverref}) admin api key  serverref cmd session_key session_id search time_range stats_count stats_start stats_type stat_id section_id user_id rating_key parent_rating_key grandparent_rating_key media_type query_days grouping include_archived after before order_column order_dir start length draw">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
-                <code class="ep-path">/api/v2</code>
-                <span class="ep-sum">Answer a command of Tautulli's API (administrator API keys only)</span>
+                <code class="ep-path">/tautulli/{serverRef}/api/v2</code>
+                <span class="ep-sum">Answer a command of Tautulli's API for a specific Plex server (administrator API keys only)</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-admin">Admin API Key</span>
                 </span>
@@ -4090,7 +4070,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>cmd</code> <span class="req" aria-label="required">*</span></td><td>query</td><td class="mono-cell">arnold | get_children_metadata | get_history | get_home_stats | get_item_user_stats | get_item_watch_time_stats | get_metadata | get_tautulli_info | get_user_watch_time_stats | get_users | status</td><td>—</td></tr><tr><td><code>time_range</code></td><td>query</td><td class="mono-cell">integer (0..36500)</td><td><code>30</code></td></tr><tr><td><code>stats_count</code></td><td>query</td><td class="mono-cell">integer (0..10000)</td><td><code>10</code></td></tr><tr><td><code>stats_start</code></td><td>query</td><td class="mono-cell">integer (0..10000)</td><td><code>0</code></td></tr><tr><td><code>stats_type</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>stat_id</code></td><td>query</td><td class="mono-cell">top_movies | popular_movies | top_tv | popular_tv | top_music | popular_music</td><td>—</td></tr><tr><td><code>section_id</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>user_id</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>parent_rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>grandparent_rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>media_type</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>query_days</code></td><td>query</td><td class="mono-cell">string</td><td><code>1,7,30,0</code></td></tr><tr><td><code>grouping</code></td><td>query</td><td class="mono-cell">0 | 1</td><td>—</td></tr><tr><td><code>include_archived</code></td><td>query</td><td class="mono-cell">0 | 1</td><td>—</td></tr><tr><td><code>after</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>before</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>order_column</code></td><td>query</td><td class="mono-cell">date | started | stopped | duration | full_title</td><td><code>date</code></td></tr><tr><td><code>order_dir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>start</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr><tr><td><code>length</code></td><td>query</td><td class="mono-cell">integer (1..1000)</td><td><code>25</code></td></tr><tr><td><code>draw</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>1</code></td></tr>
+                      <tr><td><code>serverRef</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>cmd</code> <span class="req" aria-label="required">*</span></td><td>query</td><td class="mono-cell">arnold | get_activity | get_children_metadata | get_history | get_home_stats | get_item_user_stats | get_item_watch_time_stats | get_libraries | get_libraries_table | get_library_names | get_metadata | get_server_info | get_tautulli_info | get_user_watch_time_stats | get_users | status</td><td>—</td></tr><tr><td><code>session_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>session_id</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>search</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>time_range</code></td><td>query</td><td class="mono-cell">integer (0..36500)</td><td><code>30</code></td></tr><tr><td><code>stats_count</code></td><td>query</td><td class="mono-cell">integer (0..10000)</td><td><code>10</code></td></tr><tr><td><code>stats_start</code></td><td>query</td><td class="mono-cell">integer (0..10000)</td><td><code>0</code></td></tr><tr><td><code>stats_type</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>stat_id</code></td><td>query</td><td class="mono-cell">top_movies | popular_movies | top_tv | popular_tv | top_music | popular_music | top_users</td><td>—</td></tr><tr><td><code>section_id</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>user_id</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>parent_rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>grandparent_rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>media_type</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>query_days</code></td><td>query</td><td class="mono-cell">string</td><td><code>1,7,30,0</code></td></tr><tr><td><code>grouping</code></td><td>query</td><td class="mono-cell">0 | 1</td><td>—</td></tr><tr><td><code>include_archived</code></td><td>query</td><td class="mono-cell">0 | 1</td><td>—</td></tr><tr><td><code>after</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>before</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>order_column</code></td><td>query</td><td class="mono-cell">date | started | stopped | duration | full_title</td><td><code>date</code></td></tr><tr><td><code>order_dir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>start</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr><tr><td><code>length</code></td><td>query</td><td class="mono-cell">integer (1..1000)</td><td><code>25</code></td></tr><tr><td><code>draw</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>1</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -4098,7 +4078,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>TautulliResponse</code><span class="resp-desc">The answer</span></li><li><span class="status-code s-4xx">400</span> <code>TautulliResponse</code><span class="resp-desc">Unknown command, or a parameter that is not supported or not valid</span></li><li><span class="status-code s-4xx">401</span> <code>TautulliResponse</code><span class="resp-desc">Missing or invalid API key</span></li><li><span class="status-code s-4xx">403</span> <code>TautulliResponse</code><span class="resp-desc">The API key does not belong to an administrator</span></li><li><span class="status-code s-4xx">404</span> <code>No content</code><span class="resp-desc">The Tautulli API is disabled, or the requested Plex item was not found</span></li><li><span class="status-code s-5xx">500</span> <code>TautulliResponse</code><span class="resp-desc">Internal error</span></li><li><span class="status-code s-5xx">502</span> <code>TautulliResponse</code><span class="resp-desc">The media server is unavailable or returned an incomplete media hierarchy</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>TautulliResponse</code><span class="resp-desc">The answer</span></li><li><span class="status-code s-4xx">400</span> <code>TautulliResponse</code><span class="resp-desc">Invalid or non-Plex serverRef, unknown command, or an unsupported/invalid parameter</span></li><li><span class="status-code s-4xx">401</span> <code>TautulliResponse</code><span class="resp-desc">Missing or invalid API key</span></li><li><span class="status-code s-4xx">403</span> <code>TautulliResponse</code><span class="resp-desc">The API key does not belong to an administrator</span></li><li><span class="status-code s-4xx">404</span> <code>TautulliResponse</code><span class="resp-desc">The Tautulli API is disabled, serverRef was not found, or the requested Plex item was not found</span></li><li><span class="status-code s-5xx">500</span> <code>TautulliResponse</code><span class="resp-desc">Internal error</span></li><li><span class="status-code s-5xx">502</span> <code>TautulliResponse</code><span class="resp-desc">The media server is unavailable or returned an incomplete media hierarchy</span></li>
                   </ul>
                 </div>
                 </div>
@@ -4109,7 +4089,45 @@
                   </div>
                   <pre class="term term-sm" id="curl-ep-95" tabindex="0">curl -fsS \
   -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
-  &quot;http://localhost:8080/api/v2?cmd=get_home_stats&amp;time_range=30&quot;</pre>
+  &quot;http://localhost:8080/tautulli/plex-main/api/v2?cmd=get_home_stats&amp;time_range=30&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="public" data-leader="0" data-search="get /tautulli/{serverref}/info redirect seerr open in tautulli links to miru playback history scoped to the target plex server tautulli compat (/tautulli/{serverref}) public  serverref rating_key">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/tautulli/{serverRef}/info</code>
+                <span class="ep-sum">Redirect Seerr &quot;Open in Tautulli&quot; links to Miru Playback History scoped to the target Plex server</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-public">Public</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>serverRef</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>rating_key</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-3xx">302</span> <code>No content</code><span class="resp-desc">Redirect to Playback History media details modal scoped to the resolved server</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid or non-Plex serverRef</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">The Tautulli API is disabled or serverRef was not found</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-99">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-99" tabindex="0">curl -fsS -I \
+  &quot;http://localhost:8080/tautulli/plex-main/info?rating_key=12345&quot;</pre>
                 </div>
               </div>
             </details>
@@ -4138,7 +4156,7 @@
             </div>
             <div class="conv-item">
               <dt>Rate limiting</dt>
-              <dd><code>POST /api/v1/auth/login</code> and <code>POST /api/v1/auth/setup</code> enforce sliding-window per-IP and per-account limits, returning <code>429 Too Many Requests</code> with a <code>Retry-After</code> header.</dd>
+              <dd><code>POST /api/v1/auth/login</code>, <code>POST /api/v1/auth/setup</code>, <code>POST /api/v1/auth/me/password</code>, OIDC flows, and outbound admin server probes (<code>POST /api/v1/admin/servers/connect</code>) enforce sliding-window rate limits, returning <code>429 Too Many Requests</code> with a <code>Retry-After</code> header.</dd>
             </div>
             <div class="conv-item">
               <dt>Leader-only routes (PostgreSQL HA)</dt>
