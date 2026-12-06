@@ -802,11 +802,11 @@ main section {
 }
 
 .bench-w-3 { width: 3%; }
-.bench-w-4 { width: 4%; }
-.bench-w-6 { width: 6%; }
 .bench-w-8 { width: 8%; }
+.bench-w-12 { width: 12%; }
 .bench-w-19 { width: 19%; }
 .bench-w-22 { width: 22%; }
+.bench-w-23 { width: 23%; }
 .bench-w-100 { width: 100%; }
 
 .bench-note {
