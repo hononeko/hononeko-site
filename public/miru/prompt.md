@@ -8,6 +8,7 @@ When configuring options beyond the basics below (OIDC, PostgreSQL leader electi
 
 - Always generate strong 32+ character secrets for `AUTH_SESSION_SECRET` (unless `AUTH_MODE=none`) and `MIRU_ENCRYPTION_KEY` (e.g., `openssl rand -base64 48`).
 - **Keep `MIRU_ENCRYPTION_KEY` stable across restarts and upgrades**—rotating it without migration makes previously saved Plex/Jellyfin credentials unreadable.
+- Never use removed 1.x `PLEX_*`/`JELLYFIN_*` env vars or Helm `plex.*`/`jellyfin.*` values—Miru 2.0 rejects them on startup/render. Connect servers via **Admin → Servers**, `POST /api/v1/admin/servers/connect`, or declarative `MEDIA_SERVER_<KEY>_*` / `mediaServers.servers[]`.
 - Never commit `.env` files, session secrets, encryption keys, or media server tokens to git.
 - Confirm the user's choices below and target directory or Kubernetes context before creating files or applying changes.
 
@@ -21,7 +22,7 @@ Check available tooling (`command -v docker kubectl helm openssl || true`) and a
      - On Docker Compose: ask where to store the database—default Docker named volume (`miru-data:/data`, inherits UID/GID `10001` automatically) or a host bind-mount directory (if bind-mounting, `chown 10001:10001 <dir>` first).
      - On Kubernetes: uses a PVC at `/data` by default (keep `strategy.type: Recreate` or `StatefulSet`).
    - **PostgreSQL** (`DB_ENGINE=postgres`):
-     - Ask whether they want to **reuse an existing PostgreSQL server** (get host/port/db/user and secret strategy) or **deploy a PostgreSQL container alongside Miru** (documented in `docs/docker-compose.yml` using `postgres:17-alpine`). With PostgreSQL, Miru stores nothing on disk, so the `/data` volume/PVC is omitted.
+     - Ask whether they want to **reuse an existing PostgreSQL server** (get host/port/db/user and secret strategy) or **deploy a PostgreSQL container alongside Miru** (documented in `docs/docker-compose.yml` using `postgres:17-alpine`). With PostgreSQL, the `/data` volume/PVC is omitted by default (optionally mount a persistent volume at `/data` or `ARTWORK_CACHE_DISK_DIR` if you want L2 on-disk artwork caching).
      - On Kubernetes with PostgreSQL, ask if they want zero-downtime `RollingUpdate` with `leaderElection.enabled: true`.
 3. **Authentication (`AUTH_MODE`):**
    - `local` (default) — username/password via first-run Admin setup (or `MIRU_ADMIN_USERNAME` + `MIRU_ADMIN_PASSWORD`, 12+ chars with upper, lower, and digit).
@@ -55,7 +56,8 @@ Adapt `docker-compose.yml` to the user's answers before starting:
 - **SQLite bind-mount:** replace `miru-data:/data` with `<host-dir>:/data` after running `chown 10001:10001 <host-dir>`.
 - **PostgreSQL (bundled or external):** replace `DB_ENGINE`/`SQLITE_PATH` with `DB_ENGINE=postgres`, `DATABASE_URL=jdbc:postgresql://<host>:5432/<db>`, `DATABASE_USER`, and `DATABASE_PASSWORD`; drop `miru-data`. For a bundled `postgres:17-alpine` service with `depends_on: condition: service_healthy`, follow the commented PostgreSQL section at the bottom of `docs/docker-compose.yml`.
 - **Auth / OIDC:** set `AUTH_MODE` (and `OIDC_*` vars if using OIDC; remove `AUTH_SESSION_SECRET` if `AUTH_MODE=none`).
-- **Tautulli compatibility API:** add `ENABLE_TAUTULLI_COMPAT_API: "true"` if the user wants Kometa / Seerr integration.
+- **Declarative media servers (optional):** to pre-configure one or more Plex/Jellyfin servers instead of (or alongside) connecting them in the Admin UI, add keyed `MEDIA_SERVER_<KEY>_TYPE` (`plex`/`jellyfin`), `MEDIA_SERVER_<KEY>_URL`, and `MEDIA_SERVER_<KEY>_TOKEN` (plus optional `_NAME`, `_SLUG`, `_EXTERNAL_URL`). Put tokens in `.env`.
+- **Tautulli compatibility API:** add `ENABLE_TAUTULLI_COMPAT_API: "true"` if the user wants Kometa, Seerr, Maintainerr, Homepage, Homarr, or Home Assistant integration.
 - **Host-network Plex/Jellyfin on Linux:** uncomment `extra_hosts: ["host.docker.internal:host-gateway"]` if connecting to a media server on the Docker host.
 
 Start Miru:
@@ -75,7 +77,7 @@ kubectl create namespace miru
 kubectl label namespace miru pod-security.kubernetes.io/enforce=restricted
 ```
 
-Install from GHCR (or use `existingSecret` for External Secrets / Sealed Secrets / SOPS, and pass a `values.yaml` for PostgreSQL, OIDC, or Ingress/HTTPRoute):
+Install from GHCR (or use `existingSecret` for External Secrets / Sealed Secrets / SOPS, and pass a `values.yaml` for PostgreSQL, OIDC, declarative `mediaServers.servers[]`, or Ingress/HTTPRoute; when upgrading an existing 1.x release, migrate `plex.*`/`jellyfin.*` to `mediaServers.*` and omit `--reuse-values`):
 
 ```sh
 helm install miru oci://ghcr.io/hononeko/charts/miru \
@@ -100,7 +102,7 @@ helm install miru oci://ghcr.io/hononeko/charts/miru \
 
 ## 4. First-run setup
 
-Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPRoute URL), complete first-run admin setup (if `AUTH_MODE=local`), and connect their **Plex** or **Jellyfin** server from **Admin** (or import existing Tautulli SQLite history from Admin).
+Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPRoute URL), complete first-run admin setup (if `AUTH_MODE=local`), and connect one or more **Plex** or **Jellyfin** servers from **Admin → Servers** (or import existing Tautulli SQLite history from Admin). If `ENABLE_TAUTULLI_COMPAT_API=true`, copy each Plex server's `/tautulli/<slug>` base path from **Admin → Servers** into their Tautulli clients.
 
 ## References
 
