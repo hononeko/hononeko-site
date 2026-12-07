@@ -815,6 +815,138 @@ main section {
   color: var(--muted);
 }
 
+/* Feature comparison table */
+
+.cmp-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.cmp-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.cmp-table thead th {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--pine);
+  color: var(--text);
+}
+
+.cmp-table thead th:first-child {
+  text-align: left;
+}
+
+.cmp-table thead th.cmp-col-miru {
+  color: var(--accent-text);
+}
+
+.cmp-table tbody th,
+.cmp-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.cmp-table tbody tr:last-child th,
+.cmp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cmp-table tbody th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cmp-feat-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.cmp-table tbody td {
+  text-align: center;
+  width: 19%;
+}
+
+.cmp-col-miru {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.cmp-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cmp-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  font: 700 0.85rem/1 var(--font-mono);
+}
+
+.cmp-yes {
+  background: var(--method-get-bg);
+  color: var(--method-get-fg);
+}
+
+.cmp-part {
+  background: var(--method-patch-bg);
+  color: var(--method-patch-fg);
+}
+
+.cmp-no {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.cmp-sub {
+  font-size: 0.76rem;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.cmp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.cmp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cmp-legend .cmp-mark {
+  width: 20px;
+  height: 20px;
+  font-size: 0.75rem;
+}
+
 pre.term {
   margin: 0;
   padding: 20px 22px;

@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=6">
+  <link rel="stylesheet" href="/_shared/theme.css?v=7">
   <script src="/_shared/site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
@@ -34,7 +34,7 @@
     "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Linux, Kubernetes, Docker",
-    "softwareRequirements": "Plex Media Server",
+    "softwareRequirements": "Plex Media Server or Jellyfin",
     "downloadUrl": "https://github.com/hononeko/miru/releases/latest",
     "license": "https://opensource.org/licenses/Apache-2.0",
     "isAccessibleForFree": true,
@@ -64,6 +64,7 @@
         <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
         <ul>
           <li><a href="#features">Features</a></li>
+          <li><a href="#compare">Compare</a></li>
           <li><a href="#benchmarks">Benchmarks</a></li>
           <li><a href="#security">Security</a></li>
           <li><a href="/api/">API</a></li>
@@ -129,35 +130,167 @@
     <section id="features">
       <div class="wrap">
         <div class="section-head">
-          <h2>Everything happening on Plex, in one place</h2>
-          <p>Miru connects straight to your Plex server to track live streams, playback history, and library health — packaged as a single container with the web app built in.</p>
+          <h2>Everything happening on your media servers, in one place</h2>
+          <p>Miru monitors multiple Plex and Jellyfin servers side by side — tracking live streams, playback history, guardrails, and library health in a single self-contained container.</p>
         </div>
         <div class="grid">
           <article class="card">
-            <h3>Live streams as they happen</h3>
-            <p>Connects to Plex's WebSocket feed and pushes stream starts, pauses, and stops straight to your browser over SSE, with automatic polling fallback if the socket drops.</p>
+            <h3>Multi-server live activity</h3>
+            <p>Connect multiple Plex and Jellyfin servers via OAuth, Quick Connect, or declarative env vars. WebSocket feeds push streams, LAN/WAN bandwidth, and Direct Play / Direct Stream / HW &amp; SW Transcode decisions over SSE in ~0.5 s with polling fallback.</p>
           </article>
           <article class="card">
-            <h3>History, stats &amp; Tautulli import</h3>
-            <p>Tracks every play with resume-window merging, watch thresholds, and year-in-review summaries. Bringing existing history? Import your Tautulli database in seconds.</p>
+            <h3>History, heatmaps &amp; transcode causes</h3>
+            <p>Searchable playback history with multi-select facet pills, <code>key:value</code> shorthand, and resume-window merging — paired with daily activity charts, 7d/30d hourly heatmaps with drill-down, and transcode root-cause breakdowns.</p>
           </article>
           <article class="card">
-            <h3>Library codecs &amp; stale storage</h3>
-            <p>Inspect movies and TV libraries by resolution, video and audio codec, growth over time, and unwatched files taking up space.</p>
+            <h3>Year in Review &amp; Personal Highlights</h3>
+            <p>All-server seasonal Year in Review ("Wrapped") featuring surprise-scored, hemisphere-aware viewing patterns and milestones, plus calendar-gated Timely Personal Highlights year-round.</p>
           </article>
           <article class="card">
-            <h3>Scoped accounts &amp; single sign-on</h3>
-            <p>Sign in with local accounts, OIDC single sign-on, or API keys. Link regular users to their Plex profiles so they only see their own history and shared libraries.</p>
+            <h3>Library codecs, Stale Media &amp; Storage ROI</h3>
+            <p>Inspect Movies, TV, and Music libraries by resolution, video/audio codec, and growth snapshots. Surface unwatched files with the Stale Media cleanup report (CSV export &amp; digests) and Storage ROI insights.</p>
           </article>
           <article class="card">
-            <h3>SQLite out of the box, PostgreSQL when you want it</h3>
-            <p>Starts up on an embedded SQLite file with no extra services, or switches to PostgreSQL with a single <code>DB_ENGINE=postgres</code> setting.</p>
+            <h3>Automated stream guardrails</h3>
+            <p>Terminate active streams manually with a custom viewer message, or run built-in 4K transcode, paused-timeout, and per-user concurrent-stream guardrails in dry-run Warn or Enforce mode with a full audit log.</p>
           </article>
           <article class="card">
-            <h3>One small, self-contained image</h3>
-            <p>The API and installable PWA ship together in a 76.9 MiB Distroless container, complete with <code>/healthz</code>, <code>/readyz</code>, and a live OpenAPI spec.</p>
+            <h3>Scoped accounts, unified users &amp; OIDC</h3>
+            <p>Sign in with local Argon2id accounts, native OIDC (PKCE <code>S256</code> with group-to-role sync), API keys, or <code>AUTH_MODE=none</code>. Link Plex and Jellyfin profiles per viewer with fail-closed per-user and library-section RBAC.</p>
+          </article>
+          <article class="card">
+            <h3>Tautulli API compat &amp; fast importer</h3>
+            <p>Opt-in per-server <code>/tautulli/&lt;slug&gt;/api/v2</code> compatibility for Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant, plus an idempotent Tautulli SQLite importer (browser-gzipped chunked UI uploads up to 1 GiB or CLI).</p>
+          </article>
+          <article class="card">
+            <h3>Signed webhooks, OpenAPI &amp; Prometheus</h3>
+            <p>28+ HMAC-SHA256 signed outbound webhook events with server scoping, cooldowns, retries, and a 1,000-entry delivery log; a versioned OpenAPI 3.1 REST API; and opt-in Prometheus <code>/metrics</code> with a bundled Grafana dashboard.</p>
+          </article>
+          <article class="card">
+            <h3>Rust artwork cache, dual DB &amp; Distroless</h3>
+            <p>Token-free artwork proxy with local Rust/FFM WebP/JPEG downscaling and L1 memory + L2 disk LRU caching. Runs on zero-dependency SQLite or PostgreSQL (with advisory-lock rolling updates) in a 76.9 MiB Distroless image and official OCI Helm chart.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How miru compares</h2>
+          <p>The key capabilities side by side against Tautulli and Tracearr — including where each tool takes a different approach.</p>
+        </div>
+
+        <div class="cmp-wrap" tabindex="0" role="region" aria-label="Feature comparison between Miru, Tautulli, and Tracearr">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col" class="cmp-col-miru">Miru</th>
+                <th scope="col">Tautulli</th>
+                <th scope="col">Tracearr</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Plex &amp; Jellyfin support</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Plex &amp; Jellyfin</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Plex only</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">+ Emby, tofa, Silo</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Multi-server in one instance</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Native real-time SSE<span class="cmp-feat-sub">Plex &amp; Jellyfin sockets pushed to browsers</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Native WS → SSE</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">~10 s UI poll</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Plugin for Jellyfin</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Built-in stream guardrails<span class="cmp-feat-sub">4K transcode, paused timeout, concurrent limits</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Warn &amp; Enforce</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">External scripts</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Abuse rules &amp; kill</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Year in Review &amp; Personal Highlights</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">3rd-party Wrapperr</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Stale Media &amp; Storage ROI</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Account-sharing detection &amp; GeoIP map</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">GeoIP lookup only</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Trust Scores &amp; map</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Scoped RBAC &amp; native OIDC / SSO</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Fail-closed + PKCE</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Plex guest view</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Tautulli <code>/api/v2</code> drop-in compat<span class="cmp-feat-sub">Kometa, Seerr, Maintainerr, Homepage, Home Assistant</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Per-server slug</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Native</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Own REST + Seerr</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Built-in chat agents &amp; newsletters</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">Signed webhooks</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Native Prometheus <code>/metrics</code> &amp; Grafana</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">3rd-party exporter</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">SQLite single-container &amp; PostgreSQL</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Both · 76.9 MiB</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">SQLite only</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">TimescaleDB + Redis</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Declarative GitOps server setup<span class="cmp-feat-sub">Env vars &amp; Helm values, tokens kept out of DB</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Env vars &amp; Helm</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">UI / config.ini</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">UI wizard only</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Hardened Distroless runtime<span class="cmp-feat-sub">Shell-less non-root, read-only rootfs, <code>restricted</code> PSS</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Distroless · UID 10001</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">Alpine + shell</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">Node + DB/Redis</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Attested supply chain<span class="cmp-feat-sub">Signed attestations, blocking Trivy CVE &amp; CodeQL gates</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">GHCR + OCI Helm</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="cmp-legend">
+          <span class="cmp-legend-item"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span> Built-in</span>
+          <span class="cmp-legend-item"><span class="cmp-mark cmp-part" aria-hidden="true">~</span> Partial or different workflow</span>
+          <span class="cmp-legend-item"><span class="cmp-mark cmp-no" aria-hidden="true">—</span> Not built-in</span>
+        </p>
       </div>
     </section>
 
@@ -238,16 +371,16 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Hardened by default</h2>
-          <p>Plex tokens, sessions, and outbound fetches stay behind a single typed Ktor boundary. Every control is source-verified in <a href="https://github.com/hononeko/miru/blob/main/docs/security.md"><code>docs/security.md</code></a>.</p>
+          <p>Media server tokens, sessions, and outbound fetches stay behind a single typed Ktor boundary. Every control is source-verified in <a href="https://github.com/hononeko/miru/blob/main/docs/security.md"><code>docs/security.md</code></a>.</p>
         </div>
         <div class="grid">
           <article class="card">
             <h3>Auth, rate limits &amp; section RBAC</h3>
-            <p>Argon2id hashing with a 4-way concurrency cap, bounded per-IP and per-account rate limiting, proxy-aware <code>Secure</code> <code>HttpOnly</code> cookies, asymmetric PKCE <code>S256</code> OIDC, and fail-closed Plex library-section RBAC across metadata, artwork, and SSE.</p>
+            <p>Argon2id hashing with a 4-way concurrency cap, bounded per-IP and per-account rate limiting, proxy-aware <code>Secure</code> <code>HttpOnly</code> cookies, asymmetric PKCE <code>S256</code> OIDC, and fail-closed Plex and Jellyfin library-section RBAC across metadata, artwork, and SSE.</p>
           </article>
           <article class="card">
             <h3>CSP, encrypted secrets &amp; SSRF defense</h3>
-            <p>Global security headers with startup SHA-256 CSP script hashes, AES-256-GCM encrypted Plex tokens that never reach the browser, DNS public-IP validation with socket-pinned HTTPS avatar fetches, XXE-disabled XML parsers, and read-only 256 MiB capped SQLite imports.</p>
+            <p>Global security headers with startup SHA-256 CSP script hashes, AES-256-GCM encrypted media-server tokens and webhook secrets (HKDF subkeys + record-bound AAD), DNS-pinned HTTPS avatar and webhook fetches, XXE-disabled XML parsers, and read-only Tautulli SQLite imports (chunked up to 1 GiB).</p>
           </article>
           <article class="card">
             <h3>Distroless &amp; supply-chain gates</h3>
