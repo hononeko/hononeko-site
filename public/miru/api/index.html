@@ -392,7 +392,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-3xx">302</span> <code>No content</code><span class="resp-desc">Redirect to OIDC identity provider authorization endpoint</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">OIDC authentication is disabled</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">OIDC discovery metadata unavailable</span></li>
+                    <li><span class="status-code s-3xx">302</span> <code>No content</code><span class="resp-desc">Redirect to OIDC identity provider authorization endpoint</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">OIDC authentication is disabled</span></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Too many OIDC login attempts from this client IP</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">OIDC discovery metadata unavailable</span></li>
                   </ul>
                 </div>
                 </div>
@@ -430,7 +430,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-3xx">302</span> <code>No content</code><span class="resp-desc">Redirect to application root on success or /login?error=... for HTML clients</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Invalid OIDC state, nonce, or disabled account</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">User is not a member of an authorized Miru group</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">OIDC authentication is disabled</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">OIDC token exchange, verification, or discovery failed</span></li>
+                    <li><span class="status-code s-3xx">302</span> <code>No content</code><span class="resp-desc">Redirect to application root on success or /login?error=... for HTML clients</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Invalid OIDC state, nonce, or disabled account</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">User is not a member of an authorized Miru group</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">OIDC authentication is disabled</span></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Too many OIDC callback attempts from this client IP</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">OIDC token exchange, verification, or discovery failed</span></li>
                   </ul>
                 </div>
                 </div>
@@ -460,7 +460,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-3xx">302</span> <code>No content</code><span class="resp-desc">Redirect to OIDC end_session_endpoint or /login</span></li>
+                    <li><span class="status-code s-3xx">302</span> <code>No content</code><span class="resp-desc">Redirect to OIDC end_session_endpoint or /login with private browser cache cleared</span></li>
                   </ul>
                 </div>
                 </div>
@@ -570,7 +570,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">Logged out and session cookie cleared</span></li>
+                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">Logged out, session cookie cleared, and private browser cache purged</span></li>
                   </ul>
                 </div>
                 </div>
@@ -819,7 +819,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">Password updated and existing sessions revoked</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Validation error (e.g. blank current password or weak new password)</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Missing credentials, disabled account, or incorrect current password</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Password change unsupported for OIDC accounts or when AUTH_MODE=none</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li>
+                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">Password updated and existing sessions revoked</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Validation error (e.g. blank current password or weak new password)</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Missing credentials, disabled account, or incorrect current password</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Password change unsupported for OIDC accounts or when AUTH_MODE=none</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Too many password change attempts from this client IP or account</span></li>
                   </ul>
                 </div>
                 </div>
@@ -1123,7 +1123,7 @@
           </div>
           <p class="api-group-desc">Paginated, filterable, sortable playback history and full single-play session records.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/history query paginated, filtered, and sorted playback history playback history auth  serverid userid mediatype libraryid decision from to q transcodecause player platform sortby sortdir page pagesize">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/history query paginated, filtered, and sorted playback history playback history auth  serverid userid mediatype libraryid decision from to q transcodecause player platform sortby sortdir page pagesize includetotal">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/history</code>
@@ -1139,7 +1139,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | episode | track | clip | live_tv (repeatable, max 50)</td><td>—</td></tr><tr><td><code>libraryId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>decision</code></td><td>query</td><td class="mono-cell">direct_play | direct_stream | audio_transcode | transcode (repeatable, max 50)</td><td>—</td></tr><tr><td><code>from</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>q</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>transcodeCause</code></td><td>query</td><td class="mono-cell">subtitle_burn_in | hdr_tone_mapping | resolution_or_bitrate | video_codec | audio_channels | audio_codec | subtitle_transcode | container_remux | other (repeatable, max 50)</td><td>—</td></tr><tr><td><code>player</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>platform</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>sortBy</code></td><td>query</td><td class="mono-cell">stopped_at | started_at | watched_duration | completion_percent | title</td><td><code>stopped_at</code></td></tr><tr><td><code>sortDir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>page</code></td><td>query</td><td class="mono-cell">integer (1..)</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | episode | track | clip | live_tv (repeatable, max 50)</td><td>—</td></tr><tr><td><code>libraryId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>decision</code></td><td>query</td><td class="mono-cell">direct_play | direct_stream | audio_transcode | transcode (repeatable, max 50)</td><td>—</td></tr><tr><td><code>from</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>q</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>transcodeCause</code></td><td>query</td><td class="mono-cell">subtitle_burn_in | hdr_tone_mapping | resolution_or_bitrate | video_codec | audio_channels | audio_codec | subtitle_transcode | container_remux | other (repeatable, max 50)</td><td>—</td></tr><tr><td><code>player</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>platform</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>sortBy</code></td><td>query</td><td class="mono-cell">stopped_at | started_at | watched_duration | completion_percent | title</td><td><code>stopped_at</code></td></tr><tr><td><code>sortDir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>page</code></td><td>query</td><td class="mono-cell">integer (1..)</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr><tr><td><code>includeTotal</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1209,7 +1209,7 @@
             <h3>Stats, Wrapped &amp; Highlights</h3>
             <span class="api-group-ct" data-group-count>7</span>
           </div>
-          <p class="api-group-desc">Overview KPIs, local-time activity heatmaps, client/codec breakdowns, transcode root causes, Timely Personal Highlights, and annual Wrapped.</p>
+          <p class="api-group-desc">Overview KPIs, local-time activity heatmaps, client/codec breakdowns, transcode root causes, daily-rotated Timely Personal Highlights (with strict seasonal priority), and annual Wrapped.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/stats/overview retrieve overview playback statistics across accessible users stats, wrapped &amp; highlights auth  serverid range metric tz">
               <summary class="ep-head">
@@ -1893,7 +1893,7 @@
             <h3>Media &amp; Artwork Proxy</h3>
             <span class="api-group-ct" data-group-count>4</span>
           </div>
-          <p class="api-group-desc">Rich upstream metadata merged with Miru play summaries, plus RBAC-scoped ETag-cached poster, art, and avatar proxies.</p>
+          <p class="api-group-desc">Rich upstream metadata merged with Miru play summaries, plus RBAC-scoped L1/L2-cached poster, art, and avatar proxies with <code>Accept: image/webp</code> negotiation (<code>Vary: Accept</code>), canonical dimension bucketing (<code>160, 320, 640, 960, 1280</code>), and optional <code>?v=</code> immutable caching.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey} retrieve rich media details, series/season context, technical specs, and miru play summary media &amp; artwork proxy auth  ratingkey serverid archived">
               <summary class="ep-head">
@@ -1934,7 +1934,7 @@
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/thumb proxy media thumbnail artwork from the media server media &amp; artwork proxy auth  ratingkey serverid w h if-none-match">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/thumb proxy media thumbnail artwork from the media server media &amp; artwork proxy auth  ratingkey serverid w h v if-none-match">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/media/{ratingKey}/thumb</code>
@@ -1950,7 +1950,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>ratingKey</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>w</code></td><td>query</td><td class="mono-cell">integer (1..2000)</td><td>—</td></tr><tr><td><code>h</code></td><td>query</td><td class="mono-cell">integer (1..2000)</td><td>—</td></tr><tr><td><code>If-None-Match</code></td><td>header</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>ratingKey</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>w</code></td><td>query</td><td class="mono-cell">integer (1..2000)</td><td>—</td></tr><tr><td><code>h</code></td><td>query</td><td class="mono-cell">integer (1..2000)</td><td>—</td></tr><tr><td><code>v</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>If-None-Match</code></td><td>header</td><td class="mono-cell">string</td><td>—</td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1973,7 +1973,7 @@
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/art proxy media background art from the media server media &amp; artwork proxy auth  ratingkey serverid w h if-none-match">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/art proxy media background art from the media server media &amp; artwork proxy auth  ratingkey serverid w h v if-none-match">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/media/{ratingKey}/art</code>
@@ -1989,7 +1989,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>ratingKey</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>w</code></td><td>query</td><td class="mono-cell">integer (1..2000)</td><td>—</td></tr><tr><td><code>h</code></td><td>query</td><td class="mono-cell">integer (1..2000)</td><td>—</td></tr><tr><td><code>If-None-Match</code></td><td>header</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>ratingKey</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>w</code></td><td>query</td><td class="mono-cell">integer (1..2000)</td><td>—</td></tr><tr><td><code>h</code></td><td>query</td><td class="mono-cell">integer (1..2000)</td><td>—</td></tr><tr><td><code>v</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>If-None-Match</code></td><td>header</td><td class="mono-cell">string</td><td>—</td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -2012,7 +2012,7 @@
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/users/{id}/avatar proxy user avatar from the media server or allowlisted https avatar host media &amp; artwork proxy auth  id if-none-match">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/users/{id}/avatar proxy user avatar from the media server or allowlisted https avatar host media &amp; artwork proxy auth  id v if-none-match">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/users/{id}/avatar</code>
@@ -2028,7 +2028,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>If-None-Match</code></td><td>header</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>v</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>If-None-Match</code></td><td>header</td><td class="mono-cell">string</td><td>—</td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -2384,7 +2384,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>ConnectMediaServerResponse</code><span class="resp-desc">Media server verified, persisted, and activated</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server type, URL, SSRF-blocked target, token, slug, name, or missing/invalid MIRU_ENCRYPTION_KEY</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Requested slug is already in use by another media server</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Rate limit exceeded for admin outbound server probes</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Upstream server rejected the credentials or could not be reached</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                    <li><span class="status-code s-2xx">200</span> <code>ConnectMediaServerResponse</code><span class="resp-desc">Media server verified, persisted, and activated</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server type, URL, SSRF-blocked target, token, slug, name, or missing/invalid MIRU_ENCRYPTION_KEY</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Active server cap (MIRU_MAX_MEDIA_SERVERS) reached, server is env-managed, or requested slug is already in use by another media server</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Rate limit exceeded for admin outbound server probes</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Upstream server rejected the credentials or could not be reached</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
                   </ul>
                 </div>
                 </div>
@@ -2441,13 +2441,14 @@
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="PATCH" data-auth="admin" data-leader="0" data-search="patch /api/v1/admin/servers/{id} update configurable settings (external url and/or slug) for a media server (admin only) servers &amp; onboarding admin  id externalurl slug">
+            <details class="api-ep" data-method="PATCH" data-auth="admin" data-leader="1" data-search="patch /api/v1/admin/servers/{id} update configurable settings (display name, external url, and/or slug) for a media server (admin only) servers &amp; onboarding admin leader id name externalurl slug">
               <summary class="ep-head">
                 <span class="method m-patch">PATCH</span>
                 <code class="ep-path">/api/v1/admin/servers/{id}</code>
-                <span class="ep-sum">Update configurable settings (external URL and/or slug) for a media server (admin only)</span>
+                <span class="ep-sum">Update configurable settings (display name, external URL, and/or slug) for a media server (admin only)</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
                 </span>
               </summary>
               <div class="ep-body">
@@ -2466,14 +2467,14 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr>
+                            <tr><td><code>name</code></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr>
                           </tbody>
                         </table></div>
                 </div>
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>AdminServerStatusDto</code><span class="resp-desc">Updated media server status</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server ID, external URL, or slug</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media server not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Slug is already in use by another media server</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li>
+                    <li><span class="status-code s-2xx">200</span> <code>AdminServerStatusDto</code><span class="resp-desc">Updated media server status</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server ID, display name, external URL, or slug</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media server not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Server is env-managed or requested slug is already in use by another media server</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Temporarily unavailable while this standby follower waits during a rolling update; retry after Retry-After</span></li>
                   </ul>
                 </div>
                 </div>
@@ -2490,13 +2491,14 @@
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="DELETE" data-auth="admin" data-leader="0" data-search="delete /api/v1/admin/servers/{id} permanently delete a disconnected media server and its cascaded data (admin only) servers &amp; onboarding admin  id">
+            <details class="api-ep" data-method="DELETE" data-auth="admin" data-leader="1" data-search="delete /api/v1/admin/servers/{id} permanently delete a disconnected media server and its cascaded data (admin only) servers &amp; onboarding admin leader id">
               <summary class="ep-head">
                 <span class="method m-delete">DELETE</span>
                 <code class="ep-path">/api/v1/admin/servers/{id}</code>
                 <span class="ep-sum">Permanently delete a disconnected media server and its cascaded data (admin only)</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
                 </span>
               </summary>
               <div class="ep-body">
@@ -2514,7 +2516,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>RemoveServerResponse</code><span class="resp-desc">Disconnected server and its cascaded data removed</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server ID</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media server not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Server is env-managed or still connected</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>RemoveServerResponse</code><span class="resp-desc">Disconnected server and its cascaded data removed</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server ID</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media server not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Server is env-managed or still connected</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Temporarily unavailable while this standby follower waits during a rolling update; retry after Retry-After</span></li>
                   </ul>
                 </div>
                 </div>
@@ -4148,7 +4150,11 @@
             </div>
             <div class="conv-item">
               <dt>Pagination &amp; multi-select filtering</dt>
-              <dd><code>/api/v1/history</code> pages with 1-based <code>page</code> and <code>pageSize</code> (default <code>50</code>, max <code>100</code>), and accepts up to 50 repeated values (OR-matched) on <code>userId</code>, <code>mediaType</code>, <code>decision</code>, <code>transcodeCause</code>, <code>player</code>, and <code>platform</code>. Guardrail audit, webhook deliveries, and stale media use <code>limit</code> and <code>offset</code>.</dd>
+              <dd><code>/api/v1/history</code> pages with 1-based <code>page</code> and <code>pageSize</code> (default <code>50</code>, max <code>100</code>; pass <code>includeTotal=false</code> to skip total counts), and accepts up to 50 repeated values (OR-matched) on <code>userId</code>, <code>mediaType</code>, <code>decision</code>, <code>transcodeCause</code>, <code>player</code>, and <code>platform</code>. Guardrail audit, webhook deliveries, and stale media use <code>limit</code> and <code>offset</code>.</dd>
+            </div>
+            <div class="conv-item">
+              <dt>Artwork caching &amp; WebP negotiation</dt>
+              <dd><code>/api/v1/media/{ratingKey}/{thumb,art}</code> and <code>/api/v1/users/{id}/avatar</code> check shared-library RBAC before serving Miru's L1/L2 artwork caches, negotiate <code>Accept: image/webp</code> (<code>Vary: Accept</code>), bucket <code>w</code>/<code>h</code> to canonical widths (<code>160, 320, 640, 960, 1280</code>), and enable long-lived immutable browser caching when <code>?v=</code> is supplied. Both logout endpoints emit <code>Clear-Site-Data: "cache"</code>.</dd>
             </div>
             <div class="conv-item">
               <dt>Request body limits</dt>
