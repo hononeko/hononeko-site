@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>miru — Plex, Jellyfin &amp; Silo Monitor (Tautulli Alternative)</title>
-  <meta name="description" content="miru is a lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo — built with Kotlin/Ktor and a SvelteKit PWA in a 79.5 MiB Distroless container.">
+  <meta name="description" content="miru is a fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo — built with Kotlin/Ktor and a SvelteKit PWA in a 79.5 MiB Distroless container.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru — Plex, Jellyfin &amp; Silo Monitor &amp; Analytics">
-  <meta property="og:description" content="Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics for Plex, Jellyfin, and Silo.">
+  <meta property="og:description" content="Fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics for Plex, Jellyfin, and Silo.">
   <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -29,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "miru",
-    "description": "Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo, built with Kotlin/Ktor and a SvelteKit PWA.",
+    "description": "Fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo, built with Kotlin/Ktor and a SvelteKit PWA.",
     "url": "https://miru.hononeko.app/",
     "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
     "applicationCategory": "MultimediaApplication",
@@ -88,7 +88,7 @@
 
       <div class="hero-body">
         <h1 class="app-name">miru</h1>
-        <p class="lede">Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics for Plex, Jellyfin, and Silo. Built with Kotlin, Ktor, Arrow-kt, and a SvelteKit PWA in a 79.5 MiB Distroless container.</p>
+        <p class="lede">Fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics for Plex, Jellyfin, and Silo. Built with Kotlin, Ktor, Arrow-kt, and a SvelteKit PWA in a 79.5 MiB Distroless container.</p>
 
         <div class="install">
           <code id="install-cmd" tabindex="0">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:latest</code>

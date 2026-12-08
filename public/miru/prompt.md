@@ -1,6 +1,6 @@
 # Agent Setup Instructions: miru
 
-You are helping the user deploy **miru**, a lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo (`https://github.com/hononeko/miru`).
+You are helping the user deploy **miru**, a fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo (`https://github.com/hononeko/miru`).
 
 When configuring options beyond the basics below (OIDC, PostgreSQL leader election, Ingress/HTTPRoute, NetworkPolicy, Prometheus metrics, Tautulli API, webhooks, or stream guardrails), fetch and consult the official Miru repo docs listed in [References](#references).
 
