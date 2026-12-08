@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>miru · Media server telemetry</title>
-  <meta name="description" content="miru is a lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service built with Kotlin/Ktor and a SvelteKit PWA in a 79.5 MiB Distroless container.">
+  <title>miru — Plex, Jellyfin &amp; Silo Monitor (Tautulli Alternative)</title>
+  <meta name="description" content="miru is a lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo — built with Kotlin/Ktor and a SvelteKit PWA in a 79.5 MiB Distroless container.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="miru">
-  <meta property="og:description" content="Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics.">
+  <meta property="og:title" content="miru — Plex, Jellyfin &amp; Silo Monitor &amp; Analytics">
+  <meta property="og:description" content="Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics for Plex, Jellyfin, and Silo.">
   <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -22,20 +22,34 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=8">
+  <link rel="stylesheet" href="/_shared/theme.css?v=9">
   <script src="/_shared/site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "miru",
-    "description": "Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service built with Kotlin/Ktor and a SvelteKit PWA.",
+    "description": "Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo, built with Kotlin/Ktor and a SvelteKit PWA.",
     "url": "https://miru.hononeko.app/",
     "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
     "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Media Server Monitoring and Analytics",
     "operatingSystem": "Linux, Kubernetes, Docker",
-    "softwareRequirements": "Plex Media Server or Jellyfin",
+    "softwareRequirements": "Plex Media Server, Jellyfin, or Silo",
+    "codeRepository": "https://github.com/hononeko/miru",
     "downloadUrl": "https://github.com/hononeko/miru/releases/latest",
+    "featureList": [
+      "Multi-server monitoring for Plex, Jellyfin, and Silo",
+      "Real-time WebSocket to SSE live stream telemetry",
+      "Searchable playback history, heatmaps, transcode causes, and Year in Review",
+      "Library codec analytics, Stale Media report, and Storage ROI",
+      "Automated stream guardrails in Warn and Enforce modes",
+      "Fail-closed per-user and library-section RBAC with native OIDC PKCE",
+      "Opt-in Tautulli /api/v2 compatibility for Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant",
+      "Idempotent Tautulli SQLite and Tracearr Public API v2 history importers",
+      "HMAC-SHA256 signed outbound webhooks, OpenAPI 3.1 REST API, and Prometheus metrics",
+      "SQLite and PostgreSQL persistence in a 79.5 MiB Distroless container and OCI Helm chart"
+    ],
     "license": "https://opensource.org/licenses/Apache-2.0",
     "isAccessibleForFree": true,
     "offers": {
@@ -74,7 +88,7 @@
 
       <div class="hero-body">
         <h1 class="app-name">miru</h1>
-        <p class="lede">Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics. Built with Kotlin, Ktor, Arrow-kt, and a SvelteKit PWA in a 79.5 MiB Distroless container.</p>
+        <p class="lede">Lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics for Plex, Jellyfin, and Silo. Built with Kotlin, Ktor, Arrow-kt, and a SvelteKit PWA in a 79.5 MiB Distroless container.</p>
 
         <div class="install">
           <code id="install-cmd" tabindex="0">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:latest</code>
@@ -103,7 +117,7 @@
       <figure class="shot-app">
         <picture>
           <source srcset="/_shared/screenshots/miru-web-static.webp" media="(prefers-reduced-motion: reduce)">
-          <img src="/_shared/screenshots/miru-web.webp?v=2" width="1440" height="1363" decoding="async" alt="Miru desktop Live Activity dashboard showing a live Jellyfin 4K stream starting alongside active Plex streams, with animated LAN and WAN bandwidth, live stream delivery breakdown, active session cards, and recently watched plays with posters.">
+          <img src="/_shared/screenshots/miru-web.webp?v=2" width="1440" height="1363" fetchpriority="high" decoding="async" alt="Miru desktop Live Activity dashboard showing a live Jellyfin 4K stream starting alongside active Plex streams, with animated LAN and WAN bandwidth, live stream delivery breakdown, active session cards, and recently watched plays with posters.">
         </picture>
       </figure>
     </div>
@@ -111,7 +125,7 @@
     <section id="mobile">
       <div class="wrap">
         <div class="section-head">
-          <h2>Installable SvelteKit PWA, dark and light</h2>
+          <h2>Mobile &amp; desktop PWA, dark and light</h2>
           <p>Live sessions, history, user scoping, and library insights adapt cleanly to mobile screens in both dark and light themes.</p>
         </div>
         <div class="shots-mobile">
@@ -130,13 +144,13 @@
     <section id="features">
       <div class="wrap">
         <div class="section-head">
-          <h2>Everything happening on your media servers, in one place</h2>
-          <p>Miru monitors multiple Plex and Jellyfin servers side by side — tracking live streams, playback history, guardrails, and library health in a single self-contained container.</p>
+          <h2>Monitor Plex, Jellyfin &amp; Silo in one place</h2>
+          <p>Miru monitors multiple Plex, Jellyfin, and Silo servers side by side — tracking live streams, playback history, guardrails, and library health in a single self-contained container.</p>
         </div>
         <div class="grid">
           <article class="card">
             <h3>Multi-server live activity</h3>
-            <p>Connect multiple Plex and Jellyfin servers via OAuth, Quick Connect, or declarative env vars. WebSocket feeds push streams, LAN/WAN bandwidth, and Direct Play / Direct Stream / HW &amp; SW Transcode decisions over SSE in ~0.5 s with polling fallback.</p>
+            <p>Connect multiple Plex, Jellyfin, and Silo servers via OAuth, Quick Connect, API keys, or declarative env vars. WebSocket feeds push streams, LAN/WAN bandwidth, and Direct Play / Direct Stream / HW &amp; SW Transcode decisions over SSE in ~0.5 s with polling fallback.</p>
           </article>
           <article class="card">
             <h3>History, heatmaps &amp; transcode causes</h3>
@@ -156,11 +170,11 @@
           </article>
           <article class="card">
             <h3>Scoped accounts, unified users &amp; OIDC</h3>
-            <p>Sign in with local Argon2id accounts, native OIDC (PKCE <code>S256</code> with group-to-role sync), API keys, or <code>AUTH_MODE=none</code>. Link Plex and Jellyfin profiles per viewer with fail-closed per-user and library-section RBAC.</p>
+            <p>Sign in with local Argon2id accounts, native OIDC (PKCE <code>S256</code> with group-to-role sync), API keys, or <code>AUTH_MODE=none</code>. Link Plex, Jellyfin, and Silo profiles per viewer with fail-closed per-user and library-section RBAC.</p>
           </article>
           <article class="card">
-            <h3>Tautulli API compat &amp; fast importer</h3>
-            <p>Opt-in per-server <code>/tautulli/&lt;slug&gt;/api/v2</code> compatibility for Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant, plus an idempotent Tautulli SQLite importer (browser-gzipped chunked UI uploads up to 1 GiB or CLI).</p>
+            <h3>Tautulli API compat &amp; history importers</h3>
+            <p>Opt-in per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> compatibility for Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant, plus idempotent Tautulli SQLite (chunked up to 1 GiB) and Tracearr Public API v2 importers via UI or CLI.</p>
           </article>
           <article class="card">
             <h3>Signed webhooks, OpenAPI &amp; Prometheus</h3>
@@ -177,7 +191,7 @@
     <section id="compare">
       <div class="wrap">
         <div class="section-head">
-          <h2>How miru compares</h2>
+          <h2>Miru vs. Tautulli &amp; Tracearr</h2>
           <p>The key capabilities side by side against Tautulli and Tracearr — including where each tool takes a different approach.</p>
         </div>
 
@@ -193,10 +207,10 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Plex &amp; Jellyfin support</th>
-                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Plex &amp; Jellyfin</span></span></td>
+                <th scope="row">Supported media servers</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Plex, Jellyfin &amp; Silo</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Plex only</span></span></td>
-                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">+ Emby, tofa, Silo</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Plex, Jellyfin, Silo + Emby, tofa</span></span></td>
               </tr>
               <tr>
                 <th scope="row">Multi-server in one instance</th>
@@ -205,7 +219,7 @@
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
               </tr>
               <tr>
-                <th scope="row">Native real-time SSE<span class="cmp-feat-sub">Plex &amp; Jellyfin sockets pushed to browsers</span></th>
+                <th scope="row">Native real-time SSE<span class="cmp-feat-sub">Plex, Jellyfin &amp; Silo sockets pushed to browsers</span></th>
                 <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Native WS → SSE</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">~10 s UI poll</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Plugin for Jellyfin</span></span></td>
@@ -297,7 +311,7 @@
     <section id="benchmarks">
       <div class="wrap">
         <div class="section-head">
-          <h2>Measured against Tautulli &amp; Tracearr</h2>
+          <h2>Benchmarks against Tautulli &amp; Tracearr</h2>
           <p>Containerized side-by-side benchmarks against Tautulli v2.19.1 and Tracearr v3.3.0 (TimescaleDB + Redis) across shared 10,000- and 100,000-play libraries (plus 1,000,000-play scaling) under identical <code>2 vCPU / 512 MiB</code> app limits.</p>
         </div>
 
@@ -370,17 +384,17 @@
     <section id="security">
       <div class="wrap">
         <div class="section-head">
-          <h2>Hardened by default</h2>
+          <h2>Security-hardened by default</h2>
           <p>Media server tokens, sessions, and outbound fetches stay behind a single typed Ktor boundary. Every control is source-verified in <a href="https://github.com/hononeko/miru/blob/main/docs/security.md"><code>docs/security.md</code></a>.</p>
         </div>
         <div class="grid">
           <article class="card">
             <h3>Auth, rate limits &amp; section RBAC</h3>
-            <p>Argon2id hashing with a 4-way concurrency cap, bounded per-IP and per-account rate limiting, proxy-aware <code>Secure</code> <code>HttpOnly</code> cookies, asymmetric PKCE <code>S256</code> OIDC, and fail-closed Plex and Jellyfin library-section RBAC across metadata, artwork, and SSE.</p>
+            <p>Argon2id hashing with a 4-way concurrency cap, bounded per-IP and per-account rate limiting, proxy-aware <code>Secure</code> <code>HttpOnly</code> cookies, asymmetric PKCE <code>S256</code> OIDC, and fail-closed Plex, Jellyfin, and Silo library-section RBAC across metadata, artwork, and SSE.</p>
           </article>
           <article class="card">
             <h3>CSP, encrypted secrets &amp; SSRF defense</h3>
-            <p>Global security headers with startup SHA-256 CSP script hashes, AES-256-GCM encrypted media-server tokens and webhook secrets (HKDF subkeys + record-bound AAD), DNS-pinned HTTPS avatar and webhook fetches, XXE-disabled XML parsers, and read-only Tautulli SQLite imports (chunked up to 1 GiB).</p>
+            <p>Global security headers with startup SHA-256 CSP script hashes, AES-256-GCM encrypted media-server tokens and webhook secrets (HKDF subkeys + record-bound AAD), DNS-pinned HTTPS avatar and webhook fetches, XXE-disabled XML parsers, read-only Tautulli SQLite imports (chunked up to 1 GiB), and origin-pinned Tracearr Public API v2 imports.</p>
           </article>
           <article class="card">
             <h3>Distroless &amp; supply-chain gates</h3>
@@ -393,8 +407,8 @@
     <section id="quick-start">
       <div class="wrap">
         <div class="section-head">
-          <h2>Quick start</h2>
-          <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex or Jellyfin from Admin. For Kubernetes, install the <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md">Helm chart</a> (<code>oci://ghcr.io/hononeko/charts/miru</code>). Every setting is listed in the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
+          <h2>Quick start with Docker Compose &amp; Kubernetes</h2>
+          <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex, Jellyfin, or Silo from Admin. For Kubernetes, install the <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md">Helm chart</a> (<code>oci://ghcr.io/hononeko/charts/miru</code>). Every setting is listed in the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
         </div>
 <pre class="term" tabindex="0"><span class="p">$ </span>mkdir miru &amp;&amp; cd miru
 <span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/hononeko/miru/main/docs/docker-compose.yml
@@ -403,6 +417,59 @@ AUTH_SESSION_SECRET=$(openssl rand -base64 48)
 MIRU_ENCRYPTION_KEY=$(openssl rand -base64 48)
 EOF
 <span class="p">$ </span>docker compose up -d   <span class="c"># SQLite on a named volume; see the file for PostgreSQL</span></pre>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+          <p>Answers to the most common setup, migration, and compatibility questions from media server admins.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-q">Which media servers does Miru support?</summary>
+            <div class="faq-a">
+              <p>Miru supports <strong>Plex</strong>, <strong>Jellyfin</strong>, and <strong>Silo</strong> as first-class peers and can monitor multiple servers simultaneously in one instance (<code>MIRU_MAX_MEDIA_SERVERS</code>, default 10, up to 50). Connect them in the Admin UI via Plex PIN OAuth, Jellyfin Quick Connect, or API keys, or declare them via <code>MEDIA_SERVER_&lt;KEY&gt;_*</code> environment variables and Helm values.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">Does Miru require a server plugin for Jellyfin or Silo?</summary>
+            <div class="faq-a">
+              <p>No. Miru connects directly to Plex, Jellyfin, and Silo using their native HTTP and WebSocket APIs (with automatic polling fallback if a socket drops) and pushes live updates to connected browsers over Server-Sent Events in about half a second.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">Can Miru replace Tautulli for Kometa, Seerr, and Homepage?</summary>
+            <div class="faq-a">
+              <p>Yes. Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> to expose an opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoint for Kometa, Seerr (including deep-link redirects from <code>/tautulli/&lt;slug&gt;/info</code>), Maintainerr, Homepage, Homarr, and Home Assistant. See <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md"><code>docs/tautulli-api.md</code></a> for setup snippets.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">Can I migrate existing watch history from Tautulli or Tracearr?</summary>
+            <div class="faq-a">
+              <p>Yes. Miru includes idempotent importers for both <strong>Tautulli</strong> (read-only SQLite import via browser-gzipped chunked UI uploads up to 1 GiB or CLI) and <strong>Tracearr</strong> (Public API v2 multi-server inspection and async import for Plex and Jellyfin servers, via UI or CLI). Both support dry-run previews and safe re-runs without duplicating plays.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">Should I run Miru with SQLite or PostgreSQL?</summary>
+            <div class="faq-a">
+              <p><strong>SQLite</strong> is the default, requires no extra containers, and runs comfortably through 100,000 plays in ~227 MiB RAM. Switch to <strong>PostgreSQL</strong> (<code>DB_ENGINE=postgres</code>) for libraries above ~200,000 plays (tested to 1,000,000 plays with 1.36 s cold start and 3.7 ms uncached all-time analytics) or when you want zero-downtime Kubernetes <code>RollingUpdate</code> deployments with advisory-lock leader election.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">Can family or friends view their own stats without seeing other users?</summary>
+            <div class="faq-a">
+              <p>Yes. Miru supports local Argon2id accounts and native OIDC (PKCE <code>S256</code> with group-to-role sync). Non-admin <code>USER</code> accounts link to their Plex, Jellyfin, and Silo profiles and enforce fail-closed per-user and library-section RBAC across playback history, stats, Year in Review, media details, artwork, and live SSE.</p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
   </main>

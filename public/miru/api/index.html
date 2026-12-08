@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>miru API · REST &amp; SSE Reference</title>
-  <meta name="description" content="Complete OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference for miru: authentication, RBAC scoping, RFC 7807 Problem Details, and all 97 endpoints.">
+  <meta name="description" content="Complete OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference for miru: authentication, RBAC scoping, RFC 7807 Problem Details, and all 102 endpoints.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru API · REST &amp; SSE Reference">
-  <meta property="og:description" content="Complete OpenAPI 3.1 REST and SSE reference for miru: authentication, RFC 7807 errors, live stream events, and all 97 endpoints.">
+  <meta property="og:description" content="Complete OpenAPI 3.1 REST and SSE reference for miru: authentication, RFC 7807 errors, live stream events, and all 102 endpoints.">
   <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -29,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "miru REST & SSE API Reference",
-    "description": "OpenAPI 3.1 REST and Server-Sent Events API documentation for miru, covering authentication, RBAC scoping, RFC 7807 Problem Details, and all 97 endpoints.",
+    "description": "OpenAPI 3.1 REST and Server-Sent Events API documentation for miru, covering authentication, RBAC scoping, RFC 7807 Problem Details, and all 102 endpoints.",
     "url": "https://miru.hononeko.app/api/",
     "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
     "author": {
@@ -65,10 +65,10 @@
       <div class="hero-docs-row">
         <div class="hero-body">
           <h1 class="app-name">miru <span class="app-sub">REST API</span></h1>
-          <p class="lede">OpenAPI 3.1 contract for live stream SSE, playback history, library analytics, guardrails, webhooks, and admin workflows — 97 operations under <code>/api/v1</code>, probes, metrics, and opt-in per-server <code>/tautulli/{serverRef}/api/v2</code>.</p>
+          <p class="lede">OpenAPI 3.1 contract for live stream SSE, playback history, library analytics, guardrails, webhooks, and admin workflows — 102 operations under <code>/api/v1</code>, probes, metrics, and opt-in per-server <code>/tautulli/{serverRef}/api/v2</code>.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/hononeko/miru/blob/main/src/main/resources/openapi/openapi.yaml">OpenAPI 3.1 YAML</a>
+          <a class="btn btn-primary" href="https://github.com/hononeko/miru/blob/main/miru-api/src/main/resources/openapi/openapi.yaml">OpenAPI 3.1 YAML</a>
           <a class="btn btn-ghost" href="https://github.com/hononeko/miru/blob/main/docs/compatibility.md">Compatibility</a>
         </div>
       </div>
@@ -86,7 +86,7 @@
               <h2 class="rail-heading">Guide</h2>
               <ul>
                 <li><a href="#authentication" class="is-active" data-rail-sec="authentication"><span>Authentication &amp; RBAC</span><span class="api-ct">3</span></a></li>
-                <li><a href="#endpoints" data-rail-sec="endpoints"><span>Endpoint Directory</span><span class="api-ct">97</span></a></li>
+                <li><a href="#endpoints" data-rail-sec="endpoints"><span>Endpoint Directory</span><span class="api-ct">102</span></a></li>
                 <li><a href="#conventions" data-rail-sec="conventions"><span>Conventions &amp; Limits</span></a></li>
                 <li><a href="#errors" data-rail-sec="errors"><span>RFC 7807 Errors</span><span class="api-ct">12</span></a></li>
                 <li><a href="#sse" data-rail-sec="sse"><span>SSE Live Events</span><span class="api-ct">6</span></a></li>
@@ -99,7 +99,7 @@
           <li><a href="#sec-auth" data-rail-sec="sec-auth"><span>Auth, OIDC &amp; Profile</span><span class="api-ct">14</span></a></li>
           <li><a href="#sec-streams" data-rail-sec="sec-streams"><span>Live Streams &amp; SSE</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-users" data-rail-sec="sec-users"><span>Users</span><span class="api-ct">3</span></a></li>
-          <li><a href="#sec-history" data-rail-sec="sec-history"><span>Playback History</span><span class="api-ct">2</span></a></li>
+          <li><a href="#sec-history" data-rail-sec="sec-history"><span>Playback History</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-stats" data-rail-sec="sec-stats"><span>Stats, Wrapped &amp; Highlights</span><span class="api-ct">7</span></a></li>
           <li><a href="#sec-libraries" data-rail-sec="sec-libraries"><span>Libraries</span><span class="api-ct">10</span></a></li>
           <li><a href="#sec-media-artwork" data-rail-sec="sec-media-artwork"><span>Media &amp; Artwork Proxy</span><span class="api-ct">4</span></a></li>
@@ -108,7 +108,7 @@
           <li><a href="#sec-admin-guardrails" data-rail-sec="sec-admin-guardrails"><span>Admin: Stream Guardrails</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-admin-webhooks" data-rail-sec="sec-admin-webhooks"><span>Admin: Outbound Webhooks</span><span class="api-ct">7</span></a></li>
           <li><a href="#sec-admin-jobs" data-rail-sec="sec-admin-jobs"><span>Admin: Scheduled Jobs</span><span class="api-ct">4</span></a></li>
-          <li><a href="#sec-admin-imports" data-rail-sec="sec-admin-imports"><span>Admin: Tautulli Importer</span><span class="api-ct">7</span></a></li>
+          <li><a href="#sec-admin-imports" data-rail-sec="sec-admin-imports"><span>Admin: History Importers</span><span class="api-ct">11</span></a></li>
           <li><a href="#sec-tautulli-v2" data-rail-sec="sec-tautulli-v2"><span>Tautulli Compat (v2)</span><span class="api-ct">2</span></a></li>
               </ul>
             </div>
@@ -149,12 +149,12 @@
         <section id="endpoints" class="api-explorer" data-api-explorer>
           <div class="api-section-top">
             <h2>Endpoint Directory</h2>
-            <p class="api-count" id="api-count" aria-live="polite">Showing <strong>97</strong> of 97 endpoints</p>
+            <p class="api-count" id="api-count" aria-live="polite">Showing <strong>102</strong> of 102 endpoints</p>
           </div>
 
           <div class="api-toolbar" role="search" aria-label="Filter API endpoints">
             <label class="sr-only" for="api-search">Filter endpoints by path, summary, or parameter</label>
-            <input id="api-search" class="api-search" type="search" placeholder="Filter 97 endpoints by path, summary, or parameter…" autocomplete="off" spellcheck="false">
+            <input id="api-search" class="api-search" type="search" placeholder="Filter 102 endpoints by path, summary, or parameter…" autocomplete="off" spellcheck="false">
             <div class="api-pills" role="group" aria-label="Filter by HTTP method">
               <button type="button" class="api-pill" data-filter-method="ALL" aria-pressed="true">ALL</button>
               <button type="button" class="api-pill" data-filter-method="GET" aria-pressed="false">GET</button>
@@ -1119,11 +1119,11 @@
         <section class="api-group" id="sec-history" data-api-group>
           <div class="api-group-head">
             <h3>Playback History</h3>
-            <span class="api-group-ct" data-group-count>2</span>
+            <span class="api-group-ct" data-group-count>3</span>
           </div>
-          <p class="api-group-desc">Paginated, filterable, sortable playback history and full single-play session records.</p>
+          <p class="api-group-desc">Paginated, filterable, sortable playback history, rollup-backed filter facets, and full single-play session records.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/history query paginated, filtered, and sorted playback history playback history auth  serverid userid mediatype libraryid decision from to q transcodecause player platform sortby sortdir page pagesize includetotal">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/history query paginated, filtered, and sorted playback history playback history auth  serverid userid mediatype libraryid decision from to q transcodecause player platform sortby sortdir page pagesize cursor includetotal">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/history</code>
@@ -1139,7 +1139,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | episode | track | clip | live_tv (repeatable, max 50)</td><td>—</td></tr><tr><td><code>libraryId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>decision</code></td><td>query</td><td class="mono-cell">direct_play | direct_stream | audio_transcode | transcode (repeatable, max 50)</td><td>—</td></tr><tr><td><code>from</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>q</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>transcodeCause</code></td><td>query</td><td class="mono-cell">subtitle_burn_in | hdr_tone_mapping | resolution_or_bitrate | video_codec | audio_channels | audio_codec | subtitle_transcode | container_remux | other (repeatable, max 50)</td><td>—</td></tr><tr><td><code>player</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>platform</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>sortBy</code></td><td>query</td><td class="mono-cell">stopped_at | started_at | watched_duration | completion_percent | title</td><td><code>stopped_at</code></td></tr><tr><td><code>sortDir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>page</code></td><td>query</td><td class="mono-cell">integer (1..)</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr><tr><td><code>includeTotal</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | episode | track | clip | live_tv (repeatable, max 50)</td><td>—</td></tr><tr><td><code>libraryId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>decision</code></td><td>query</td><td class="mono-cell">direct_play | direct_stream | audio_transcode | transcode (repeatable, max 50)</td><td>—</td></tr><tr><td><code>from</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>q</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>transcodeCause</code></td><td>query</td><td class="mono-cell">subtitle_burn_in | hdr_tone_mapping | resolution_or_bitrate | video_codec | audio_channels | audio_codec | subtitle_transcode | container_remux | other (repeatable, max 50)</td><td>—</td></tr><tr><td><code>player</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>platform</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>sortBy</code></td><td>query</td><td class="mono-cell">stopped_at | started_at | watched_duration | completion_percent | title</td><td><code>stopped_at</code></td></tr><tr><td><code>sortDir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>page</code></td><td>query</td><td class="mono-cell">integer (1..)</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr><tr><td><code>cursor</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>includeTotal</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1159,6 +1159,44 @@
                   <pre class="term term-sm" id="curl-ep-78" tabindex="0">curl -fsS \
   -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
   &quot;http://localhost:8080/api/v1/history&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/history/filter-options list distinct player and platform filter values from pre-aggregated history rollups playback history auth  serverid">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/history/filter-options</code>
+                <span class="ep-sum">List distinct player and platform filter values from pre-aggregated history rollups</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-auth">Auth</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>HistoryFilterOptionsResponse</code><span class="resp-desc">Distinct player and platform filter options ordered by play volume</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-100">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-100" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/history/filter-options&quot;</pre>
                 </div>
               </div>
             </details>
@@ -2359,11 +2397,11 @@
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/servers/connect connect a plex or jellyfin media server manually using its base url and token or api key (admin only) servers &amp; onboarding admin leader servertype baseurl token externalurl slug name">
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/servers/connect connect a plex, jellyfin, or silo media server manually using its base url and token or api key (admin only) servers &amp; onboarding admin leader servertype baseurl token externalurl slug name">
               <summary class="ep-head">
                 <span class="method m-post">POST</span>
                 <code class="ep-path">/api/v1/admin/servers/connect</code>
-                <span class="ep-sum">Connect a Plex or Jellyfin media server manually using its base URL and token or API key (admin only)</span>
+                <span class="ep-sum">Connect a Plex, Jellyfin, or Silo media server manually using its base URL and token or API key (admin only)</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-admin">Admin</span>
                   <span class="auth-badge auth-leader">Leader</span>
@@ -2377,7 +2415,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                           <thead><tr><th>Field</th><th>Type</th></tr></thead>
                           <tbody>
-                            <tr><td><code>serverType</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">plex | jellyfin</td></tr><tr><td><code>baseUrl</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>token</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr><tr><td><code>name</code></td><td class="mono-cell">string</td></tr>
+                            <tr><td><code>serverType</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">plex | jellyfin | silo</td></tr><tr><td><code>baseUrl</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>token</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr><tr><td><code>name</code></td><td class="mono-cell">string</td></tr>
                           </tbody>
                         </table></div>
                 </div>
@@ -3736,10 +3774,10 @@
 
         <section class="api-group" id="sec-admin-imports" data-api-group>
           <div class="api-group-head">
-            <h3>Admin: Tautulli Importer</h3>
-            <span class="api-group-ct" data-group-count>7</span>
+            <h3>Admin: History Importers</h3>
+            <span class="api-group-ct" data-group-count>11</span>
           </div>
-          <p class="api-group-desc">Legacy single-request multipart imports (up to 256 MiB) and staged chunked/gzip async imports (up to 1 GiB).</p>
+          <p class="api-group-desc">Tautulli SQLite imports (legacy 256 MiB multipart and staged chunked/gzip async uploads up to 1 GiB) and Tracearr Public API v2 multi-server inspection and async import jobs.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="POST" data-auth="admin" data-leader="0" data-search="post /api/v1/admin/imports/tautulli import historical users and playback history from a tautulli sqlite database admin: tautulli importer admin  dryrun serverid">
               <summary class="ep-head">
@@ -4043,6 +4081,165 @@
                   <pre class="term term-sm" id="curl-ep-39" tabindex="0">curl -fsS \
   -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
   &quot;http://localhost:8080/api/v1/admin/imports/tautulli/jobs/job_1&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="0" data-search="post /api/v1/admin/imports/tracearr/inspect validate tracearr public api v2 credentials and discover available servers admin: history importers admin  baseurl apitoken">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/imports/tracearr/inspect</code>
+                <span class="ep-sum">Validate Tracearr Public API v2 credentials and discover available servers</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>baseUrl</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>apiToken</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>InspectTracearrResponse</code><span class="resp-desc">Discovered Tracearr servers and Miru mapping targets</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid URL, SSRF target, missing Public API v2 endpoint, or invalid token format</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Outbound admin probe rate limit exceeded</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Upstream Tracearr authentication or availability failure</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-101">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-101" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;baseUrl&quot;:&quot;http://tracearr:3000&quot;,&quot;apiToken&quot;:&quot;trr_pub_&lt;token&gt;&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/imports/tracearr/inspect&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/imports/tracearr/jobs start an asynchronous dry-run or full import job from tracearr public api v2 admin: history importers admin leader baseurl apitoken dryrun sincems servermappings">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/imports/tracearr/jobs</code>
+                <span class="ep-sum">Start an asynchronous dry-run or full import job from Tracearr Public API v2</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>baseUrl</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>apiToken</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>dryRun</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>sinceMs</code></td><td class="mono-cell">integer</td></tr><tr><td><code>serverMappings</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">TracearrServerMappingRequest[]</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">202</span> <code>TracearrImportJobResponse</code><span class="resp-desc">Tracearr import job accepted</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid request or server mappings</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Another Tracearr import job is already running</span></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Outbound admin probe rate limit exceeded</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-102">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-102" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;baseUrl&quot;:&quot;http://tracearr:3000&quot;,&quot;apiToken&quot;:&quot;trr_pub_&lt;token&gt;&quot;,&quot;dryRun&quot;:true,&quot;serverMappings&quot;:[]}' \
+  &quot;http://localhost:8080/api/v1/admin/imports/tracearr/jobs&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="1" data-search="get /api/v1/admin/imports/tracearr/jobs/{jobid} poll status, progress, report, or failure details of an async tracearr import job admin: history importers admin leader jobid">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/admin/imports/tracearr/jobs/{jobId}</code>
+                <span class="ep-sum">Poll status, progress, report, or failure details of an async Tracearr import job</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>jobId</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>TracearrImportJobResponse</code><span class="resp-desc">Current Tracearr import job snapshot</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Tracearr import job not found</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-103">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-103" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/imports/tracearr/jobs/job_1&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="DELETE" data-auth="admin" data-leader="1" data-search="delete /api/v1/admin/imports/tracearr/jobs/{jobid} cancel a running tracearr import job or remove a finished job snapshot admin: history importers admin leader jobid">
+              <summary class="ep-head">
+                <span class="method m-delete">DELETE</span>
+                <code class="ep-path">/api/v1/admin/imports/tracearr/jobs/{jobId}</code>
+                <span class="ep-sum">Cancel a running Tracearr import job or remove a finished job snapshot</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>jobId</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">Tracearr import job cancelled or deleted</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Tracearr import job not found</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-104">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-104" tabindex="0">curl -fsS -X DELETE \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/imports/tracearr/jobs/job_1&quot;</pre>
                 </div>
               </div>
             </details>

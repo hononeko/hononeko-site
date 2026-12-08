@@ -1316,7 +1316,9 @@ pre.term .p {
   .api-rail-nav a,
   .ep-head,
   .ep-head::after,
-  .api-rail-toggle::after {
+  .api-rail-toggle::after,
+  .faq-q,
+  .faq-q::after {
     transition: none;
   }
   .btn:hover,
@@ -2094,4 +2096,73 @@ pre.term-sm {
   .api-expand-btn {
     margin-left: 0;
   }
+}
+
+/* FAQ accordion */
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 820px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.12s ease;
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.faq-item[open] > .faq-q::after {
+  border-color: var(--text);
+  transform: translateY(2px) rotate(225deg);
+}
+
+.faq-q:hover,
+.faq-item[open] > .faq-q {
+  background: var(--surface-2);
+}
+
+.faq-a {
+  padding: 16px 22px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.faq-a p:last-child {
+  margin-bottom: 0;
 }
