@@ -1,13 +1,13 @@
 # Agent Setup Instructions: miru
 
-You are helping the user deploy **miru**, a lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex and Jellyfin (`https://github.com/hononeko/miru`).
+You are helping the user deploy **miru**, a lightweight, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo (`https://github.com/hononeko/miru`).
 
 When configuring options beyond the basics below (OIDC, PostgreSQL leader election, Ingress/HTTPRoute, NetworkPolicy, Prometheus metrics, Tautulli API, webhooks, or stream guardrails), fetch and consult the official Miru repo docs listed in [References](#references).
 
 ## Guardrails
 
 - Always generate strong 32+ character secrets for `AUTH_SESSION_SECRET` (unless `AUTH_MODE=none`) and `MIRU_ENCRYPTION_KEY` (e.g., `openssl rand -base64 48`).
-- **Keep `MIRU_ENCRYPTION_KEY` stable across restarts and upgrades**—rotating it without migration makes previously saved Plex/Jellyfin credentials unreadable.
+- **Keep `MIRU_ENCRYPTION_KEY` stable across restarts and upgrades**—rotating it without migration makes previously saved media server credentials unreadable.
 - Never use removed 1.x `PLEX_*`/`JELLYFIN_*` env vars or Helm `plex.*`/`jellyfin.*` values—Miru 2.0 rejects them on startup/render. Connect servers via **Admin → Servers**, `POST /api/v1/admin/servers/connect`, or declarative `MEDIA_SERVER_<KEY>_*` / `mediaServers.servers[]`.
 - Never commit `.env` files, session secrets, encryption keys, or media server tokens to git.
 - Confirm the user's choices below and target directory or Kubernetes context before creating files or applying changes.
@@ -56,9 +56,9 @@ Adapt `docker-compose.yml` to the user's answers before starting:
 - **SQLite bind-mount:** replace `miru-data:/data` with `<host-dir>:/data` after running `chown 10001:10001 <host-dir>`.
 - **PostgreSQL (bundled or external):** replace `DB_ENGINE`/`SQLITE_PATH` with `DB_ENGINE=postgres`, `DATABASE_URL=jdbc:postgresql://<host>:5432/<db>`, `DATABASE_USER`, and `DATABASE_PASSWORD`; drop `miru-data`. For a bundled `postgres:17-alpine` service with `depends_on: condition: service_healthy`, follow the commented PostgreSQL section at the bottom of `docs/docker-compose.yml`.
 - **Auth / OIDC:** set `AUTH_MODE` (and `OIDC_*` vars if using OIDC; remove `AUTH_SESSION_SECRET` if `AUTH_MODE=none`).
-- **Declarative media servers (optional):** to pre-configure one or more Plex/Jellyfin servers instead of (or alongside) connecting them in the Admin UI, add keyed `MEDIA_SERVER_<KEY>_TYPE` (`plex`/`jellyfin`), `MEDIA_SERVER_<KEY>_URL`, and `MEDIA_SERVER_<KEY>_TOKEN` (plus optional `_NAME`, `_SLUG`, `_EXTERNAL_URL`). Put tokens in `.env`.
+- **Declarative media servers (optional):** to pre-configure one or more Plex, Jellyfin, or Silo servers instead of (or alongside) connecting them in the Admin UI, add keyed `MEDIA_SERVER_<KEY>_TYPE` (`plex`/`jellyfin`/`silo`), `MEDIA_SERVER_<KEY>_URL`, and `MEDIA_SERVER_<KEY>_TOKEN` (plus optional `_NAME`, `_SLUG`, `_EXTERNAL_URL`). Put tokens in `.env`.
 - **Tautulli compatibility API:** add `ENABLE_TAUTULLI_COMPAT_API: "true"` if the user wants Kometa, Seerr, Maintainerr, Homepage, Homarr, or Home Assistant integration.
-- **Host-network Plex/Jellyfin on Linux:** uncomment `extra_hosts: ["host.docker.internal:host-gateway"]` if connecting to a media server on the Docker host.
+- **Host-network media server on Linux:** uncomment `extra_hosts: ["host.docker.internal:host-gateway"]` if connecting to a media server on the Docker host.
 
 Start Miru:
 
@@ -102,7 +102,7 @@ helm install miru oci://ghcr.io/hononeko/charts/miru \
 
 ## 4. First-run setup
 
-Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPRoute URL), complete first-run admin setup (if `AUTH_MODE=local`), and connect one or more **Plex** or **Jellyfin** servers from **Admin → Servers** (or import existing Tautulli SQLite history from Admin). If `ENABLE_TAUTULLI_COMPAT_API=true`, copy each Plex server's `/tautulli/<slug>` base path from **Admin → Servers** into their Tautulli clients.
+Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPRoute URL), complete first-run admin setup (if `AUTH_MODE=local`), and connect one or more **Plex**, **Jellyfin**, or **Silo** servers from **Admin → Servers** (or import existing Tautulli SQLite or Tracearr Public API v2 history from Admin). If `ENABLE_TAUTULLI_COMPAT_API=true`, copy each Plex server's `/tautulli/<slug>` base path from **Admin → Servers** into their Tautulli clients.
 
 ## References
 
