@@ -27,29 +27,62 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "doppel",
-    "description": "Manages several Git accounts on one machine: each folder commits, pushes and signs as the right account, using plain Git config.",
-    "url": "https://doppel.hononeko.app/",
-    "image": "https://doppel.hononeko.app/_shared/screenshots/doppel.png",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Linux, macOS",
-    "downloadUrl": "https://github.com/hononeko/doppel/releases/latest",
-    "license": "https://opensource.org/licenses/MIT",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "hononeko",
-      "url": "https://hononeko.app/",
-      "logo": "https://hononeko.app/_shared/logo.webp"
-    },
-    "sameAs": [
-      "https://github.com/hononeko/doppel"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://doppel.hononeko.app/#website",
+        "name": "doppel",
+        "url": "https://doppel.hononeko.app/",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://hononeko.app/#organization",
+          "name": "hononeko",
+          "url": "https://hononeko.app/",
+          "logo": "https://hononeko.app/_shared/logo.webp"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://doppel.hononeko.app/#software",
+        "name": "doppel",
+        "description": "Manages several Git accounts on one machine: each folder commits, pushes and signs as the right account, using plain Git config.",
+        "url": "https://doppel.hononeko.app/",
+        "image": "https://doppel.hononeko.app/_shared/screenshots/doppel.png",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS",
+        "codeRepository": "https://github.com/hononeko/doppel",
+        "downloadUrl": "https://github.com/hononeko/doppel/releases/latest",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://hononeko.app/#organization"
+        },
+        "sameAs": [
+          "https://github.com/hononeko/doppel"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "hononeko",
+            "item": "https://hononeko.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "doppel",
+            "item": "https://doppel.hononeko.app/"
+          }
+        ]
+      }
     ]
   }
   </script>

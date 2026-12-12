@@ -161,3 +161,35 @@ if (explorer) {
     }
   }
 }
+
+// Progressive animated screenshots: start with the lightweight static WebP for fast LCP,
+// then swap to the animated WebP after load unless reduced motion or Save-Data is active.
+const animatedShots = [...document.querySelectorAll("img[data-animated-src]")];
+if (
+  animatedShots.length > 0 &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+  !navigator.connection?.saveData
+) {
+  const upgradeAnimatedShots = () => {
+    for (const img of animatedShots) {
+      const animatedSrc = img.dataset.animatedSrc;
+      if (!animatedSrc) continue;
+      const preload = new Image();
+      preload.decoding = "async";
+      preload.src = animatedSrc;
+      const swap = () => {
+        img.src = animatedSrc;
+      };
+      if (typeof preload.decode === "function") {
+        preload.decode().then(swap, () => {});
+      } else {
+        preload.addEventListener("load", swap, { once: true });
+      }
+    }
+  };
+  if (document.readyState === "complete") {
+    upgradeAnimatedShots();
+  } else {
+    window.addEventListener("load", upgradeAnimatedShots, { once: true });
+  }
+}

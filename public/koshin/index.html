@@ -27,29 +27,62 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "koshin",
-    "description": "A stateless, scale-to-zero Renovate orchestrator for Kubernetes: a proxy coalesces GitHub and GitLab webhooks and starts worker Jobs on demand, without an autoscaler.",
-    "url": "https://koshin.hononeko.app/",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Kubernetes",
-    "softwareRequirements": "Kubernetes 1.30+",
-    "downloadUrl": "https://github.com/hononeko/koshin/releases/latest",
-    "license": "https://opensource.org/licenses/Apache-2.0",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "hononeko",
-      "url": "https://hononeko.app/",
-      "logo": "https://hononeko.app/_shared/logo.webp"
-    },
-    "sameAs": [
-      "https://github.com/hononeko/koshin"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://koshin.hononeko.app/#website",
+        "name": "koshin",
+        "url": "https://koshin.hononeko.app/",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://hononeko.app/#organization",
+          "name": "hononeko",
+          "url": "https://hononeko.app/",
+          "logo": "https://hononeko.app/_shared/logo.webp"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://koshin.hononeko.app/#software",
+        "name": "koshin",
+        "description": "A stateless, scale-to-zero Renovate orchestrator for Kubernetes: a proxy coalesces GitHub and GitLab webhooks and starts worker Jobs on demand, without an autoscaler.",
+        "url": "https://koshin.hononeko.app/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Kubernetes",
+        "softwareRequirements": "Kubernetes 1.30+",
+        "codeRepository": "https://github.com/hononeko/koshin",
+        "downloadUrl": "https://github.com/hononeko/koshin/releases/latest",
+        "license": "https://opensource.org/licenses/Apache-2.0",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://hononeko.app/#organization"
+        },
+        "sameAs": [
+          "https://github.com/hononeko/koshin"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "hononeko",
+            "item": "https://hononeko.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "koshin",
+            "item": "https://koshin.hononeko.app/"
+          }
+        ]
+      }
     ]
   }
   </script>

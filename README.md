@@ -35,7 +35,7 @@ A new page should reuse the hero, `.card`, `.grid`, `.install` and `pre.term` bl
 1. Add `public/<tool>/index.html`, starting from `public/sshx/index.html`, and put its images in `public/_shared/` (screenshots in `screenshots/<tool>.png`). Copy `robots.txt` and `sitemap.xml` from `public/sshx/` and change the host in each; update the page's canonical URL, Open Graph tags and JSON-LD the same way.
 2. Add the tool to `SITES` in `src/worker.js`.
 3. Add `<tool>.hononeko.app` to `routes` in `wrangler.jsonc`.
-4. Add a card to `public/hub/index.html` and a link in the other pages' footers.
+4. Add a card (and JSON-LD `ItemList` entry) to `public/hub/index.html`, register the tool's sitemap in `public/hub/sitemap-index.xml` and `public/hub/robots.txt`, and add a link in the other pages' footers.
 
 The tests check that every site has a page and a custom domain.
 

@@ -2,4 +2,9 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://hononeko.app/sitemap-index.xml
 Sitemap: https://hononeko.app/sitemap.xml
+Sitemap: https://miru.hononeko.app/sitemap.xml
+Sitemap: https://koshin.hononeko.app/sitemap.xml
+Sitemap: https://sshx.hononeko.app/sitemap.xml
+Sitemap: https://doppel.hononeko.app/sitemap.xml
