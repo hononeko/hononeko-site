@@ -594,6 +594,30 @@ pre {
   font-weight: 600;
 }
 
+.agent-setup-surface {
+  margin: 0 0 24px;
+  padding: 10px 12px 10px 16px;
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.agent-setup-surface .agent-link {
+  color: var(--accent-text);
+}
+
+.agent-setup-surface .btn-agent {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+.agent-setup-surface .btn-agent:not([data-copied]):hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+
 /* Sections */
 
 main section {
@@ -727,6 +751,18 @@ main section {
   color: var(--muted);
   margin: 0;
   font-size: 0.98rem;
+}
+
+.card p + p {
+  margin-top: 10px;
+}
+
+.card .auth-steps {
+  margin: 14px 0 12px;
+}
+
+.card .auth-steps li {
+  background: var(--bg);
 }
 
 /* Benchmarks */
@@ -2194,4 +2230,97 @@ pre.term-sm {
 
 .faq-a p:last-child {
   margin-bottom: 0;
+}
+
+/* Interactive install guide picker & collapsible import drawers */
+
+.install-controls {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.install-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: flex-start;
+}
+
+.install-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.install-group-label {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.install-pill {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+}
+
+.install-summary {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.install-panel[hidden] {
+  display: none;
+}
+
+.install-subsection {
+  margin-top: 40px;
+}
+
+.install-subsection-head {
+  max-width: 68ch;
+  margin-bottom: 18px;
+}
+
+.install-subsection-head h3 {
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  margin: 0 0 6px;
+}
+
+.install-subsection-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.import-list {
+  max-width: 100%;
+}
+
+.import-list .faq-a p {
+  max-width: 72ch;
+}
+
+.import-list .faq-a h3 {
+  font-size: 1rem;
+  margin: 18px 0 6px;
+  color: var(--text);
+}
+
+.import-list .faq-a h3:first-child {
+  margin-top: 0;
+}
+
+.import-list .faq-a .code-bar {
+  margin-top: 14px;
 }

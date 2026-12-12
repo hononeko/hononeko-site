@@ -193,3 +193,58 @@ if (
     window.addEventListener("load", upgradeAnimatedShots, { once: true });
   }
 }
+
+// Install guide selector: toggle installation medium x database backend panels cleanly.
+const installPicker = document.querySelector("[data-install-picker]");
+if (installPicker) {
+  const mediumButtons = [...installPicker.querySelectorAll("[data-install-medium]")];
+  const dbButtons = [...installPicker.querySelectorAll("[data-install-db]")];
+  const panels = [...installPicker.querySelectorAll("[data-install-panel]")];
+  const summaryEl = installPicker.querySelector("[data-install-summary]");
+
+  let activeMedium =
+    mediumButtons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.installMedium || "compose";
+  let activeDb =
+    dbButtons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.installDb || "sqlite";
+
+  const renderInstallChoice = () => {
+    const key = `${activeMedium}:${activeDb}`;
+    let activePanel = null;
+    for (const panel of panels) {
+      const match = panel.dataset.installPanel === key;
+      panel.hidden = !match;
+      if (match) activePanel = panel;
+    }
+    if (summaryEl && activePanel?.dataset.installSummary) {
+      summaryEl.textContent = activePanel.dataset.installSummary;
+    }
+  };
+
+  for (const btn of mediumButtons) {
+    btn.addEventListener("click", () => {
+      activeMedium = btn.dataset.installMedium || "compose";
+      for (const b of mediumButtons) b.setAttribute("aria-pressed", String(b === btn));
+      renderInstallChoice();
+    });
+  }
+
+  for (const btn of dbButtons) {
+    btn.addEventListener("click", () => {
+      activeDb = btn.dataset.installDb || "sqlite";
+      for (const b of dbButtons) b.setAttribute("aria-pressed", String(b === btn));
+      renderInstallChoice();
+    });
+  }
+
+  renderInstallChoice();
+}
+
+// Open a collapsible <details> section automatically when linked directly via URL hash.
+const openHashedDetails = () => {
+  const id = window.location.hash.slice(1);
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (target instanceof HTMLDetailsElement) target.open = true;
+};
+openHashedDetails();
+window.addEventListener("hashchange", openHashedDetails);
