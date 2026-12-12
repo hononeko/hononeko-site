@@ -248,3 +248,77 @@ const openHashedDetails = () => {
 };
 openHashedDetails();
 window.addEventListener("hashchange", openHashedDetails);
+
+// Smoothly scroll the viewport along with expanding import collapsibles without pushing the header off-screen.
+const importDrawers = [...document.querySelectorAll(".import-list .faq-item")];
+if (importDrawers.length > 0) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const MARGIN = 24;
+  const FOLLOW_MS = 380;
+
+  let activeRaf = 0;
+  let stopTracking = null;
+
+  const cancelFollow = () => {
+    if (activeRaf) {
+      cancelAnimationFrame(activeRaf);
+      activeRaf = 0;
+    }
+    if (stopTracking) {
+      stopTracking();
+      stopTracking = null;
+    }
+  };
+
+  const supportsSmoothDetails =
+    typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("interpolate-size", "allow-keywords");
+
+  const nudgeIntoView = (details, behavior = "instant") => {
+    const rect = details.getBoundingClientRect();
+    const overflowBottom = rect.bottom + MARGIN - window.innerHeight;
+    const maxScrollDown = Math.max(0, rect.top - MARGIN);
+    const delta = Math.min(overflowBottom, maxScrollDown);
+    if (delta > 0.5) {
+      window.scrollBy({ top: delta, behavior });
+    }
+  };
+
+  for (const details of importDrawers) {
+    details.addEventListener("toggle", () => {
+      cancelFollow();
+      if (!details.open) return;
+
+      if (reducedMotion.matches || !supportsSmoothDetails) {
+        const behavior = reducedMotion.matches ? "instant" : "smooth";
+        activeRaf = requestAnimationFrame(() => {
+          activeRaf = 0;
+          nudgeIntoView(details, behavior);
+        });
+        return;
+      }
+
+      const start = performance.now();
+      const onUserScroll = () => cancelFollow();
+      window.addEventListener("wheel", onUserScroll, { passive: true, once: true });
+      window.addEventListener("touchstart", onUserScroll, { passive: true, once: true });
+      stopTracking = () => {
+        window.removeEventListener("wheel", onUserScroll);
+        window.removeEventListener("touchstart", onUserScroll);
+      };
+
+      const step = (now) => {
+        if (!details.open) {
+          cancelFollow();
+          return;
+        }
+        nudgeIntoView(details);
+        if (now - start < FOLLOW_MS) {
+          activeRaf = requestAnimationFrame(step);
+        } else {
+          cancelFollow();
+        }
+      };
+      activeRaf = requestAnimationFrame(step);
+    });
+  }
+}
