@@ -27,29 +27,62 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "sshx",
-    "description": "A terminal UI and wizard for your SSH hosts: search, connect, add and edit hosts without hand-editing ~/.ssh/config.",
-    "url": "https://sshx.hononeko.app/",
-    "image": "https://sshx.hononeko.app/_shared/screenshots/sshx.png",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Linux, macOS, Windows",
-    "downloadUrl": "https://github.com/hononeko/sshx/releases/latest",
-    "license": "https://opensource.org/licenses/MIT",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "hononeko",
-      "url": "https://hononeko.app/",
-      "logo": "https://hononeko.app/_shared/logo.webp"
-    },
-    "sameAs": [
-      "https://github.com/hononeko/sshx"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sshx.hononeko.app/#website",
+        "name": "sshx",
+        "url": "https://sshx.hononeko.app/",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://hononeko.app/#organization",
+          "name": "hononeko",
+          "url": "https://hononeko.app/",
+          "logo": "https://hononeko.app/_shared/logo.webp"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://sshx.hononeko.app/#software",
+        "name": "sshx",
+        "description": "A terminal UI and wizard for your SSH hosts: search, connect, add and edit hosts without hand-editing ~/.ssh/config.",
+        "url": "https://sshx.hononeko.app/",
+        "image": "https://sshx.hononeko.app/_shared/screenshots/sshx.png",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "codeRepository": "https://github.com/hononeko/sshx",
+        "downloadUrl": "https://github.com/hononeko/sshx/releases/latest",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://hononeko.app/#organization"
+        },
+        "sameAs": [
+          "https://github.com/hononeko/sshx"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "hononeko",
+            "item": "https://hononeko.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "sshx",
+            "item": "https://sshx.hononeko.app/"
+          }
+        ]
+      }
     ]
   }
   </script>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T08:08:00Z",
+  "generatedAt": "2026-12-12T23:17:00Z",
   "title": "Design System: hononeko",
   "extensions": {
     "colorMeta": {
@@ -326,7 +326,7 @@
       "kind": "input",
       "refersTo": "input-search",
       "description": "Live client-side filter field in the sticky API directory toolbar.",
-      "html": "<input class=\"ds-search\" type=\"search\" placeholder=\"Filter 95 endpoints by path, summary, or parameter…\" aria-label=\"Filter endpoints\">",
+      "html": "<input class=\"ds-search\" type=\"search\" placeholder=\"Filter 102 endpoints by path, summary, or parameter…\" aria-label=\"Filter endpoints\">",
       "css": ".ds-search { width: 100%; min-height: 42px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border, #d6dcd6); background: var(--surface, #ffffff); color: var(--text, #16302a); caret-color: var(--accent, #e07a2c); font: 400 0.94rem/1.3 var(--font-sans, system-ui, sans-serif); } .ds-search::placeholder { color: var(--muted, #4d6359); } .ds-search:focus-visible { outline: 3px solid var(--accent, #e07a2c); outline-offset: 3px; }"
     },
     {
@@ -408,7 +408,7 @@
       "Do define every new color as a :root token in public/_shared/theme.css with matching dark-mode values in both @media (prefers-color-scheme: dark) and :root[data-theme=\"dark\"].",
       "Do keep the dusk sky gradient, low sun, three spruce ridges, and pine-ringed logo on every page masthead.",
       "Do reserve Josefin Sans for the hononeko brand mark and hero .app-name, using Montserrat for all other headings and system fonts for body and monospace code.",
-      "Do use native HTML disclosures (<details>/<summary>), semantic tables, and flat 2px pine-ruled ledgers for dense reference documentation instead of nested shadowed cards.",
+      "Do use native HTML disclosures (<details> and <summary>), semantic tables, and flat 2px pine-ruled ledgers for dense reference documentation instead of nested shadowed cards.",
       "Do preserve 44px minimum touch targets on primary navigation/footer links and copy actions, 3px tabby focus outlines, and prefers-reduced-motion fallbacks."
     ],
     "donts": [

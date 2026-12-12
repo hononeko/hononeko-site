@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>hononeko</title>
+  <title>hononeko · Open-source homelab &amp; developer tools</title>
   <meta name="description" content="Open-source homelab projects and everyday tools from hononeko: miru media server telemetry, the koshin Renovate orchestrator, and CLI tools like sshx and doppel.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="hononeko">
+  <meta property="og:title" content="hononeko · Open-source homelab &amp; developer tools">
   <meta property="og:description" content="Open-source homelab projects and everyday tools.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="hononeko">
@@ -22,17 +22,82 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=3">
+  <link rel="stylesheet" href="/_shared/theme.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "hononeko",
-    "url": "https://hononeko.app/",
-    "logo": "https://hononeko.app/_shared/logo.webp",
-    "description": "Open-source homelab projects and everyday tools: self-hosted services, container images, and single-binary CLI apps.",
-    "sameAs": [
-      "https://github.com/hononeko"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hononeko.app/#organization",
+        "name": "hononeko",
+        "url": "https://hononeko.app/",
+        "logo": "https://hononeko.app/_shared/logo.webp",
+        "description": "Open-source homelab projects and everyday tools: self-hosted services, container images, and single-binary CLI apps.",
+        "sameAs": [
+          "https://github.com/hononeko"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://hononeko.app/#website",
+        "name": "hononeko",
+        "url": "https://hononeko.app/",
+        "publisher": {
+          "@id": "https://hononeko.app/#organization"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://hononeko.app/#projects",
+        "name": "hononeko open-source projects and tools",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "miru",
+              "url": "https://miru.hononeko.app/",
+              "applicationCategory": "MultimediaApplication",
+              "description": "Fast, security-hardened Plex, Jellyfin, and Silo media server monitor (Tautulli alternative) with live stream telemetry, playback history, and library analytics."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "koshin",
+              "url": "https://koshin.hononeko.app/",
+              "applicationCategory": "DeveloperApplication",
+              "description": "Scale-to-zero Kubernetes Renovate orchestrator driven by GitHub and GitLab webhooks."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "sshx",
+              "url": "https://sshx.hononeko.app/",
+              "applicationCategory": "DeveloperApplication",
+              "description": "Terminal UI and wizard for managing SSH hosts without hand-editing ~/.ssh/config."
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "doppel",
+              "url": "https://doppel.hononeko.app/",
+              "applicationCategory": "DeveloperApplication",
+              "description": "Per-folder Git account manager using plain Git config and SSH signing."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -72,14 +137,17 @@
             <div class="project-copy">
               <h3><a href="https://miru.hononeko.app/">miru</a></h3>
               <ul class="tags"><li>Plex</li><li>Jellyfin</li><li>Silo</li><li>Kotlin</li><li>Docker / K8s</li></ul>
-              <p>Fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics with an installable SvelteKit PWA.</p>
+              <p>Fast, security-hardened Plex, Jellyfin, and Silo media server monitor (Tautulli alternative) with live stream telemetry, playback history, library analytics, and an installable SvelteKit PWA.</p>
               <div class="project-links">
                 <span class="go" aria-hidden="true">miru.hononeko.app →</span>
+                <a class="sub-link" href="https://miru.hononeko.app/guide/">Guide</a>
+                <a class="sub-link" href="https://miru.hononeko.app/migrate/">Migrate</a>
+                <a class="sub-link" href="https://miru.hononeko.app/api/">API Docs</a>
                 <a class="sub-link" href="https://github.com/hononeko/miru">GitHub</a>
               </div>
             </div>
             <figure class="project-media">
-              <img src="/_shared/screenshots/miru-web.webp" width="1440" height="1363" loading="lazy" decoding="async" alt="Miru Live Activity desktop dashboard showing active Plex and Jellyfin streams and bandwidth telemetry.">
+              <img src="/_shared/screenshots/miru-web-static.webp" width="1440" height="1363" loading="lazy" decoding="async" alt="Miru Live Activity desktop dashboard showing active Plex and Jellyfin streams and bandwidth telemetry.">
             </figure>
           </article>
 

@@ -280,6 +280,7 @@ pre {
   background: var(--surface-2);
   border-radius: 6px;
   padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
 }
 
 .wrap {
@@ -674,12 +675,36 @@ main section {
   gap: 18px;
 }
 
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+.grid-stack {
+  margin-top: 18px;
+}
+
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 22px 22px 18px;
   box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.card .code-bar {
+  margin-top: 14px;
+}
+
+.card .api-table-wrap {
+  margin: 12px 0;
+}
+
+.guide-note {
+  margin: 16px 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 70ch;
 }
 
 .card h3 {
@@ -1605,6 +1630,10 @@ pre.term .p {
 
 .code-bar-sub {
   margin-top: 12px;
+}
+
+.grid + .code-bar-sub {
+  margin-top: 20px;
 }
 
 .copy-sm {

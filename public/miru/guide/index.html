@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>miru Setup Guide · Docker Compose, Tautulli &amp; Tracearr Import</title>
+  <meta name="description" content="Install miru with Docker Compose (SQLite or PostgreSQL) or Kubernetes Helm, connect Plex, Jellyfin, and Silo, and import watch history from Tautulli or Tracearr.">
+  <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="miru Setup Guide · Docker Compose &amp; History Import">
+  <meta property="og:description" content="Step-by-step Docker Compose and Kubernetes Helm installation for miru, server onboarding for Plex, Jellyfin, and Silo, and idempotent Tautulli &amp; Tracearr history imports.">
+  <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="1363">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="hononeko">
+  <meta property="og:url" content="https://miru.hononeko.app/guide/">
+  <meta property="og:image:alt" content="The miru Live Activity desktop dashboard showing active Plex and Jellyfin streams, bandwidth, and playback history.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://miru.hononeko.app/guide/">
+  <link rel="icon" href="/_shared/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
+  <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/_shared/theme.css?v=10">
+  <script src="/_shared/site.js?v=4" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://miru.hononeko.app/guide/#article",
+        "headline": "miru Installation & Data Import Guide (Docker Compose, Tautulli & Tracearr)",
+        "description": "Detailed guide to deploying miru with Docker Compose (SQLite or PostgreSQL) or Kubernetes Helm, connecting Plex, Jellyfin, and Silo servers, and importing playback history from Tautulli SQLite and Tracearr Public API v2.",
+        "url": "https://miru.hononeko.app/guide/",
+        "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://miru.hononeko.app/#website",
+          "name": "miru",
+          "url": "https://miru.hononeko.app/"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "@id": "https://miru.hononeko.app/#software",
+          "name": "miru",
+          "url": "https://miru.hononeko.app/"
+        },
+        "author": {
+          "@type": "Organization",
+          "@id": "https://hononeko.app/#organization",
+          "name": "hononeko",
+          "url": "https://hononeko.app/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://hononeko.app/#organization",
+          "name": "hononeko",
+          "url": "https://hononeko.app/",
+          "logo": "https://hononeko.app/_shared/logo.webp"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://miru.hononeko.app/guide/#howto",
+        "name": "How to install miru with Docker Compose and import history from Tautulli or Tracearr",
+        "description": "Deploy miru in a hardened Docker Compose container, connect your media servers, and run an idempotent history import from Tautulli SQLite or Tracearr Public API v2.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Download Docker Compose template and generate secrets",
+            "text": "Create a miru directory, download docker-compose.yml, and generate 32+ character AUTH_SESSION_SECRET and MIRU_ENCRYPTION_KEY values in a chmod 600 .env file."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Start miru and verify health",
+            "text": "Run docker compose up -d and verify GET /healthz and GET /readyz respond cleanly on port 8080."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Connect Plex, Jellyfin, or Silo",
+            "text": "Open http://localhost:8080, create the initial administrator account, and connect your media servers via Admin -> Servers or declarative MEDIA_SERVER_<KEY>_* environment variables."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Import Tautulli or Tracearr watch history",
+            "text": "Run a dry-run preview and idempotent import from Admin -> History Importers or using the miru import tautulli / miru import tracearr CLI subcommands."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "hononeko",
+            "item": "https://hononeko.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "miru",
+            "item": "https://miru.hononeko.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Setup Guide",
+            "item": "https://miru.hononeko.app/guide/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero hero-docs">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
+        <ul>
+          <li><a href="/">miru</a></li>
+          <li><a href="/guide/" aria-current="page">Guide</a></li>
+          <li><a href="/migrate/">Migrate</a></li>
+          <li><a href="/api/">API</a></li>
+          <li><a href="https://github.com/hononeko/miru">GitHub</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-docs-row">
+        <div class="hero-body">
+          <h1 class="app-name">miru <span class="app-sub">Setup Guide</span></h1>
+          <p class="lede">Install Miru with Docker Compose (SQLite or PostgreSQL) or Kubernetes Helm, connect Plex, Jellyfin, and Silo servers, and import existing playback history from Tautulli or Tracearr without duplicating plays.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#docker">Docker Compose</a>
+          <a class="btn btn-ghost" href="#import-tautulli">Import History</a>
+        </div>
+      </div>
+    </div>
+    <div class="ridges" aria-hidden="true"><span class="far"></span><span class="near"></span><span class="front"></span></div>
+  </header>
+
+  <main id="main">
+    <section id="docker">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Install with Docker Compose</h2>
+          <p>Miru ships as a multi-arch (<code>amd64</code> / <code>arm64</code>) 79.5 MiB shell-less Distroless image on GHCR (<code>ghcr.io/hononeko/miru:2</code> for compatible 2.x releases, or a version-pinned tag). Start with zero-dependency SQLite in a single container.</p>
+        </div>
+
+        <div class="code-bar">
+          <span>Docker Compose · Quick setup</span>
+          <button class="copy copy-sm" type="button" data-copy="#docker-init">Copy</button>
+        </div>
+        <pre class="term term-sm" id="docker-init" tabindex="0"><span class="p">$ </span>mkdir -p miru &amp;&amp; cd miru
+<span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/hononeko/miru/main/docs/docker-compose.yml
+<span class="p">$ </span>cat &gt; .env &lt;&lt;EOF
+AUTH_SESSION_SECRET=$(openssl rand -base64 48)
+MIRU_ENCRYPTION_KEY=$(openssl rand -base64 48)
+EOF
+<span class="p">$ </span>chmod 600 .env</pre>
+
+        <div class="code-bar code-bar-sub">
+          <span>docker-compose.yml · SQLite</span>
+          <button class="copy copy-sm" type="button" data-copy="#docker-compose-yml">Copy</button>
+        </div>
+        <pre class="term term-sm" id="docker-compose-yml" tabindex="0">name: miru
+
+services:
+  miru:
+    image: ghcr.io/hononeko/miru:2
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      DB_ENGINE: sqlite
+      SQLITE_PATH: /data/miru.db
+      AUTH_MODE: local
+      AUTH_SESSION_SECRET: ${AUTH_SESSION_SECRET:?set AUTH_SESSION_SECRET in .env}
+      MIRU_ENCRYPTION_KEY: ${MIRU_ENCRYPTION_KEY:?set MIRU_ENCRYPTION_KEY in .env}
+      LOG_LEVEL: INFO
+    volumes:
+      - miru-data:/data
+    # Uncomment on Linux to reach media servers on the Docker host via host.docker.internal:
+    # extra_hosts:
+    #   - host.docker.internal:host-gateway
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  miru-data:</pre>
+
+        <div class="code-bar code-bar-sub">
+          <span>Docker Compose · Start &amp; check health</span>
+          <button class="copy copy-sm" type="button" data-copy="#docker-up">Copy</button>
+        </div>
+        <pre class="term term-sm" id="docker-up" tabindex="0"><span class="p">$ </span>docker compose up -d
+<span class="p">$ </span>curl -fsS http://localhost:8080/healthz
+<span class="p">$ </span>curl -fsS http://localhost:8080/readyz</pre>
+      </div>
+    </section>
+
+    <section id="docker-options">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Storage, PostgreSQL &amp; reverse proxy</h2>
+          <p>Keep <code>MIRU_ENCRYPTION_KEY</code> stable across restarts and upgrades — rotating it without migration makes saved media server tokens unreadable.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Bind mounts &amp; UID 10001</h3>
+            <p>Miru runs non-root as UID/GID <code>10001</code>. The default named volume (<code>miru-data:/data</code>) inherits ownership automatically; if you use a host bind mount instead, run <code>chown 10001:10001 /path/to/miru-data</code> first.</p>
+          </article>
+          <article class="card">
+            <h3>PostgreSQL 17 (200k+ plays)</h3>
+            <p>SQLite handles 100,000 plays comfortably in ~227 MiB RAM. Above ~200,000 plays, switch to <code>DB_ENGINE=postgres</code> with <code>DATABASE_URL</code>, <code>DATABASE_USER</code>, and <code>DATABASE_PASSWORD</code> alongside <code>postgres:17-alpine</code> (commented in <code>docs/docker-compose.yml</code>).</p>
+          </article>
+          <article class="card">
+            <h3>Reverse proxy, SSE &amp; OIDC</h3>
+            <p>Behind a trusted reverse proxy (Caddy, Traefik, Nginx), set <code>MIRU_TRUST_PROXY_HEADERS=true</code> and disable buffering on <code>/api/v1/streams/events</code> so live SSE streams without delay. Enable native OIDC (<code>PKCE S256</code>) with <code>OIDC_ENABLED=true</code> and callback <code>/api/v1/auth/oidc/callback</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Connect Plex, Jellyfin &amp; Silo</h2>
+          <p>Open <code>http://localhost:8080</code>, create the first administrator account (or pre-seed via <code>MIRU_ADMIN_USERNAME</code> and <code>MIRU_ADMIN_PASSWORD</code>), and connect one or more media servers (default limit 10, up to 50 via <code>MIRU_MAX_MEDIA_SERVERS</code>).</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Admin UI onboarding</h3>
+            <p>Go to <strong>Admin → Servers</strong> to link <strong>Plex</strong> (PIN OAuth or token), <strong>Jellyfin</strong> (Quick Connect or API key), or <strong>Silo</strong> (API key). Saved credentials are encrypted at rest with AES-256-GCM.</p>
+          </article>
+          <article class="card">
+            <h3>Declarative GitOps env vars</h3>
+            <p>Pre-configure servers via keyed <code>MEDIA_SERVER_&lt;KEY&gt;_*</code> variables so tokens stay in memory only and never touch the database. Declarative servers coexist with UI-added servers.</p>
+          </article>
+        </div>
+
+        <div class="code-bar code-bar-sub">
+          <span>Declarative servers · environment</span>
+          <button class="copy copy-sm" type="button" data-copy="#declarative-env">Copy</button>
+        </div>
+        <pre class="term term-sm" id="declarative-env" tabindex="0">MEDIA_SERVER_HOME_TYPE: plex
+MEDIA_SERVER_HOME_URL: http://plex:32400
+MEDIA_SERVER_HOME_TOKEN: ${PLEX_HOME_TOKEN}
+
+MEDIA_SERVER_JF_TYPE: jellyfin
+MEDIA_SERVER_JF_URL: http://jellyfin:8096
+MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
+      </div>
+    </section>
+
+    <section id="import-tautulli">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Import history from Tautulli</h2>
+          <p>Miru reads your <code>tautulli.db</code> file in read-only mode, previews matched users and plays in dry-run mode, and deduplicates records so you can run Tautulli and Miru side by side and re-import safely. In <a href="/#benchmarks">benchmarks</a>, 100,000 plays import in 13.8–15.3 s on SQLite and 13.8–16.2 s on PostgreSQL.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Option A · Admin UI (recommended)</h3>
+            <p>Connect your Plex server first, then open <strong>Admin → History Importers → Tautulli</strong> and choose <code>tautulli.db</code>. The browser gzips and streams chunks up to <code>1 GiB</code> uncompressed by default (configurable up to <code>4 GiB</code> via <code>TAUTULLI_MAX_IMPORT_BYTES</code>), bypassing reverse-proxy upload limits. Run <strong>Dry run</strong> to verify counts, then start the async import.</p>
+          </article>
+          <article class="card">
+            <h3>Option B · Docker Compose CLI</h3>
+            <p>Mount a read-only copy of <code>tautulli.db</code> (ensure UID <code>10001</code> can read it, e.g. <code>chmod 644 tautulli.db</code>) and invoke Miru's built-in <code>import tautulli</code> command. When using SQLite, stop the running <code>miru</code> container briefly while running the offline CLI; on PostgreSQL or via the Admin UI/API, Miru stays online.</p>
+          </article>
+        </div>
+
+        <div class="code-bar code-bar-sub">
+          <span>CLI · Import from Tautulli</span>
+          <button class="copy copy-sm" type="button" data-copy="#cli-tautulli">Copy</button>
+        </div>
+        <pre class="term term-sm" id="cli-tautulli" tabindex="0"><span class="c"># Preview matched users and plays without writing (add --server-id &lt;id&gt; if you have multiple Plex servers)</span>
+<span class="p">$ </span>docker compose run --rm \
+  -v "$(pwd)/tautulli.db:/import/tautulli.db:ro" \
+  miru import tautulli --file /import/tautulli.db --dry-run
+
+<span class="c"># Run the idempotent import</span>
+<span class="p">$ </span>docker compose run --rm \
+  -v "$(pwd)/tautulli.db:/import/tautulli.db:ro" \
+  miru import tautulli --file /import/tautulli.db</pre>
+
+        <p class="guide-note">Automating over HTTP? See the chunked upload and async job endpoints in the <a href="/api/#sec-admin-imports">History Importers API reference</a>. Once your history is imported, follow the <a href="/migrate/#tautulli-api">Tautulli API v2 compatibility guide</a> to switch Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant to Miru.</p>
+      </div>
+    </section>
+
+    <section id="import-tracearr">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Import history from Tracearr</h2>
+          <p>Miru connects directly to your running Tracearr instance via Public API v2 to discover all tracked Plex and Jellyfin servers, map each server to a connected Miru server (or a <code>placeholder</code> target), preview counts in dry-run mode, and import playback chains idempotently.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Option A · Admin UI wizard</h3>
+            <p>Open <strong>Admin → History Importers → Tracearr</strong>, enter your Tracearr base URL and Public API v2 token, click <strong>Inspect servers</strong>, map each discovered Plex or Jellyfin server to its matching Miru server, optionally set a cutoff date, preview with <strong>Dry run</strong>, and launch the async import job.</p>
+          </article>
+          <article class="card">
+            <h3>Option B · Docker Compose CLI</h3>
+            <p>Pass your token via <code>TRACEARR_API_TOKEN</code> (or <code>--token-env</code>), inspect servers with <code>--list-servers</code>, and run with <code>--auto-map</code> or explicit <code>--map &lt;tracearrServerId&gt;=&lt;miruServerId|placeholder&gt;</code> pairs. Add <code>--since &lt;ISO-8601&gt;</code> to pull only plays after a timestamp.</p>
+          </article>
+        </div>
+
+        <div class="code-bar code-bar-sub">
+          <span>CLI · Import from Tracearr</span>
+          <button class="copy copy-sm" type="button" data-copy="#cli-tracearr">Copy</button>
+        </div>
+        <pre class="term term-sm" id="cli-tracearr" tabindex="0"><span class="c"># 1. List Plex &amp; Jellyfin servers available in Tracearr</span>
+<span class="p">$ </span>docker compose run --rm -e TRACEARR_API_TOKEN="&lt;tracearr-api-token&gt;" \
+  miru import tracearr --url http://tracearr:3000 --list-servers
+
+<span class="c"># 2. Preview with --auto-map (or repeat --map &lt;tracearrServerId&gt;=&lt;miruServerId|placeholder&gt;)</span>
+<span class="p">$ </span>docker compose run --rm -e TRACEARR_API_TOKEN="&lt;tracearr-api-token&gt;" \
+  miru import tracearr --url http://tracearr:3000 --auto-map --dry-run
+
+<span class="c"># 3. Execute the idempotent import (optional: --since 2026-01-01T00:00:00Z)</span>
+<span class="p">$ </span>docker compose run --rm -e TRACEARR_API_TOKEN="&lt;tracearr-api-token&gt;" \
+  miru import tracearr --url http://tracearr:3000 --auto-map</pre>
+
+        <p class="guide-note">You can also drive inspection and async jobs over HTTP with <code>POST /api/v1/admin/imports/tracearr/inspect</code> and <code>POST /api/v1/admin/imports/tracearr/jobs</code> — documented in the <a href="/api/#sec-admin-imports">REST API reference</a>.</p>
+      </div>
+    </section>
+
+    <section id="kubernetes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Deploy on Kubernetes with Helm</h2>
+          <p>For clusters running Kubernetes 1.26+ and Helm 3.14+, install the official OCI chart with the <code>restricted</code> Pod Security Standard label enforced on the namespace. For PostgreSQL zero-downtime rolling updates, enable <code>leaderElection.enabled=true</code>; see <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md"><code>charts/miru/README.md</code></a> and <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md"><code>docs/environment-variables.md</code></a> for all values.</p>
+        </div>
+
+        <div class="code-bar">
+          <span>Helm · Kubernetes install</span>
+          <button class="copy copy-sm" type="button" data-copy="#k8s-helm">Copy</button>
+        </div>
+        <pre class="term term-sm" id="k8s-helm" tabindex="0"><span class="p">$ </span>kubectl create namespace miru
+<span class="p">$ </span>kubectl label namespace miru pod-security.kubernetes.io/enforce=restricted
+<span class="p">$ </span>helm install miru oci://ghcr.io/hononeko/charts/miru \
+  --namespace miru \
+  --set auth.sessionSecret="$(openssl rand -base64 48)" \
+  --set security.encryptionKey="$(openssl rand -base64 48)"</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
+      <nav aria-label="Footer">
+        <a href="/">miru</a>
+        <a href="/migrate/">Migration Guide</a>
+        <a href="/api/">API Docs</a>
+        <a href="https://sshx.hononeko.app/">sshx</a>
+        <a href="https://doppel.hononeko.app/">doppel</a>
+        <a href="https://koshin.hononeko.app/">koshin</a>
+        <a href="https://github.com/hononeko/miru">Source</a>
+        <a href="https://github.com/hononeko/miru/blob/main/LICENSE">Apache-2.0 License</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

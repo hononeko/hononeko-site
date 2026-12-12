@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replace Tautulli with miru · /api/v2 Compatibility &amp; Migration</title>
+  <meta name="description" content="Switch Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant from Tautulli to miru's opt-in /tautulli/<slug>/api/v2 endpoint and migrate history cleanly.">
+  <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Replace Tautulli with miru · /api/v2 Compatibility">
+  <meta property="og:description" content="Configure Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant with miru's per-server /tautulli/<slug>/api/v2 compatibility layer.">
+  <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="1363">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="hononeko">
+  <meta property="og:url" content="https://miru.hononeko.app/migrate/">
+  <meta property="og:image:alt" content="The miru Live Activity desktop dashboard showing active Plex and Jellyfin streams, bandwidth, and playback history.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://miru.hononeko.app/migrate/">
+  <link rel="icon" href="/_shared/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
+  <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/_shared/theme.css?v=10">
+  <script src="/_shared/site.js?v=4" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://miru.hononeko.app/migrate/#article",
+        "headline": "Migrate from Tautulli or Tracearr to miru",
+        "description": "Step-by-step guide to importing Tautulli SQLite and Tracearr Public API v2 playback history into miru and configuring per-server /tautulli/<slug>/api/v2 compatibility for Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant.",
+        "url": "https://miru.hononeko.app/migrate/",
+        "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://miru.hononeko.app/#website",
+          "name": "miru",
+          "url": "https://miru.hononeko.app/"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "@id": "https://miru.hononeko.app/#software",
+          "name": "miru",
+          "url": "https://miru.hononeko.app/"
+        },
+        "author": {
+          "@type": "Organization",
+          "@id": "https://hononeko.app/#organization",
+          "name": "hononeko",
+          "url": "https://hononeko.app/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://hononeko.app/#organization",
+          "name": "hononeko",
+          "url": "https://hononeko.app/",
+          "logo": "https://hononeko.app/_shared/logo.webp"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://miru.hononeko.app/migrate/#howto",
+        "name": "How to migrate watch history and integrations from Tautulli to miru",
+        "description": "Import your Tautulli SQLite database into miru without duplicating plays, then point Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant at miru's /tautulli/<slug>/api/v2 endpoint.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Connect your media server",
+            "text": "Start miru, create the initial administrator account, and connect your Plex, Jellyfin, or Silo server under Admin -> Servers."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Preview and import your history",
+            "text": "Upload tautulli.db in the Admin UI (browser-gzipped chunked uploads up to 1 GiB by default) or run a Tracearr Public API v2 inspection, review the dry-run summary, and run the idempotent import."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Enable Tautulli /api/v2 compatibility",
+            "text": "Set ENABLE_TAUTULLI_COMPAT_API=true, create an ADMIN API key, copy the Plex server's /tautulli/<slug> base path from Admin -> Servers, and update Kometa, Seerr, Maintainerr, Homepage, Homarr, or Home Assistant."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "hononeko",
+            "item": "https://hononeko.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "miru",
+            "item": "https://miru.hononeko.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Migration Guide",
+            "item": "https://miru.hononeko.app/migrate/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero hero-docs">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
+        <ul>
+          <li><a href="/">miru</a></li>
+          <li><a href="/guide/">Guide</a></li>
+          <li><a href="/migrate/" aria-current="page">Migrate</a></li>
+          <li><a href="/api/">API</a></li>
+          <li><a href="https://github.com/hononeko/miru">GitHub</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-docs-row">
+        <div class="hero-body">
+          <h1 class="app-name">miru <span class="app-sub">Migration</span></h1>
+          <p class="lede">Keep your Plex automation stack working when replacing Tautulli or Tracearr. Point Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant at Miru's opt-in <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoint, and bring over existing watch history.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="/guide/">Install &amp; Import Guide</a>
+          <a class="btn btn-ghost" href="/api/#sec-tautulli-v2">API Reference</a>
+        </div>
+      </div>
+    </div>
+    <div class="ridges" aria-hidden="true"><span class="far"></span><span class="near"></span><span class="front"></span></div>
+  </header>
+
+  <main id="main">
+    <section id="history-imports">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Bring over existing watch history first</h2>
+          <p>Before repointing downstream tools, import your historical plays from Tautulli or Tracearr. Both importers support dry-run previews and idempotent re-runs so you can run your old monitor alongside Miru during cutover.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>From Tautulli (SQLite)</h3>
+            <p>Upload <code>tautulli.db</code> in <strong>Admin → History Importers</strong> (browser-gzipped chunked uploads up to <code>1 GiB</code> by default) or run <code>miru import tautulli</code> via Docker Compose. <a href="/guide/#import-tautulli">Read the Tautulli import walkthrough →</a></p>
+          </article>
+          <article class="card">
+            <h3>From Tracearr (Public API v2)</h3>
+            <p>Inspect and map all Plex and Jellyfin servers directly from Tracearr's Public API v2 via the Admin UI or <code>miru import tracearr</code> with optional <code>--since</code> cutoffs. <a href="/guide/#import-tracearr">Read the Tracearr import walkthrough →</a></p>
+          </article>
+          <article class="card">
+            <h3>New installation</h3>
+            <p>Need to deploy Miru first? Follow the <a href="/guide/#docker">Docker Compose &amp; Helm setup guide →</a> for hardened Compose YAML, UID <code>10001</code> storage permissions, PostgreSQL 17, and OIDC configuration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tautulli-api">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Drop-in Tautulli API v2 compatibility</h2>
+          <p>Miru implements the read-only subset of Tautulli's <code>/api/v2</code> contract used by <strong>Kometa</strong>, <strong>Seerr</strong>, <strong>Maintainerr</strong>, <strong>Homepage</strong>, <strong>Homarr</strong>, and <strong>Home Assistant</strong>. It is disabled by default.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>1. Enable the compatibility API</h3>
+            <p>Set <code>ENABLE_TAUTULLI_COMPAT_API=true</code> and restart Miru. Create an API key with the <code>ADMIN</code> role on the Admin page (<code>USER</code> keys are refused because downstream tools expect server-wide stats).</p>
+          </article>
+          <article class="card">
+            <h3>2. Copy your Plex server slug</h3>
+            <p>On <strong>Admin → Servers</strong>, copy each Plex server's persistent base path <code>/tautulli/&lt;slug&gt;</code> (for example <code>/tautulli/plex-main</code>; immutable UUIDs work too). Use a direct internal URL so reverse proxies don't log <code>?apikey=</code> query parameters.</p>
+          </article>
+          <article class="card">
+            <h3>3. Let the library scan finish</h3>
+            <p>Show and artist groupings come from Miru's library scan, which runs automatically on startup when this API is enabled. Once synced, every compatible client can point directly at Miru.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="integrations">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Client configuration snippets</h2>
+          <p>Point Kometa, Homepage, Seerr, Maintainerr, Homarr, and Home Assistant at Miru's per-Plex-server <code>/tautulli/&lt;slug&gt;</code> path.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Kometa</h3>
+            <p>Point <code>tautulli.url</code> in <code>config.yml</code> at <code>/tautulli/&lt;slug&gt;</code> (Kometa appends <code>/api/v2</code>). Supports <code>tautulli_popular</code>, <code>tautulli_watched</code>, and <code>tautulli_top</code> builders (tested with Kometa 2.5.5).</p>
+            <div class="code-bar">
+              <span>Kometa · config.yml</span>
+              <button class="copy copy-sm" type="button" data-copy="#cfg-kometa">Copy</button>
+            </div>
+            <pre class="term term-sm" id="cfg-kometa" tabindex="0">tautulli:
+  url: http://miru:8080/tautulli/plex-main
+  apikey: miru_...</pre>
+          </article>
+
+          <article class="card">
+            <h3>Homepage</h3>
+            <p>Point Homepage's built-in <code>tautulli</code> widget at Miru's per-server base path. Idle <code>get_activity</code> returns complete zeroed counts and non-null episode indices so <code>showEpisodeNumber: true</code> renders cleanly.</p>
+            <div class="code-bar">
+              <span>Homepage · services.yaml</span>
+              <button class="copy copy-sm" type="button" data-copy="#cfg-homepage">Copy</button>
+            </div>
+            <pre class="term term-sm" id="cfg-homepage" tabindex="0">- Miru:
+    href: https://miru.example.com
+    icon: mdi-television-play
+    widget:
+      type: tautulli
+      url: http://miru:8080/tautulli/plex-main
+      key: miru_...
+      enableUser: true
+      showEpisodeNumber: true</pre>
+          </article>
+        </div>
+
+        <div class="grid grid-2 grid-stack">
+          <article class="card">
+            <h3>Seerr</h3>
+            <p>Open <strong>Settings → Plex → Tautulli Settings</strong> and configure:</p>
+            <div class="api-table-wrap">
+              <table class="api-table">
+                <thead><tr><th>Field</th><th>Value</th></tr></thead>
+                <tbody>
+                  <tr><td>Host &amp; Port</td><td><code>miru</code> · <code>8080</code></td></tr>
+                  <tr><td>URL Base</td><td><code>/tautulli/plex-main</code></td></tr>
+                  <tr><td>API Key</td><td><code>ADMIN</code> API key</td></tr>
+                  <tr><td>External URL</td><td><code>https://miru.example.com/tautulli/plex-main</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Miru handles Seerr's "Open in Tautulli" link (<code>/tautulli/&lt;slug&gt;/info?rating_key=…</code>) by redirecting straight to that item's media details modal.</p>
+          </article>
+
+          <article class="card">
+            <h3>Maintainerr, Homarr &amp; Home Assistant</h3>
+            <p><strong>Maintainerr:</strong> Enter Miru's direct per-server URL (<code>http://miru:8080/tautulli/&lt;slug&gt;</code>) and an <code>ADMIN</code> API key. Supports <code>get_history</code>, <code>get_metadata</code>, and <code>get_children_metadata</code>; verify rules with deletion disabled first.</p>
+            <p><strong>Homarr:</strong> Add a Custom Widget (<code>homarr-custom-widget-v2</code>) targeting <code>/tautulli/plex-main/api/v2?cmd=get_activity</code> or <code>cmd=get_libraries_table</code> with header <code>X-Api-Key: miru_...</code> (full JSON template in <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md#homarr"><code>docs/tautulli-api.md</code></a>).</p>
+            <p><strong>Home Assistant:</strong> Add the built-in Tautulli integration (<code>pytautulli</code>) with <code>http://miru:8080/tautulli/plex-main</code> and an <code>ADMIN</code> API key for activity, home stats, and per-user sensors.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="differences">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Key differences &amp; Miru 2.0 notes</h2>
+          <p>Miru stays transparent about where its compatibility layer differs from Tautulli rather than silently returning inaccurate numbers.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-q">Why does Miru require /tautulli/&lt;slug&gt;/api/v2 instead of bare /api/v2?</summary>
+            <div class="faq-a">
+              <p>Miru 2.0 monitors multiple media servers concurrently in one instance, while Tautulli's numeric Plex API contract assumes a single Plex server. Bare <code>/api/v2</code> was removed in 2.0; scoping every client to <code>/tautulli/&lt;slug&gt;</code> (or immutable <code>/tautulli/&lt;id&gt;</code>) prevents rating-key collisions across servers. Non-Plex servers (such as Jellyfin) return HTTP <code>400</code> on this endpoint. See <a href="https://github.com/hononeko/miru/blob/main/docs/upgrading/2.0.md"><code>docs/upgrading/2.0.md</code></a> if upgrading from Miru 1.x.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">How does Miru handle unsupported Tautulli query filters?</summary>
+            <div class="faq-a">
+              <p>Miru fails closed with HTTP <code>400</code> for parameters it does not implement (such as <code>user</code>, <code>search</code>, or <code>json_data</code> on <code>get_history</code>, or <code>media_type=collection</code>) instead of silently ignoring the filter and returning broader results. All compatibility responses also emit <code>Cache-Control: no-store</code>. For the complete command table and field details, see <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md"><code>docs/tautulli-api.md</code></a> and <a href="/api/#sec-tautulli-v2">Tautulli Compat (v2) in the API reference</a>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
+      <nav aria-label="Footer">
+        <a href="/">miru</a>
+        <a href="/guide/">Setup Guide</a>
+        <a href="/api/">API Docs</a>
+        <a href="https://sshx.hononeko.app/">sshx</a>
+        <a href="https://doppel.hononeko.app/">doppel</a>
+        <a href="https://koshin.hononeko.app/">koshin</a>
+        <a href="https://github.com/hononeko/miru">Source</a>
+        <a href="https://github.com/hononeko/miru/blob/main/LICENSE">Apache-2.0 License</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
