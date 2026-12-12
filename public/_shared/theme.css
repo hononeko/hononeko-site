@@ -596,6 +596,7 @@ pre {
 
 .agent-setup-surface {
   margin: 0 0 24px;
+  padding: 10px 12px 10px 16px;
   background: var(--surface);
   border-color: var(--border);
   color: var(--text);
@@ -750,6 +751,18 @@ main section {
   color: var(--muted);
   margin: 0;
   font-size: 0.98rem;
+}
+
+.card p + p {
+  margin-top: 10px;
+}
+
+.card .auth-steps {
+  margin: 14px 0 12px;
+}
+
+.card .auth-steps li {
+  background: var(--bg);
 }
 
 /* Benchmarks */

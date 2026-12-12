@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=11">
+  <link rel="stylesheet" href="/_shared/theme.css?v=12">
   <script src="/_shared/site.js?v=5" defer></script>
   <script type="application/ld+json">
   {
@@ -182,12 +182,12 @@
                 </div>
               </div>
             </div>
-            <p class="install-summary" data-install-summary aria-live="polite">Docker Compose + SQLite — easiest single-container setup with zero external services (great through ~200k plays).</p>
+            <p class="install-summary" data-install-summary aria-live="polite">Docker Compose + SQLite — easiest single-container setup with zero external services (recommended through ~200k plays).</p>
           </div>
 
-          <div class="install-panel" data-install-panel="compose:sqlite" data-install-summary="Docker Compose + SQLite — easiest single-container setup with zero external services (great through ~200k plays).">
+          <div class="install-panel" data-install-panel="compose:sqlite" data-install-summary="Docker Compose + SQLite — easiest single-container setup with zero external services (recommended through ~200k plays).">
             <div class="code-bar">
-              <span>Step 1 · Download template &amp; generate secrets</span>
+              <span>Step 1 · Download &amp; generate secrets</span>
               <button class="copy copy-sm" type="button" data-copy="#cs-init">Copy</button>
             </div>
             <pre class="term term-sm" id="cs-init" tabindex="0"><span class="p">$ </span>mkdir -p miru &amp;&amp; cd miru
@@ -246,7 +246,7 @@ volumes:
 
           <div class="install-panel" data-install-panel="compose:postgres" data-install-summary="Docker Compose + PostgreSQL 17 — recommended above ~200k plays (tested to 1M plays at 3.7 ms uncached all-time analytics)." hidden>
             <div class="code-bar">
-              <span>Step 1 · Generate secrets in .env</span>
+              <span>Step 1 · Generate .env secrets</span>
               <button class="copy copy-sm" type="button" data-copy="#cp-env">Copy</button>
             </div>
             <pre class="term term-sm" id="cp-env" tabindex="0"><span class="p">$ </span>mkdir -p miru &amp;&amp; cd miru
@@ -320,7 +320,7 @@ volumes:
 
           <div class="install-panel" data-install-panel="docker:sqlite" data-install-summary="Docker CLI + SQLite — one hardened container with a persistent named volume and zero Compose file." hidden>
             <div class="code-bar">
-              <span>Docker CLI · Run Miru with SQLite</span>
+              <span>Docker CLI · Run with SQLite</span>
               <button class="copy copy-sm" type="button" data-copy="#ds-run">Copy</button>
             </div>
             <pre class="term term-sm" id="ds-run" tabindex="0"><span class="p">$ </span>docker run -d --name miru --restart unless-stopped \
@@ -344,7 +344,7 @@ volumes:
 
           <div class="install-panel" data-install-panel="docker:postgres" data-install-summary="Docker CLI + PostgreSQL 17 — two containers on a shared bridge network with no /data volume needed." hidden>
             <div class="code-bar">
-              <span>Step 1 · Create network &amp; start PostgreSQL 17</span>
+              <span>Step 1 · Start PostgreSQL 17</span>
               <button class="copy copy-sm" type="button" data-copy="#dp-pg">Copy</button>
             </div>
             <pre class="term term-sm" id="dp-pg" tabindex="0"><span class="p">$ </span>docker network create miru-net
@@ -357,7 +357,7 @@ volumes:
   postgres:17-alpine</pre>
 
             <div class="code-bar code-bar-sub">
-              <span>Step 2 · Run Miru against PostgreSQL</span>
+              <span>Step 2 · Run Miru</span>
               <button class="copy copy-sm" type="button" data-copy="#dp-run">Copy</button>
             </div>
             <pre class="term term-sm" id="dp-run" tabindex="0"><span class="p">$ </span>docker run -d --name miru --network miru-net --restart unless-stopped \
@@ -377,7 +377,7 @@ volumes:
 
           <div class="install-panel" data-install-panel="helm:sqlite" data-install-summary="Kubernetes (Helm) + SQLite — official OCI chart with restricted Pod Security Standard defaults and a /data PVC." hidden>
             <div class="code-bar">
-              <span>Step 1 · Create restricted PSS namespace &amp; install chart</span>
+              <span>Step 1 · Install Helm chart</span>
               <button class="copy copy-sm" type="button" data-copy="#hs-install">Copy</button>
             </div>
             <pre class="term term-sm" id="hs-install" tabindex="0"><span class="p">$ </span>kubectl create namespace miru
@@ -388,7 +388,7 @@ volumes:
   --set security.encryptionKey="$(openssl rand -base64 48)"</pre>
 
             <div class="code-bar code-bar-sub">
-              <span>Step 2 · Port-forward to open the UI</span>
+              <span>Step 2 · Port-forward UI</span>
               <button class="copy copy-sm" type="button" data-copy="#hs-pf">Copy</button>
             </div>
             <pre class="term term-sm" id="hs-pf" tabindex="0"><span class="p">$ </span>kubectl -n miru rollout status deployment/miru
@@ -399,7 +399,7 @@ volumes:
 
           <div class="install-panel" data-install-panel="helm:postgres" data-install-summary="Kubernetes (Helm) + PostgreSQL — omits the SQLite PVC and supports zero-downtime RollingUpdate via PostgreSQL advisory-lock leader election." hidden>
             <div class="code-bar">
-              <span>values.yaml · PostgreSQL &amp; zero-downtime leader election</span>
+              <span>values.yaml · PostgreSQL &amp; HA</span>
               <button class="copy copy-sm" type="button" data-copy="#hp-values">Copy</button>
             </div>
             <pre class="term term-sm" id="hp-values" tabindex="0">existingSecret: miru-secrets # provides AUTH_SESSION_SECRET, MIRU_ENCRYPTION_KEY, DATABASE_PASSWORD
@@ -434,20 +434,24 @@ strategy:
 
         <div class="install-subsection" id="connect">
           <div class="install-subsection-head">
-            <h3>Connect media servers: Admin UI or preconfigured env vars</h3>
-            <p>Miru monitors up to 50 Plex, Jellyfin, and Silo servers simultaneously (default limit 10 via <code>MIRU_MAX_MEDIA_SERVERS</code>). You can add servers interactively in the UI, preconfigure them declaratively before first boot, or mix both.</p>
+            <h3>Connect media servers: UI or env vars</h3>
+            <p>Miru monitors up to 50 Plex, Jellyfin, and Silo servers simultaneously (default limit 10 via <code>MIRU_MAX_MEDIA_SERVERS</code>). Add servers interactively in the Admin UI, preconfigure them declaratively before first boot, or mix both.</p>
           </div>
 
           <div class="grid grid-2">
             <article class="card">
               <h3>Configure from the Admin UI</h3>
-              <p>Open <code>http://localhost:8080</code>, create the initial admin account, and go to <strong>Admin → Servers</strong> to connect:</p>
-              <p><strong>Plex</strong> via PIN OAuth or token, <strong>Jellyfin</strong> via Quick Connect or API key, or <strong>Silo</strong> via API key. Tokens are encrypted at rest with AES-256-GCM using <code>MIRU_ENCRYPTION_KEY</code>.</p>
+              <p>Connect servers interactively after startup — credentials are saved encrypted at rest with AES-256-GCM using <code>MIRU_ENCRYPTION_KEY</code>:</p>
+              <ol class="auth-steps">
+                <li><strong>Open Miru</strong> <span>Visit <code>http://localhost:8080</code> and create the first admin account</span></li>
+                <li><strong>Admin → Servers</strong> <span>Pick Plex (PIN OAuth or token), Jellyfin (Quick Connect or API key), or Silo (API key)</span></li>
+                <li><strong>Verify sync</strong> <span>Live streams, users, and libraries begin syncing automatically</span></li>
+              </ol>
             </article>
 
             <article class="card">
               <h3>Preconfigure via env vars or Helm</h3>
-              <p>Declare servers via keyed <code>MEDIA_SERVER_&lt;KEY&gt;_*</code> variables (or <code>mediaServers.servers[]</code> in Helm values). Declarative tokens stay in memory only, never touch the database, and coexist with UI-added servers.</p>
+              <p>Declare servers up front with keyed <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md#declarative-media-servers-media_server_key_"><code>MEDIA_SERVER_&lt;KEY&gt;_*</code></a> variables (or <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md#declarative-multi-server-configuration"><code>mediaServers.servers[]</code></a> in Helm). Tokens stay in memory only, never touch the database, and coexist with UI-added servers.</p>
               <div class="code-bar">
                 <span>Declarative servers · environment</span>
                 <button class="copy copy-sm" type="button" data-copy="#declarative-env">Copy</button>
@@ -478,7 +482,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
             <div class="faq-a">
               <p>Miru reads your <code>tautulli.db</code> file in read-only mode, previews matched users and plays before writing, and uses <code>WATCHED_THRESHOLD_PERCENT</code> (default <code>85</code>). In <a href="/#benchmarks">benchmarks</a>, 100,000 plays import in 13.8–15.3 s on SQLite and 13.8–16.2 s on PostgreSQL.</p>
 
-              <h3>Option A · Admin UI (recommended while running)</h3>
+              <h3>Option A · Admin UI (recommended)</h3>
               <p>Open <strong>Admin → History Importers → Tautulli</strong> and select <code>tautulli.db</code>. The browser gzips and uploads 8 MiB chunks up to <code>1 GiB</code> uncompressed by default (configurable up to <code>4 GiB</code> via <code>TAUTULLI_MAX_IMPORT_BYTES</code>), bypassing reverse-proxy upload caps. Run <strong>Dry run</strong> to verify counts, then start the async import.</p>
 
               <h3>Option B · Docker Compose CLI</h3>
