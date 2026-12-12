@@ -154,6 +154,16 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     padding: "11px 14px"
+  comparison-table:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "12px 16px"
+  faq-disclosure:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "18px 22px"
 ---
 
 # Design System: hononeko
