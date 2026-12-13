@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>miru API · REST &amp; SSE Reference</title>
-  <meta name="description" content="Complete OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference and developer integration guide for miru: authentication, RBAC scoping, RFC 7807 Problem Details, and all 106 endpoints.">
+  <meta name="description" content="OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference and integration guide for miru: authentication, recipes, RFC 7807 errors, and all 106 endpoints.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru API · REST &amp; SSE Reference">
-  <meta property="og:description" content="Complete OpenAPI 3.1 REST, SSE, and developer integration guide for miru: authentication, RFC 7807 errors, live stream events, recipes, and all 106 endpoints.">
+  <meta property="og:description" content="OpenAPI 3.1 REST and SSE reference and integration guide for miru: authentication, integration recipes, RFC 7807 errors, live stream events, and all 106 endpoints.">
   <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -32,7 +32,7 @@
         "@type": "TechArticle",
         "@id": "https://miru.hononeko.app/api/#article",
         "headline": "miru REST & SSE API Reference",
-        "description": "OpenAPI 3.1 REST and Server-Sent Events API documentation and integration guide for miru, covering authentication, RBAC scoping, RFC 7807 Problem Details, and all 106 endpoints.",
+        "description": "OpenAPI 3.1 REST and Server-Sent Events API reference and integration guide for miru, covering authentication, recipes, RFC 7807 Problem Details, and all 106 endpoints.",
         "url": "https://miru.hononeko.app/api/",
         "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
         "isPartOf": {
@@ -108,7 +108,7 @@
       <div class="hero-docs-row">
         <div class="hero-body">
           <h1 class="app-name">miru <span class="app-sub">REST API</span></h1>
-          <p class="lede">OpenAPI 3.1 contract and developer integration guide for live stream SSE, canonical GUID lookup, ranked stats, playback history, library analytics, guardrails, webhooks, and admin workflows — 106 operations under <code>/api/v1</code>, probes, metrics, and opt-in per-server <code>/tautulli/{serverRef}/api/v2</code>.</p>
+          <p class="lede">OpenAPI 3.1 reference and integration guide for Miru: 106 endpoints covering live streams and SSE, external ID lookups, ranked stats, playback history, libraries, webhooks, and admin workflows, plus opt-in <code>/tautulli/{serverRef}/api/v2</code> compatibility.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/hononeko/miru/blob/main/miru-api/src/main/resources/openapi/openapi.yaml">OpenAPI 3.1 YAML</a>
@@ -194,26 +194,26 @@
         <section id="integrating" class="api-integrating">
           <div class="api-section-top">
             <h2>Developer Integration Guide</h2>
-            <a class="api-section-link" href="https://github.com/hononeko/miru/blob/main/docs/integrating.md">Read <code>docs/integrating.md</code> ↗</a>
+            <a class="api-section-link" href="https://github.com/hononeko/miru/blob/main/docs/integrating.md">Full guide on GitHub <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="api-group-desc">Build native integrations against <code>/api/v1</code> for unified multi-server support across Plex, Jellyfin, Silo, and future capability-aware providers. Legacy Tautulli-only clients can continue using opt-in <a href="/migrate/"><code>/tautulli/{serverRef}/api/v2</code></a>.</p>
+          <p class="api-group-desc">Build native integrations against <code>/api/v1</code> to work uniformly across Plex, Jellyfin, Silo, and future media servers. Legacy Tautulli-only clients can continue using opt-in <a href="/migrate/"><code>/tautulli/{serverRef}/api/v2</code></a>.</p>
 
           <dl class="conv-list api-primitives">
             <div class="conv-item">
-              <dt>Persistent server slugs or UUIDs</dt>
-              <dd>Every <code>?serverId=</code> filter across REST and SSE accepts either a persistent <code>slug</code> (e.g. <code>plex-main</code>) or an immutable UUID.</dd>
+              <dt>Server slugs or UUIDs</dt>
+              <dd>Pass either a readable <code>slug</code> (like <code>plex-main</code>) or an immutable UUID to any <code>?serverId=</code> filter across REST and SSE.</dd>
             </div>
             <div class="conv-item">
-              <dt>Capability discovery</dt>
-              <dd>Branch on <code>capabilities</code> flags returned by <code>GET /api/v1/servers</code> rather than switching on <code>serverType</code>.</dd>
+              <dt>Feature capability flags</dt>
+              <dd>Check <code>capabilities</code> on <code>GET /api/v1/servers</code> instead of branching on <code>serverType</code> so your integration works with future media servers.</dd>
             </div>
             <div class="conv-item">
-              <dt>Canonical external IDs</dt>
-              <dd>Resolve <code>tmdb://</code>, <code>tvdb://</code>, <code>imdb://</code>, or <code>mbid://</code> directly to per-server <code>ratingKey</code> targets via <code>GET /api/v1/media/resolve</code>.</dd>
+              <dt>External ID lookups</dt>
+              <dd>Map <code>tmdb://</code>, <code>tvdb://</code>, <code>imdb://</code>, or <code>mbid://</code> IDs to each server's <code>ratingKey</code> with <code>GET /api/v1/media/resolve</code>.</dd>
             </div>
             <div class="conv-item">
               <dt>Scoped <code>USER</code> API keys</dt>
-              <dd>Personal dashboards and companion apps inherit linked-user and library RBAC automatically; reserve <code>ADMIN</code> keys for fleet automation.</dd>
+              <dd><code>USER</code> keys automatically enforce that user's linked accounts and shared libraries; reserve <code>ADMIN</code> keys for server-wide automation.</dd>
             </div>
           </dl>
 
@@ -227,9 +227,9 @@
                 <span class="recipe-tag recipe-tag-get">GET /streams</span>
               </summary>
               <div class="faq-a">
-                <p>Fetch active sessions together with pre-aggregated stream counts, direct-play vs. transcode breakdown, hardware transcode totals, and LAN/WAN bandwidth in a single request.</p>
+                <p>Get active streams plus ready-to-display stream counts, direct-play vs. transcode totals, hardware transcode counts, and LAN/WAN bandwidth in one request.</p>
                 <div class="code-bar">
-                  <span>Pre-aggregated live activity summary</span>
+                  <span>Active streams and bandwidth summary</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-hud-code">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-hud-code" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
@@ -250,20 +250,20 @@
               <summary class="faq-q">
                 <span class="recipe-head">
                   <span class="recipe-title">Home Automation, SSE Push &amp; Signed Webhooks</span>
-                  <span class="recipe-sub">Home Assistant sensors, live event triggers &amp; HMAC verification</span>
+                  <span class="recipe-sub">Home Assistant sensors, live play/stop triggers &amp; webhook verification</span>
                 </span>
                 <span class="recipe-tag recipe-tag-sse">SSE · HMAC</span>
               </summary>
               <div class="faq-a">
-                <p>Prefer <a href="#sse">SSE Live Events</a> (<code>GET /api/v1/streams/events</code>) over polling for instant playback transitions — the initial <code>snapshot</code> frame carries both <code>streams</code> and <code>summary</code>, and 15-second <code>heartbeat</code> frames detect dropped connections. Disable reverse-proxy response buffering on <code>/api/v1/streams/events</code>. For REST library sensors, pass <code>?includeStats=true</code> on <code>GET /api/v1/libraries</code>.</p>
+                <p>Subscribe to <a href="#sse">SSE Live Events</a> (<code>GET /api/v1/streams/events</code>) instead of polling for instant play and stop triggers. On connect, Miru sends a full <code>snapshot</code> (streams plus <code>summary</code>), then 15-second <code>heartbeat</code> frames so clients can detect dropped connections. Turn off response buffering in your reverse proxy for this path or events will arrive delayed. For REST library sensors, add <code>?includeStats=true</code> to <code>GET /api/v1/libraries</code>.</p>
                 <div class="code-bar">
-                  <span>Library counts &amp; RBAC-scoped play stats</span>
+                  <span>Library counts and scoped play stats</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-ha-libs">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-ha-libs" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
   "http://localhost:8080/api/v1/libraries?includeStats=true"</pre>
                 <div class="code-bar code-bar-sub">
-                  <span>Verify outbound webhook signature (X-Miru-Signature-256)</span>
+                  <span>Verify webhook signature (X-Miru-Signature-256)</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-ha-hmac">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-ha-hmac" tabindex="0">import { createHmac, timingSafeEqual } from "node:crypto";
@@ -282,26 +282,26 @@ export function verifyMiruSignature(rawBody, header, secret) {
               <summary class="faq-q">
                 <span class="recipe-head">
                   <span class="recipe-title">Media Requests &amp; Watch-History Lookups</span>
-                  <span class="recipe-sub">Seerr-style GUID resolution, rolling item stats &amp; user history</span>
+                  <span class="recipe-sub">Seerr-style external ID lookups, item watch stats &amp; user history</span>
                 </span>
                 <span class="recipe-tag recipe-tag-get">GET /media/resolve</span>
               </summary>
               <div class="faq-a">
-                <p>Resolve canonical TMDB, TVDB, IMDb, or MusicBrainz IDs to per-server <code>ratingKey</code> targets via <code>GET /api/v1/media/resolve</code>, then pull multi-window (<code>1d</code>/<code>7d</code>/<code>30d</code>/<code>all</code>) and per-user stats from <code>GET /api/v1/media/{ratingKey}/stats</code>. Match upstream accounts directly with <code>externalUserId</code> and query 24-hour user summaries with <code>range=1d</code>.</p>
+                <p>Look up a TMDB, TVDB, IMDb, or MusicBrainz ID with <code>GET /api/v1/media/resolve</code> to get each server's <code>ratingKey</code>. Pass that key to <code>GET /api/v1/media/{ratingKey}/stats</code> for multi-window play counts (use <code>0</code> for all time) and per-user totals. To match an upstream account without looking up Miru's internal user ID, filter <code>/history</code> or <code>/users</code> with <code>externalUserId</code>, or query 24-hour user stats with <code>range=1d</code>.</p>
                 <div class="code-bar">
-                  <span>1. Resolve canonical TMDB GUID to per-server ratingKey</span>
+                  <span>1. Look up a TMDB ID to get per-server ratingKey values</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-seerr-resolve">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-seerr-resolve" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
   "http://localhost:8080/api/v1/media/resolve?guid=tmdb://603&amp;mediaType=movie"</pre>
                 <div class="code-bar code-bar-sub">
-                  <span>2. Fetch multi-window item watch stats (1d, 7d, 30d, all)</span>
+                  <span>2. Fetch item watch stats (1d, 7d, 30d, and 0 = all time)</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-seerr-stats">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-seerr-stats" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
   "http://localhost:8080/api/v1/media/12345/stats?serverId=plex-main&amp;days=1,7,30,0"</pre>
                 <div class="code-bar code-bar-sub">
-                  <span>3. Query history by upstream externalUserId</span>
+                  <span>3. Fetch history for an upstream user (externalUserId)</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-seerr-history">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-seerr-history" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
@@ -313,14 +313,14 @@ export function verifyMiruSignature(rawBody, header, secret) {
               <summary class="faq-q">
                 <span class="recipe-head">
                   <span class="recipe-title">Collection Builders &amp; Retention Rules</span>
-                  <span class="recipe-sub">Kometa &amp; Maintainerr-style rankings, hierarchy traversal &amp; show history</span>
+                  <span class="recipe-sub">Kometa &amp; Maintainerr-style top lists, episode trees &amp; show history</span>
                 </span>
                 <span class="recipe-tag recipe-tag-get">GET /stats/top</span>
               </summary>
               <div class="faq-a">
-                <p>Use <code>GET /api/v1/stats/top</code> for bounded, paginated rankings across <code>movies</code>, <code>shows</code>, <code>artists</code>, and <code>users</code> sorted by <code>plays</code>, <code>duration</code>, or canonical <code>uniqueViewers</code> (with <code>limit</code> up to <code>10000</code> and custom ISO-8601 <code>from</code>/<code>to</code> or rolling <code>days</code>). Traverse show/season/album hierarchies via <code>GET /api/v1/media/{ratingKey}/children</code> (gated by <code>capabilities.supportsMediaChildren</code>) and filter history by <code>ratingKey</code>, <code>parentRatingKey</code>, or <code>grandparentRatingKey</code>.</p>
+                <p>Build top lists across <code>movies</code>, <code>shows</code>, <code>artists</code>, and <code>users</code> with <code>GET /api/v1/stats/top</code> — sort by <code>plays</code>, <code>duration</code>, or <code>uniqueViewers</code>, filter by rolling <code>days</code> or ISO-8601 <code>from</code>/<code>to</code>, and page up to <code>10000</code> items. List a show's seasons or every episode with <code>GET /api/v1/media/{ratingKey}/children</code> (check <code>capabilities.supportsMediaChildren</code> first; unsupported servers return <code>409</code>), and filter playback history for an item, season, or entire show using <code>ratingKey</code>, <code>parentRatingKey</code>, or <code>grandparentRatingKey</code>.</p>
                 <div class="code-bar">
-                  <span>1. Ranked popular movies (last 30 days by unique viewers)</span>
+                  <span>1. Top 50 movies from the last 30 days by unique viewers</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-kometa-top">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-kometa-top" tabindex="0"><span class="p">$ </span>curl -fsS -G -H "X-Api-Key: $MIRU_API_KEY" \
@@ -328,13 +328,13 @@ export function verifyMiruSignature(rawBody, header, secret) {
   -d serverId=plex-main -d libraryId=1 -d limit=50 \
   "http://localhost:8080/api/v1/stats/top"</pre>
                 <div class="code-bar code-bar-sub">
-                  <span>2. Traverse show episodes (when supportsMediaChildren is true)</span>
+                  <span>2. List every episode in a show (requires supportsMediaChildren)</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-kometa-children">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-kometa-children" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
   "http://localhost:8080/api/v1/media/54000/children?serverId=plex-main&amp;allLeaves=true"</pre>
                 <div class="code-bar code-bar-sub">
-                  <span>3. Filter playback history across an entire show</span>
+                  <span>3. Fetch playback history for an entire show</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-kometa-history">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-kometa-history" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
@@ -346,12 +346,12 @@ export function verifyMiruSignature(rawBody, header, secret) {
               <summary class="faq-q">
                 <span class="recipe-head">
                   <span class="recipe-title">Tautulli → Miru <code>/api/v1</code> Cheat Sheet</span>
-                  <span class="recipe-sub">Side-by-side mapping from legacy Tautulli cmd queries to native endpoints</span>
+                  <span class="recipe-sub">Map legacy Tautulli cmd calls to native /api/v1 endpoints</span>
                 </span>
                 <span class="recipe-tag recipe-tag-map">v2 → v1 map</span>
               </summary>
               <div class="faq-a">
-                <p>Migrating an existing Tautulli script or widget to Miru's native multi-server API? Map common Tautulli <code>cmd</code> calls directly to <code>/api/v1</code>:</p>
+                <p>Moving an existing Tautulli script or widget to Miru's native multi-server API? Replace each Tautulli <code>cmd</code> with its <code>/api/v1</code> equivalent:</p>
                 <div class="api-table-wrap">
                   <table class="api-table recipe-map-table">
                     <thead><tr><th>Tautulli <code>cmd</code></th><th>Miru native <code>/api/v1</code> equivalent</th></tr></thead>
@@ -360,8 +360,8 @@ export function verifyMiruSignature(rawBody, header, secret) {
                         <td><code>get_activity</code></td>
                         <td>
                           <div class="map-routes">
-                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/streams</code> <span class="map-route-note">(with <code>summary</code>, <code>sessionKey</code>, <code>sessionId</code>)</span></span></span>
-                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/streams/events</code> <span class="map-route-note">(SSE push)</span></span></span>
+                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/streams</code> <span class="map-route-note">(includes <code>summary</code>, <code>sessionKey</code>, <code>sessionId</code>)</span></span></span>
+                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/streams/events</code> <span class="map-route-note">(SSE live stream)</span></span></span>
                           </div>
                         </td>
                       </tr>
@@ -394,7 +394,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                         <td><span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/media/{ratingKey}/stats?serverId=…&amp;days=1,7,30,0</code></span></span></td>
                       </tr>
                       <tr>
-                        <td><em>External GUID lookup (new)</em></td>
+                        <td><em>External ID lookup (new in Miru)</em></td>
                         <td><span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/media/resolve?guid=tmdb://…</code></span></span></td>
                       </tr>
                       <tr>
@@ -1127,7 +1127,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/streams</code>
-                <span class="ep-sum">List currently active media playback sessions with pre-aggregated summary</span>
+                <span class="ep-sum">List active playback sessions with stream and bandwidth totals</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-auth">Auth</span>
                 </span>
@@ -1147,7 +1147,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>ActiveStreamsResponse</code><span class="resp-desc">Active streams list with pre-aggregated transcode &amp; bandwidth summary</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>ActiveStreamsResponse</code><span class="resp-desc">Active streams and summary totals (counts, transcode breakdown, LAN/WAN bandwidth)</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li>
                   </ul>
                 </div>
                 </div>
@@ -1524,7 +1524,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
             <h3>Stats, Wrapped &amp; Highlights</h3>
             <span class="api-group-ct" data-group-count>8</span>
           </div>
-          <p class="api-group-desc">Overview KPIs, flexible paginated top rankings (<code>/stats/top</code>), local-time activity heatmaps, client/codec breakdowns, transcode root causes, daily-rotated Timely Personal Highlights (with strict seasonal priority), and annual Wrapped.</p>
+          <p class="api-group-desc">Overview KPIs, paginated top lists (<code>/stats/top</code>), local-time activity heatmaps, client and codec breakdowns, transcode causes, daily Timely Personal Highlights, and annual Wrapped.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/stats/overview retrieve overview playback statistics across accessible users stats, wrapped &amp; highlights auth  serverid range metric tz">
               <summary class="ep-head">
@@ -1569,7 +1569,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/stats/top</code>
-                <span class="ep-sum">Query flexible, paginated ranked playback statistics across movies, shows, artists, and users</span>
+                <span class="ep-sum">Rank top movies, shows, artists, or users with pagination</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-auth">Auth</span>
                 </span>
@@ -1589,7 +1589,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>TopStatsResponse</code><span class="resp-desc">Paginated ranked statistics with totalCount and hasMore</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameters</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Forbidden access to target user</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>TopStatsResponse</code><span class="resp-desc">Paginated top list with totalCount and hasMore</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid entity, sortBy, date range, or pagination parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Caller cannot access the requested userId</span></li>
                   </ul>
                 </div>
                 </div>
@@ -2247,13 +2247,13 @@ export function verifyMiruSignature(rawBody, header, secret) {
             <h3>Media &amp; Artwork Proxy</h3>
             <span class="api-group-ct" data-group-count>7</span>
           </div>
-          <p class="api-group-desc">Canonical external GUID resolution (<code>tmdb://</code>, <code>tvdb://</code>, <code>imdb://</code>, <code>mbid://</code>), rich upstream metadata, container children, rolling item watch stats, plus RBAC-scoped L1/L2-cached poster, art, and avatar proxies with <code>Accept: image/webp</code> negotiation (<code>Vary: Accept</code>), canonical dimension bucketing (<code>160, 320, 640, 960, 1280</code>), and optional <code>?v=</code> immutable caching.</p>
+          <p class="api-group-desc">External ID lookups (<code>tmdb://</code>, <code>tvdb://</code>, <code>imdb://</code>, <code>mbid://</code>), item metadata, child listings, item watch stats, and scoped L1/L2-cached artwork proxies with <code>Accept: image/webp</code> negotiation (<code>Vary: Accept</code>), canonical widths (<code>160, 320, 640, 960, 1280</code>), and optional <code>?v=</code> immutable caching.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/resolve resolve a canonical external provider guid tmdb tvdb imdb mbid across synced servers media &amp; artwork proxy auth  guid mediatype serverid">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/resolve look up external id guid tmdb tvdb imdb mbid across synced servers media &amp; artwork proxy auth  guid mediatype serverid">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/media/resolve</code>
-                <span class="ep-sum">Resolve a canonical external provider GUID (TMDB, TVDB, IMDb, MBID) across synced servers</span>
+                <span class="ep-sum">Look up a media item across synced servers by external ID (TMDB, TVDB, IMDb, MBID)</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-auth">Auth</span>
                 </span>
@@ -2273,7 +2273,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>MediaResolveResponse</code><span class="resp-desc">Canonical media entities and RBAC-scoped per-server targets</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid guid or mediaType parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>MediaResolveResponse</code><span class="resp-desc">Matching media items and accessible per-server ratingKey targets</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Missing or malformed guid, or invalid mediaType</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li>
                   </ul>
                 </div>
                 </div>
@@ -2288,11 +2288,11 @@ export function verifyMiruSignature(rawBody, header, secret) {
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/children list child items seasons episodes albums tracks of a media container media &amp; artwork proxy auth  ratingkey serverid allleaves">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/children list child items seasons episodes albums tracks show season artist album media &amp; artwork proxy auth  ratingkey serverid allleaves">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/media/{ratingKey}/children</code>
-                <span class="ep-sum">List child items (seasons, episodes, albums, or tracks) of a media container</span>
+                <span class="ep-sum">List seasons, episodes, albums, or tracks inside a show, season, artist, or album</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-auth">Auth</span>
                 </span>
@@ -2312,7 +2312,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>MediaChildrenResponse</code><span class="resp-desc">Direct children or all leaf items</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid ratingKey or allLeaves parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Media item belongs to an unshared library section</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media item or server not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Media server does not support listing media children</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Upstream media server error</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>MediaChildrenResponse</code><span class="resp-desc">Direct children, or every episode/track when allLeaves=true</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid ratingKey or allLeaves parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Media item belongs to an unshared library section</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media item or server not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Server does not support listing child items (capabilities.supportsMediaChildren is false)</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Upstream media server error</span></li>
                   </ul>
                 </div>
                 </div>
@@ -2327,11 +2327,11 @@ export function verifyMiruSignature(rawBody, header, secret) {
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/stats retrieve multi-window watch counts and per-user playback breakdown for a media item or container media &amp; artwork proxy auth  ratingkey serverid days">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/stats watch counts time window per-user totals item season show media &amp; artwork proxy auth  ratingkey serverid days">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/media/{ratingKey}/stats</code>
-                <span class="ep-sum">Retrieve multi-window watch counts and per-user playback breakdown for a media item or container</span>
+                <span class="ep-sum">Get watch counts by time window and per-user totals for an item, season, or show</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-auth">Auth</span>
                 </span>
@@ -2343,7 +2343,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>ratingKey</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr><tr><td><code>days</code></td><td>query</td><td class="mono-cell">string (comma-separated 0..36500, max 20)</td><td><code>1,7,30,0</code></td></tr>
+                      <tr><td><code>ratingKey</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr><tr><td><code>days</code></td><td>query</td><td class="mono-cell">string (comma-separated 0..36500, 0 = all time, max 20)</td><td><code>1,7,30,0</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -2351,7 +2351,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>MediaStatsResponse</code><span class="resp-desc">Multi-window and per-user watch statistics (supports archived items)</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid ratingKey or days parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Media item belongs to an unshared library section</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media item not found</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>MediaStatsResponse</code><span class="resp-desc">Watch totals per day window and per user (works for archived items)</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid ratingKey or days parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Media item belongs to an unshared library section</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media item not found</span></li>
                   </ul>
                 </div>
                 </div>
@@ -4780,7 +4780,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
             </div>
             <div class="conv-item">
               <dt>Pagination &amp; multi-select filtering</dt>
-              <dd><code>/api/v1/history</code> pages with 1-based <code>page</code> and <code>pageSize</code> (default <code>50</code>, max <code>100</code>; pass <code>includeTotal=false</code> to skip total counts), accepts up to 50 repeated values (OR-matched) on <code>userId</code>, <code>mediaType</code>, <code>decision</code>, <code>transcodeCause</code>, <code>player</code>, <code>platform</code>, <code>ratingKey</code>, <code>parentRatingKey</code>, and <code>grandparentRatingKey</code>, and accepts either a server UUID or persistent <code>slug</code> on every <code>?serverId=</code> filter across <code>/api/v1</code> and SSE. <code>/api/v1/stats/top</code>, guardrail audit, webhook deliveries, and stale media use <code>limit</code> and <code>offset</code>.</dd>
+              <dd><code>/api/v1/history</code> uses 1-based <code>page</code> and <code>pageSize</code> (default <code>50</code>, max <code>100</code>; set <code>includeTotal=false</code> to skip total counts). Repeat up to 50 values (OR-matched) for <code>userId</code>, <code>mediaType</code>, <code>decision</code>, <code>transcodeCause</code>, <code>player</code>, <code>platform</code>, <code>ratingKey</code>, <code>parentRatingKey</code>, and <code>grandparentRatingKey</code>. Every <code>?serverId=</code> filter across <code>/api/v1</code> and SSE accepts a server UUID or persistent <code>slug</code>. <code>/api/v1/stats/top</code>, guardrail audit, webhook deliveries, and stale media use <code>limit</code> and <code>offset</code>.</dd>
             </div>
             <div class="conv-item">
               <dt>Artwork caching &amp; WebP negotiation</dt>
@@ -4846,7 +4846,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
             <table class="api-table">
               <thead><tr><th>Event</th><th>Payload</th></tr></thead>
               <tbody>
-                <tr><td><code>snapshot</code></td><td>Full <code>ActiveStreamsResponse</code> (including pre-aggregated <code>summary</code>) visible to the authenticated principal (filtered by <code>serverId</code> UUID or slug if provided).</td></tr>
+                <tr><td><code>snapshot</code></td><td>Full <code>ActiveStreamsResponse</code> (active streams plus <code>summary</code> totals) visible to the caller, filtered by <code>serverId</code> UUID or slug when provided.</td></tr>
                 <tr><td><code>session_started</code></td><td>Newly started active stream DTO (RBAC-filtered per connection).</td></tr>
                 <tr><td><code>session_updated</code></td><td>Updated active stream DTO (state, progress, transcode, or bandwidth change).</td></tr>
                 <tr><td><code>session_stopped</code></td><td>Stopped session payload identifying the ended stream.</td></tr>
