@@ -322,9 +322,9 @@ const openHashedDetails = () => {
 openHashedDetails();
 window.addEventListener("hashchange", openHashedDetails);
 
-// Smoothly scroll the viewport along with expanding import collapsibles without pushing the header off-screen.
-const importDrawers = [...document.querySelectorAll(".import-list .faq-item")];
-if (importDrawers.length > 0) {
+// Smoothly scroll the viewport along with expanding FAQ and import collapsibles without pushing the header off-screen.
+const disclosureDrawers = [...document.querySelectorAll(".faq-item")];
+if (disclosureDrawers.length > 0) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const MARGIN = 24;
   const FOLLOW_MS = 380;
@@ -356,7 +356,7 @@ if (importDrawers.length > 0) {
     }
   };
 
-  for (const details of importDrawers) {
+  for (const details of disclosureDrawers) {
     details.addEventListener("toggle", () => {
       cancelFollow();
       if (!details.open) return;
