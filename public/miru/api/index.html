@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=15">
+  <link rel="stylesheet" href="/_shared/theme.css?v=16">
   <script src="/_shared/site.js?v=9" defer></script>
   <script type="application/ld+json">
   {
@@ -191,15 +191,43 @@
           </div>
         </section>
 
-        <section id="integrating" class="api-ref-section">
-          <h2>Developer Integration Guide</h2>
-          <p class="api-group-desc">Build native integrations against <code>/api/v1</code> for unified multi-server support across Plex, Jellyfin, Silo, and future capability-aware providers — with persistent <code>slug</code> server filters, real-time SSE, HMAC-SHA256 webhooks, canonical external GUID lookup (<code>/api/v1/media/resolve</code>), and scoped <code>USER</code> keys. Read the full guide in <a href="https://github.com/hononeko/miru/blob/main/docs/integrating.md"><code>docs/integrating.md</code></a> (or use opt-in <a href="/migrate/"><code>/tautulli/{serverRef}/api/v2</code></a> for legacy Tautulli-only clients).</p>
+        <section id="integrating" class="api-integrating">
+          <div class="api-section-top">
+            <h2>Developer Integration Guide</h2>
+            <a class="api-section-link" href="https://github.com/hononeko/miru/blob/main/docs/integrating.md">Read <code>docs/integrating.md</code> ↗</a>
+          </div>
+          <p class="api-group-desc">Build native integrations against <code>/api/v1</code> for unified multi-server support across Plex, Jellyfin, Silo, and future capability-aware providers. Legacy Tautulli-only clients can continue using opt-in <a href="/migrate/"><code>/tautulli/{serverRef}/api/v2</code></a>.</p>
 
-          <div class="faq-list import-list">
+          <dl class="conv-list api-primitives">
+            <div class="conv-item">
+              <dt>Persistent server slugs or UUIDs</dt>
+              <dd>Every <code>?serverId=</code> filter across REST and SSE accepts either a persistent <code>slug</code> (e.g. <code>plex-main</code>) or an immutable UUID.</dd>
+            </div>
+            <div class="conv-item">
+              <dt>Capability discovery</dt>
+              <dd>Branch on <code>capabilities</code> flags returned by <code>GET /api/v1/servers</code> rather than switching on <code>serverType</code>.</dd>
+            </div>
+            <div class="conv-item">
+              <dt>Canonical external IDs</dt>
+              <dd>Resolve <code>tmdb://</code>, <code>tvdb://</code>, <code>imdb://</code>, or <code>mbid://</code> directly to per-server <code>ratingKey</code> targets via <code>GET /api/v1/media/resolve</code>.</dd>
+            </div>
+            <div class="conv-item">
+              <dt>Scoped <code>USER</code> API keys</dt>
+              <dd>Personal dashboards and companion apps inherit linked-user and library RBAC automatically; reserve <code>ADMIN</code> keys for fleet automation.</dd>
+            </div>
+          </dl>
+
+          <div class="faq-list import-list recipe-list">
             <details class="faq-item" id="recipe-hud">
-              <summary class="faq-q">Live Activity HUD (Homepage, Homarr, custom dashboards)</summary>
+              <summary class="faq-q">
+                <span class="recipe-head">
+                  <span class="recipe-title">Live Activity HUD</span>
+                  <span class="recipe-sub">Homepage, Homarr &amp; custom status dashboards</span>
+                </span>
+                <span class="recipe-tag recipe-tag-get">GET /streams</span>
+              </summary>
               <div class="faq-a">
-                <p>Fetch active sessions plus pre-aggregated stream counts, transcode breakdown, and LAN/WAN bandwidth totals in one call. Every <code>?serverId=</code> parameter accepts either an immutable UUID or a persistent server <code>slug</code> (e.g. <code>plex-main</code>); inspect <code>GET /api/v1/servers</code> for <code>capabilities</code> flags instead of switching on <code>serverType</code>.</p>
+                <p>Fetch active sessions together with pre-aggregated stream counts, direct-play vs. transcode breakdown, hardware transcode totals, and LAN/WAN bandwidth in a single request.</p>
                 <div class="code-bar">
                   <span>Pre-aggregated live activity summary</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-hud-code">Copy</button>
@@ -219,23 +247,30 @@
             </details>
 
             <details class="faq-item" id="recipe-ha">
-              <summary class="faq-q">Home Automation, SSE Push &amp; Signed Webhooks (Home Assistant)</summary>
+              <summary class="faq-q">
+                <span class="recipe-head">
+                  <span class="recipe-title">Home Automation, SSE Push &amp; Signed Webhooks</span>
+                  <span class="recipe-sub">Home Assistant sensors, live event triggers &amp; HMAC verification</span>
+                </span>
+                <span class="recipe-tag recipe-tag-sse">SSE · HMAC</span>
+              </summary>
               <div class="faq-a">
-                <p>Prefer SSE (<code>GET /api/v1/streams/events</code>) over polling for instant playback state transitions — the initial <code>snapshot</code> event carries both <code>streams</code> and <code>summary</code>, and 15-second <code>heartbeat</code> frames let clients detect dropped connections. Disable reverse-proxy response buffering on <code>/api/v1/streams/events</code>. For library totals and play counts in REST sensors, pass <code>?includeStats=true</code> on <code>GET /api/v1/libraries</code>.</p>
+                <p>Prefer <a href="#sse">SSE Live Events</a> (<code>GET /api/v1/streams/events</code>) over polling for instant playback transitions — the initial <code>snapshot</code> frame carries both <code>streams</code> and <code>summary</code>, and 15-second <code>heartbeat</code> frames detect dropped connections. Disable reverse-proxy response buffering on <code>/api/v1/streams/events</code>. For REST library sensors, pass <code>?includeStats=true</code> on <code>GET /api/v1/libraries</code>.</p>
                 <div class="code-bar">
                   <span>Library counts &amp; RBAC-scoped play stats</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-ha-libs">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-ha-libs" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
   "http://localhost:8080/api/v1/libraries?includeStats=true"</pre>
-                <div class="code-bar">
+                <div class="code-bar code-bar-sub">
                   <span>Verify outbound webhook signature (X-Miru-Signature-256)</span>
                   <button class="copy copy-sm" type="button" data-copy="#recipe-ha-hmac">Copy</button>
                 </div>
                 <pre class="term term-sm" id="recipe-ha-hmac" tabindex="0">import { createHmac, timingSafeEqual } from "node:crypto";
 
 export function verifyMiruSignature(rawBody, header, secret) {
-  const expected = `sha256=${createHmac("sha256", secret).update(rawBody).digest("hex")}`;
+  const digest = createHmac("sha256", secret).update(rawBody).digest("hex");
+  const expected = `sha256=${digest}`;
   const a = Buffer.from(header);
   const b = Buffer.from(expected);
   return a.length === b.length &amp;&amp; timingSafeEqual(a, b);
@@ -244,62 +279,142 @@ export function verifyMiruSignature(rawBody, header, secret) {
             </details>
 
             <details class="faq-item" id="recipe-seerr">
-              <summary class="faq-q">Media Requests &amp; Watch-History Lookups (Seerr-style)</summary>
+              <summary class="faq-q">
+                <span class="recipe-head">
+                  <span class="recipe-title">Media Requests &amp; Watch-History Lookups</span>
+                  <span class="recipe-sub">Seerr-style GUID resolution, rolling item stats &amp; user history</span>
+                </span>
+                <span class="recipe-tag recipe-tag-get">GET /media/resolve</span>
+              </summary>
               <div class="faq-a">
-                <p>Resolve canonical TMDB, TVDB, IMDb, or MusicBrainz IDs directly to per-server <code>ratingKey</code> targets via <code>GET /api/v1/media/resolve</code>, then pull multi-window (<code>1d</code>/<code>7d</code>/<code>30d</code>/<code>all</code>) and per-user stats from <code>GET /api/v1/media/{ratingKey}/stats</code>. Match upstream users directly with <code>externalUserId</code> and query 24-hour user summaries with <code>range=1d</code>.</p>
+                <p>Resolve canonical TMDB, TVDB, IMDb, or MusicBrainz IDs to per-server <code>ratingKey</code> targets via <code>GET /api/v1/media/resolve</code>, then pull multi-window (<code>1d</code>/<code>7d</code>/<code>30d</code>/<code>all</code>) and per-user stats from <code>GET /api/v1/media/{ratingKey}/stats</code>. Match upstream accounts directly with <code>externalUserId</code> and query 24-hour user summaries with <code>range=1d</code>.</p>
                 <div class="code-bar">
-                  <span>Resolve TMDB GUID &amp; fetch rolling item watch stats</span>
-                  <button class="copy copy-sm" type="button" data-copy="#recipe-seerr-code">Copy</button>
+                  <span>1. Resolve canonical TMDB GUID to per-server ratingKey</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-seerr-resolve">Copy</button>
                 </div>
-                <pre class="term term-sm" id="recipe-seerr-code" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
-  "http://localhost:8080/api/v1/media/resolve?guid=tmdb://603&amp;mediaType=movie"
-
-<span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
-  "http://localhost:8080/api/v1/media/12345/stats?serverId=plex-main&amp;days=1,7,30,0"
-
-<span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+                <pre class="term term-sm" id="recipe-seerr-resolve" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/media/resolve?guid=tmdb://603&amp;mediaType=movie"</pre>
+                <div class="code-bar code-bar-sub">
+                  <span>2. Fetch multi-window item watch stats (1d, 7d, 30d, all)</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-seerr-stats">Copy</button>
+                </div>
+                <pre class="term term-sm" id="recipe-seerr-stats" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/media/12345/stats?serverId=plex-main&amp;days=1,7,30,0"</pre>
+                <div class="code-bar code-bar-sub">
+                  <span>3. Query history by upstream externalUserId</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-seerr-history">Copy</button>
+                </div>
+                <pre class="term term-sm" id="recipe-seerr-history" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
   "http://localhost:8080/api/v1/history?serverId=plex-main&amp;externalUserId=1001&amp;pageSize=20"</pre>
               </div>
             </details>
 
             <details class="faq-item" id="recipe-kometa">
-              <summary class="faq-q">Collection Builders &amp; Retention Rules (Kometa / Maintainerr-style)</summary>
+              <summary class="faq-q">
+                <span class="recipe-head">
+                  <span class="recipe-title">Collection Builders &amp; Retention Rules</span>
+                  <span class="recipe-sub">Kometa &amp; Maintainerr-style rankings, hierarchy traversal &amp; show history</span>
+                </span>
+                <span class="recipe-tag recipe-tag-get">GET /stats/top</span>
+              </summary>
               <div class="faq-a">
                 <p>Use <code>GET /api/v1/stats/top</code> for bounded, paginated rankings across <code>movies</code>, <code>shows</code>, <code>artists</code>, and <code>users</code> sorted by <code>plays</code>, <code>duration</code>, or canonical <code>uniqueViewers</code> (with <code>limit</code> up to <code>10000</code> and custom ISO-8601 <code>from</code>/<code>to</code> or rolling <code>days</code>). Traverse show/season/album hierarchies via <code>GET /api/v1/media/{ratingKey}/children</code> (gated by <code>capabilities.supportsMediaChildren</code>) and filter history by <code>ratingKey</code>, <code>parentRatingKey</code>, or <code>grandparentRatingKey</code>.</p>
                 <div class="code-bar">
-                  <span>Ranked popular movies &amp; container history lookup</span>
-                  <button class="copy copy-sm" type="button" data-copy="#recipe-kometa-code">Copy</button>
+                  <span>1. Ranked popular movies (last 30 days by unique viewers)</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-kometa-top">Copy</button>
                 </div>
-                <pre class="term term-sm" id="recipe-kometa-code" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
-  "http://localhost:8080/api/v1/stats/top?entity=movies&amp;sortBy=uniqueViewers&amp;days=30&amp;serverId=plex-main&amp;libraryId=1&amp;limit=50"
-
-<span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
-  "http://localhost:8080/api/v1/media/54000/children?serverId=plex-main&amp;allLeaves=true"
-
-<span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+                <pre class="term term-sm" id="recipe-kometa-top" tabindex="0"><span class="p">$ </span>curl -fsS -G -H "X-Api-Key: $MIRU_API_KEY" \
+  -d entity=movies -d sortBy=uniqueViewers -d days=30 \
+  -d serverId=plex-main -d libraryId=1 -d limit=50 \
+  "http://localhost:8080/api/v1/stats/top"</pre>
+                <div class="code-bar code-bar-sub">
+                  <span>2. Traverse show episodes (when supportsMediaChildren is true)</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-kometa-children">Copy</button>
+                </div>
+                <pre class="term term-sm" id="recipe-kometa-children" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/media/54000/children?serverId=plex-main&amp;allLeaves=true"</pre>
+                <div class="code-bar code-bar-sub">
+                  <span>3. Filter playback history across an entire show</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-kometa-history">Copy</button>
+                </div>
+                <pre class="term term-sm" id="recipe-kometa-history" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
   "http://localhost:8080/api/v1/history?serverId=plex-main&amp;grandparentRatingKey=54000&amp;pageSize=100"</pre>
               </div>
             </details>
 
             <details class="faq-item" id="recipe-tautulli-map">
-              <summary class="faq-q">Tautulli → Miru <code>/api/v1</code> Cheat Sheet</summary>
+              <summary class="faq-q">
+                <span class="recipe-head">
+                  <span class="recipe-title">Tautulli → Miru <code>/api/v1</code> Cheat Sheet</span>
+                  <span class="recipe-sub">Side-by-side mapping from legacy Tautulli cmd queries to native endpoints</span>
+                </span>
+                <span class="recipe-tag recipe-tag-map">v2 → v1 map</span>
+              </summary>
               <div class="faq-a">
                 <p>Migrating an existing Tautulli script or widget to Miru's native multi-server API? Map common Tautulli <code>cmd</code> calls directly to <code>/api/v1</code>:</p>
                 <div class="api-table-wrap">
-                  <table class="api-table">
+                  <table class="api-table recipe-map-table">
                     <thead><tr><th>Tautulli <code>cmd</code></th><th>Miru native <code>/api/v1</code> equivalent</th></tr></thead>
                     <tbody>
-                      <tr><td><code>get_activity</code></td><td><code>GET /api/v1/streams</code> (with <code>summary</code>, <code>sessionKey</code>, <code>sessionId</code>) or SSE <code>GET /api/v1/streams/events</code></td></tr>
-                      <tr><td><code>terminate_session</code></td><td><code>POST /api/v1/streams/{sessionId}/terminate</code></td></tr>
-                      <tr><td><code>get_history</code></td><td><code>GET /api/v1/history?ratingKey=…&amp;parentRatingKey=…&amp;grandparentRatingKey=…&amp;externalUserId=…</code></td></tr>
-                      <tr><td><code>get_home_stats</code></td><td><code>GET /api/v1/stats/top?entity=movies|shows|artists|users&amp;sortBy=plays|duration|uniqueViewers</code></td></tr>
-                      <tr><td><code>get_libraries</code> / <code>get_libraries_table</code></td><td><code>GET /api/v1/libraries?includeStats=true</code></td></tr>
-                      <tr><td><code>get_metadata</code></td><td><code>GET /api/v1/media/{ratingKey}?serverId=…</code></td></tr>
-                      <tr><td><code>get_children_metadata</code></td><td><code>GET /api/v1/media/{ratingKey}/children?serverId=…&amp;allLeaves=false|true</code></td></tr>
-                      <tr><td><code>get_item_watch_time_stats</code> + <code>get_item_user_stats</code></td><td><code>GET /api/v1/media/{ratingKey}/stats?serverId=…&amp;days=1,7,30,0</code></td></tr>
-                      <tr><td><em>External GUID lookup (new)</em></td><td><code>GET /api/v1/media/resolve?guid=tmdb://…</code></td></tr>
-                      <tr><td><code>get_users</code> / <code>get_user_watch_time_stats</code></td><td><code>GET /api/v1/users?externalUserId=…</code> &amp; <code>GET /api/v1/users/{id}/stats?range=1d|7d|30d|90d|365d|all</code></td></tr>
-                      <tr><td><code>get_server_info</code> / <code>pms_image_proxy</code></td><td><code>GET /api/v1/servers</code>, <code>GET /api/v1/admin/servers</code> &amp; <code>GET /api/v1/media/{ratingKey}/thumb</code></td></tr>
+                      <tr>
+                        <td><code>get_activity</code></td>
+                        <td>
+                          <div class="map-routes">
+                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/streams</code> <span class="map-route-note">(with <code>summary</code>, <code>sessionKey</code>, <code>sessionId</code>)</span></span></span>
+                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/streams/events</code> <span class="map-route-note">(SSE push)</span></span></span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>terminate_session</code></td>
+                        <td><span class="map-route"><span class="method m-post">POST</span><span class="map-route-body"><code>/api/v1/streams/{sessionId}/terminate</code></span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>get_history</code></td>
+                        <td><span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/history?ratingKey=…&amp;parentRatingKey=…&amp;grandparentRatingKey=…&amp;externalUserId=…</code></span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>get_home_stats</code></td>
+                        <td><span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/stats/top?entity=movies|shows|artists|users&amp;sortBy=plays|duration|uniqueViewers</code></span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>get_libraries</code> / <code>get_libraries_table</code></td>
+                        <td><span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/libraries?includeStats=true</code></span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>get_metadata</code></td>
+                        <td><span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/media/{ratingKey}?serverId=…</code></span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>get_children_metadata</code></td>
+                        <td><span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/media/{ratingKey}/children?serverId=…&amp;allLeaves=false|true</code></span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>get_item_watch_time_stats</code> + <code>get_item_user_stats</code></td>
+                        <td><span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/media/{ratingKey}/stats?serverId=…&amp;days=1,7,30,0</code></span></span></td>
+                      </tr>
+                      <tr>
+                        <td><em>External GUID lookup (new)</em></td>
+                        <td><span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/media/resolve?guid=tmdb://…</code></span></span></td>
+                      </tr>
+                      <tr>
+                        <td><code>get_users</code> / <code>get_user_watch_time_stats</code></td>
+                        <td>
+                          <div class="map-routes">
+                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/users?externalUserId=…</code></span></span>
+                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/users/{id}/stats?range=1d|7d|30d|90d|365d|all</code></span></span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>get_server_info</code> / <code>pms_image_proxy</code></td>
+                        <td>
+                          <div class="map-routes">
+                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/servers</code> <span class="map-route-note">&amp;</span> <code>/api/v1/admin/servers</code></span></span>
+                            <span class="map-route"><span class="method m-get">GET</span><span class="map-route-body"><code>/api/v1/media/{ratingKey}/thumb</code></span></span>
+                          </div>
+                        </td>
+                      </tr>
                     </tbody>
                   </table>
                 </div>
