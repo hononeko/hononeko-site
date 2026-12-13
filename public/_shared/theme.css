@@ -75,6 +75,9 @@
   --method-patch-fg: #6b4a0d;
   --method-delete-bg: #f7e1df;
   --method-delete-fg: #8c241c;
+  --seg-active-bg: #e6efe9;
+  --seg-active-border: rgb(31 77 58 / 60%);
+  --seg-active-fg: var(--pine-deep);
   --shadow: 0 1px 2px rgb(18 48 31 / 6%), 0 8px 24px rgb(18 48 31 / 8%);
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
@@ -126,6 +129,9 @@
     --method-patch-fg: #e8c97d;
     --method-delete-bg: #3a1917;
     --method-delete-fg: #f2a19b;
+    --seg-active-bg: #15261c;
+    --seg-active-border: rgb(92 122 104 / 60%);
+    --seg-active-fg: #b7cfc0;
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
   }
 }
@@ -169,6 +175,9 @@
   --method-patch-fg: #e8c97d;
   --method-delete-bg: #3a1917;
   --method-delete-fg: #f2a19b;
+  --seg-active-bg: #15261c;
+  --seg-active-border: rgb(92 122 104 / 60%);
+  --seg-active-fg: #b7cfc0;
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
 }
 
@@ -1380,8 +1389,13 @@ pre.term .p {
   .api-rail-toggle::after,
   .faq-q,
   .faq-q::after,
-  .faq-item::details-content {
+  .faq-item::details-content,
+  .seg-indicator,
+  .seg-btn {
     transition: none;
+  }
+  .seg-btn:active {
+    transform: none;
   }
   .btn:hover,
   .project:hover,
@@ -2287,11 +2301,99 @@ pre.term-sm {
   color: var(--muted);
 }
 
-.install-pill {
-  min-height: 40px;
-  padding: 8px 14px;
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
+.seg-track {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.seg-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  width: var(--seg-w, 0px);
+  height: var(--seg-h, 0px);
+  transform: translate3d(var(--seg-x, 0px), var(--seg-y, 0px), 0);
+  border-radius: 7px;
+  border: 1px solid var(--seg-active-border);
+  background: var(--seg-active-bg);
+  opacity: 0;
+}
+
+.seg-track[data-seg-ready="true"] .seg-indicator {
+  opacity: 1;
+}
+
+.seg-indicator[data-seg-animate="true"] {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seg-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn:active {
+  transform: scale(0.97);
+}
+
+.seg-btn[aria-pressed="true"] {
+  color: var(--seg-active-fg);
+  font-weight: 700;
+}
+
+.seg-track:not([data-seg-ready="true"]) .seg-btn[aria-pressed="true"] {
+  border-color: var(--seg-active-border);
+  background: var(--seg-active-bg);
+}
+
+.seg-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.seg-btn[aria-pressed="true"] .seg-tag {
+  color: var(--seg-active-fg);
+  opacity: 0.8;
 }
 
 .install-summary {
