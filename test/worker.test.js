@@ -86,11 +86,18 @@ describe("fetch", () => {
     expect(res.headers.get("Cache-Control")).toBe("public, max-age=0, must-revalidate");
   });
 
-  test("maps asset redirects back to the host's own paths", async () => {
-    const assets = fakeAssets({ "/sshx/index.html": { redirect: "/sshx/" } });
-    const res = await get("https://sshx.hononeko.app/index.html?x=1", assets);
-    expect(res.status).toBe(307);
-    expect(res.headers.get("Location")).toBe("/");
+  test("maps asset redirects back to the host's own paths as 301 permanent redirects", async () => {
+    const assets = fakeAssets({
+      "/sshx/index.html": { redirect: "/sshx/" },
+      "/miru/guide": { redirect: "/miru/guide/" },
+    });
+    const indexRes = await get("https://sshx.hononeko.app/index.html?x=1", assets);
+    expect(indexRes.status).toBe(301);
+    expect(indexRes.headers.get("Location")).toBe("/");
+
+    const guideRes = await get("https://miru.hononeko.app/guide", assets);
+    expect(guideRes.status).toBe(301);
+    expect(guideRes.headers.get("Location")).toBe("/guide/");
   });
 
   test("sets security headers", async () => {
