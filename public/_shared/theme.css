@@ -1970,6 +1970,12 @@ pre.term-sm {
   border-bottom: 1px solid var(--border);
 }
 
+.api-table th code {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
 .api-table td {
   padding: 7px 10px 7px 0;
   border-bottom: 1px solid var(--border);
@@ -2034,6 +2040,178 @@ pre.term-sm {
 .api-ref-section {
   padding-top: 28px;
   border-top: 1px solid var(--border);
+}
+
+.api-integrating {
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--pine);
+}
+
+.api-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.conv-list.api-primitives {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin: 0 0 22px;
+}
+
+.api-primitives .conv-item {
+  padding-top: 10px;
+}
+
+.api-primitives .conv-item dt {
+  font-size: 0.9rem;
+}
+
+.api-primitives .conv-item dd {
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.recipe-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 2px solid var(--pine);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 10px;
+}
+
+.recipe-list .faq-item {
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.recipe-list .faq-item:last-child {
+  border-bottom: none;
+}
+
+.recipe-list .faq-q {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 13px 14px;
+  font-size: 0.96rem;
+}
+
+.recipe-list .faq-q:focus-visible {
+  outline-offset: -3px;
+}
+
+.recipe-list .faq-q::after {
+  justify-self: end;
+  width: 7px;
+  height: 7px;
+}
+
+.recipe-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.recipe-title {
+  color: var(--text);
+}
+
+.recipe-title code {
+  font-size: 0.88em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.recipe-sub {
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.recipe-tag {
+  font: 600 0.74rem/1.1 var(--font-mono);
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.recipe-tag-get {
+  background: var(--method-get-bg);
+  color: var(--method-get-fg);
+}
+
+.recipe-tag-sse {
+  background: var(--method-put-bg);
+  color: var(--method-put-fg);
+}
+
+.recipe-tag-map {
+  background: var(--surface-2);
+  color: var(--tag-text);
+}
+
+.recipe-list .faq-a {
+  min-width: 0;
+  padding: 16px 16px 20px;
+  background: var(--bg);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.recipe-list .faq-a .api-table-wrap {
+  margin-top: 12px;
+}
+
+.recipe-map-table td:first-child {
+  width: 34%;
+}
+
+.recipe-map-table td:first-child code {
+  white-space: nowrap;
+}
+
+.map-routes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-route {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+.map-route .method {
+  flex: none;
+  min-width: 40px;
+  padding: 2px 6px;
+  font-size: 0.68rem;
+  border-radius: 5px;
+}
+
+.map-route-body {
+  min-width: 0;
+}
+
+.map-route-note {
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .conv-list {
@@ -2122,6 +2300,37 @@ pre.term-sm {
   .api-guide-band {
     gap: 16px;
     padding-bottom: 20px;
+  }
+  .api-integrating {
+    padding-bottom: 20px;
+  }
+  .conv-list.api-primitives {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .recipe-list {
+    padding: 4px 6px;
+  }
+  .recipe-list .faq-q {
+    grid-template-columns: minmax(0, 1fr) 18px;
+    padding: 12px 10px;
+  }
+  .recipe-list .faq-q::after {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 6px;
+  }
+  .recipe-tag {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 2px;
+  }
+  .recipe-list .faq-a {
+    padding: 14px 12px 16px;
+  }
+  .recipe-map-table {
+    min-width: 560px;
   }
   .ep-head {
     grid-template-columns: 68px minmax(0, 1fr) 18px;
