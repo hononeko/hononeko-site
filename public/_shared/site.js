@@ -243,6 +243,16 @@ if (installPicker) {
         requestAnimationFrame(() => {
           indicator.dataset.segAnimate = "true";
         });
+      } else if (track.scrollWidth > track.clientWidth) {
+        const pad = 4;
+        const left = activeBtn.offsetLeft - pad;
+        const right = activeBtn.offsetLeft + activeBtn.offsetWidth + pad;
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+        if (left < track.scrollLeft) {
+          track.scrollTo({ left: Math.max(0, left), behavior });
+        } else if (right > track.scrollLeft + track.clientWidth) {
+          track.scrollTo({ left: right - track.clientWidth, behavior });
+        }
       }
     };
 
@@ -322,11 +332,12 @@ const openHashedDetails = () => {
 openHashedDetails();
 window.addEventListener("hashchange", openHashedDetails);
 
-// Smoothly scroll the viewport along with expanding import collapsibles without pushing the header off-screen.
-const importDrawers = [...document.querySelectorAll(".import-list .faq-item")];
-if (importDrawers.length > 0) {
+// Smoothly scroll the viewport along with expanding FAQ and import collapsibles without pushing the header off-screen.
+const disclosureDrawers = [...document.querySelectorAll(".faq-item")];
+if (disclosureDrawers.length > 0) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const MARGIN = 24;
+  const TOP_MARGIN = 24;
+  const BOTTOM_MARGIN = 96;
   const FOLLOW_MS = 380;
 
   let activeRaf = 0;
@@ -348,15 +359,15 @@ if (importDrawers.length > 0) {
 
   const nudgeIntoView = (details, behavior = "instant") => {
     const rect = details.getBoundingClientRect();
-    const overflowBottom = rect.bottom + MARGIN - window.innerHeight;
-    const maxScrollDown = Math.max(0, rect.top - MARGIN);
+    const overflowBottom = rect.bottom + BOTTOM_MARGIN - window.innerHeight;
+    const maxScrollDown = Math.max(0, rect.top - TOP_MARGIN);
     const delta = Math.min(overflowBottom, maxScrollDown);
     if (delta > 0.5) {
       window.scrollBy({ top: delta, behavior });
     }
   };
 
-  for (const details of importDrawers) {
+  for (const details of disclosureDrawers) {
     details.addEventListener("toggle", () => {
       cancelFollow();
       if (!details.open) return;

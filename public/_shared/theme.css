@@ -1374,36 +1374,6 @@ pre.term .p {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .btn,
-  .btn-agent,
-  .project,
-  .tool,
-  .api-pill,
-  .api-rail-nav a,
-  .ep-head,
-  .ep-head::after,
-  .api-rail-toggle::after,
-  .faq-q,
-  .faq-q::after,
-  .faq-item::details-content,
-  .seg-indicator,
-  .seg-btn {
-    transition: none;
-  }
-  .seg-btn:active {
-    transform: none;
-  }
-  .btn:hover,
-  .project:hover,
-  .tool:hover {
-    transform: none;
-  }
-}
-
 /* API Documentation Surface (Read mode: Guide-First Manual & Pine-Ruled Directory) */
 
 .hero-docs {
@@ -2290,6 +2260,8 @@ pre.term-sm {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .install-group-label {
@@ -2304,7 +2276,7 @@ pre.term-sm {
 .seg-track {
   position: relative;
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 2px;
   max-width: 100%;
@@ -2312,6 +2284,12 @@ pre.term-sm {
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--bg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.seg-track::-webkit-scrollbar {
+  display: none;
 }
 
 .seg-indicator {
@@ -2344,6 +2322,7 @@ pre.term-sm {
   position: relative;
   z-index: 1;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -2447,4 +2426,47 @@ pre.term-sm {
 
 .import-list .faq-a .code-bar {
   margin-top: 14px;
+}
+
+@media (max-width: 480px) {
+  .install-controls {
+    padding: 14px;
+  }
+  .faq-q {
+    padding: 16px;
+  }
+  .faq-a {
+    padding: 14px 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn,
+  .btn-agent,
+  .project,
+  .tool,
+  .api-pill,
+  .api-rail-nav a,
+  .ep-head,
+  .ep-head::after,
+  .api-rail-toggle::after,
+  .faq-q,
+  .faq-q::after,
+  .faq-item::details-content,
+  .seg-indicator,
+  .seg-indicator[data-seg-animate="true"],
+  .seg-btn {
+    transition: none;
+  }
+  .seg-btn:active {
+    transform: none;
+  }
+  .btn:hover,
+  .project:hover,
+  .tool:hover {
+    transform: none;
+  }
 }
