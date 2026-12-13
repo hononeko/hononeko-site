@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>miru API · REST &amp; SSE Reference</title>
-  <meta name="description" content="Complete OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference for miru: authentication, RBAC scoping, RFC 7807 Problem Details, and all 102 endpoints.">
+  <meta name="description" content="Complete OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference and developer integration guide for miru: authentication, RBAC scoping, RFC 7807 Problem Details, and all 106 endpoints.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru API · REST &amp; SSE Reference">
-  <meta property="og:description" content="Complete OpenAPI 3.1 REST and SSE reference for miru: authentication, RFC 7807 errors, live stream events, and all 102 endpoints.">
+  <meta property="og:description" content="Complete OpenAPI 3.1 REST, SSE, and developer integration guide for miru: authentication, RFC 7807 errors, live stream events, recipes, and all 106 endpoints.">
   <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -32,7 +32,7 @@
         "@type": "TechArticle",
         "@id": "https://miru.hononeko.app/api/#article",
         "headline": "miru REST & SSE API Reference",
-        "description": "OpenAPI 3.1 REST and Server-Sent Events API documentation for miru, covering authentication, RBAC scoping, RFC 7807 Problem Details, and all 102 endpoints.",
+        "description": "OpenAPI 3.1 REST and Server-Sent Events API documentation and integration guide for miru, covering authentication, RBAC scoping, RFC 7807 Problem Details, and all 106 endpoints.",
         "url": "https://miru.hononeko.app/api/",
         "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
         "isPartOf": {
@@ -108,10 +108,11 @@
       <div class="hero-docs-row">
         <div class="hero-body">
           <h1 class="app-name">miru <span class="app-sub">REST API</span></h1>
-          <p class="lede">OpenAPI 3.1 contract for live stream SSE, playback history, library analytics, guardrails, webhooks, and admin workflows — 102 operations under <code>/api/v1</code>, probes, metrics, and opt-in per-server <code>/tautulli/{serverRef}/api/v2</code>.</p>
+          <p class="lede">OpenAPI 3.1 contract and developer integration guide for live stream SSE, canonical GUID lookup, ranked stats, playback history, library analytics, guardrails, webhooks, and admin workflows — 106 operations under <code>/api/v1</code>, probes, metrics, and opt-in per-server <code>/tautulli/{serverRef}/api/v2</code>.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/hononeko/miru/blob/main/miru-api/src/main/resources/openapi/openapi.yaml">OpenAPI 3.1 YAML</a>
+          <a class="btn btn-ghost" href="#integrating">Integration Guide</a>
           <a class="btn btn-ghost" href="https://github.com/hononeko/miru/blob/main/docs/compatibility.md">Compatibility</a>
         </div>
       </div>
@@ -129,7 +130,8 @@
               <h2 class="rail-heading">Guide</h2>
               <ul>
                 <li><a href="#authentication" class="is-active" data-rail-sec="authentication"><span>Authentication &amp; RBAC</span><span class="api-ct">3</span></a></li>
-                <li><a href="#endpoints" data-rail-sec="endpoints"><span>Endpoint Directory</span><span class="api-ct">102</span></a></li>
+                <li><a href="#integrating" data-rail-sec="integrating"><span>Integration Guide</span><span class="api-ct">5</span></a></li>
+                <li><a href="#endpoints" data-rail-sec="endpoints"><span>Endpoint Directory</span><span class="api-ct">106</span></a></li>
                 <li><a href="#conventions" data-rail-sec="conventions"><span>Conventions &amp; Limits</span></a></li>
                 <li><a href="#errors" data-rail-sec="errors"><span>RFC 7807 Errors</span><span class="api-ct">12</span></a></li>
                 <li><a href="#sse" data-rail-sec="sse"><span>SSE Live Events</span><span class="api-ct">6</span></a></li>
@@ -143,9 +145,9 @@
           <li><a href="#sec-streams" data-rail-sec="sec-streams"><span>Live Streams &amp; SSE</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-users" data-rail-sec="sec-users"><span>Users</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-history" data-rail-sec="sec-history"><span>Playback History</span><span class="api-ct">3</span></a></li>
-          <li><a href="#sec-stats" data-rail-sec="sec-stats"><span>Stats, Wrapped &amp; Highlights</span><span class="api-ct">7</span></a></li>
+          <li><a href="#sec-stats" data-rail-sec="sec-stats"><span>Stats, Wrapped &amp; Highlights</span><span class="api-ct">8</span></a></li>
           <li><a href="#sec-libraries" data-rail-sec="sec-libraries"><span>Libraries</span><span class="api-ct">10</span></a></li>
-          <li><a href="#sec-media-artwork" data-rail-sec="sec-media-artwork"><span>Media &amp; Artwork Proxy</span><span class="api-ct">4</span></a></li>
+          <li><a href="#sec-media-artwork" data-rail-sec="sec-media-artwork"><span>Media &amp; Artwork Proxy</span><span class="api-ct">7</span></a></li>
           <li><a href="#sec-servers" data-rail-sec="sec-servers"><span>Servers &amp; Onboarding</span><span class="api-ct">12</span></a></li>
           <li><a href="#sec-admin-accounts" data-rail-sec="sec-admin-accounts"><span>Admin: Accounts &amp; API Keys</span><span class="api-ct">14</span></a></li>
           <li><a href="#sec-admin-guardrails" data-rail-sec="sec-admin-guardrails"><span>Admin: Stream Guardrails</span><span class="api-ct">3</span></a></li>
@@ -189,15 +191,132 @@
           </div>
         </section>
 
+        <section id="integrating" class="api-ref-section">
+          <h2>Developer Integration Guide</h2>
+          <p class="api-group-desc">Build native integrations against <code>/api/v1</code> for unified multi-server support across Plex, Jellyfin, Silo, and future capability-aware providers — with persistent <code>slug</code> server filters, real-time SSE, HMAC-SHA256 webhooks, canonical external GUID lookup (<code>/api/v1/media/resolve</code>), and scoped <code>USER</code> keys. Read the full guide in <a href="https://github.com/hononeko/miru/blob/main/docs/integrating.md"><code>docs/integrating.md</code></a> (or use opt-in <a href="/migrate/"><code>/tautulli/{serverRef}/api/v2</code></a> for legacy Tautulli-only clients).</p>
+
+          <div class="faq-list import-list">
+            <details class="faq-item" id="recipe-hud">
+              <summary class="faq-q">Live Activity HUD (Homepage, Homarr, custom dashboards)</summary>
+              <div class="faq-a">
+                <p>Fetch active sessions plus pre-aggregated stream counts, transcode breakdown, and LAN/WAN bandwidth totals in one call. Every <code>?serverId=</code> parameter accepts either an immutable UUID or a persistent server <code>slug</code> (e.g. <code>plex-main</code>); inspect <code>GET /api/v1/servers</code> for <code>capabilities</code> flags instead of switching on <code>serverType</code>.</p>
+                <div class="code-bar">
+                  <span>Pre-aggregated live activity summary</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-hud-code">Copy</button>
+                </div>
+                <pre class="term term-sm" id="recipe-hud-code" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/streams?serverId=plex-main" | jq '{
+    streams: .summary.totalStreams,
+    directPlay: .summary.directPlay,
+    directStream: .summary.directStream,
+    transcode: .summary.transcode,
+    hwTranscode: .summary.hwTranscode,
+    totalKbps: .summary.totalBandwidthKbps,
+    lanKbps: .summary.lanBandwidthKbps,
+    wanKbps: .summary.wanBandwidthKbps
+  }'</pre>
+              </div>
+            </details>
+
+            <details class="faq-item" id="recipe-ha">
+              <summary class="faq-q">Home Automation, SSE Push &amp; Signed Webhooks (Home Assistant)</summary>
+              <div class="faq-a">
+                <p>Prefer SSE (<code>GET /api/v1/streams/events</code>) over polling for instant playback state transitions — the initial <code>snapshot</code> event carries both <code>streams</code> and <code>summary</code>, and 15-second <code>heartbeat</code> frames let clients detect dropped connections. Disable reverse-proxy response buffering on <code>/api/v1/streams/events</code>. For library totals and play counts in REST sensors, pass <code>?includeStats=true</code> on <code>GET /api/v1/libraries</code>.</p>
+                <div class="code-bar">
+                  <span>Library counts &amp; RBAC-scoped play stats</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-ha-libs">Copy</button>
+                </div>
+                <pre class="term term-sm" id="recipe-ha-libs" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/libraries?includeStats=true"</pre>
+                <div class="code-bar">
+                  <span>Verify outbound webhook signature (X-Miru-Signature-256)</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-ha-hmac">Copy</button>
+                </div>
+                <pre class="term term-sm" id="recipe-ha-hmac" tabindex="0">import { createHmac, timingSafeEqual } from "node:crypto";
+
+export function verifyMiruSignature(rawBody, header, secret) {
+  const expected = `sha256=${createHmac("sha256", secret).update(rawBody).digest("hex")}`;
+  const a = Buffer.from(header);
+  const b = Buffer.from(expected);
+  return a.length === b.length &amp;&amp; timingSafeEqual(a, b);
+}</pre>
+              </div>
+            </details>
+
+            <details class="faq-item" id="recipe-seerr">
+              <summary class="faq-q">Media Requests &amp; Watch-History Lookups (Seerr-style)</summary>
+              <div class="faq-a">
+                <p>Resolve canonical TMDB, TVDB, IMDb, or MusicBrainz IDs directly to per-server <code>ratingKey</code> targets via <code>GET /api/v1/media/resolve</code>, then pull multi-window (<code>1d</code>/<code>7d</code>/<code>30d</code>/<code>all</code>) and per-user stats from <code>GET /api/v1/media/{ratingKey}/stats</code>. Match upstream users directly with <code>externalUserId</code> and query 24-hour user summaries with <code>range=1d</code>.</p>
+                <div class="code-bar">
+                  <span>Resolve TMDB GUID &amp; fetch rolling item watch stats</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-seerr-code">Copy</button>
+                </div>
+                <pre class="term term-sm" id="recipe-seerr-code" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/media/resolve?guid=tmdb://603&amp;mediaType=movie"
+
+<span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/media/12345/stats?serverId=plex-main&amp;days=1,7,30,0"
+
+<span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/history?serverId=plex-main&amp;externalUserId=1001&amp;pageSize=20"</pre>
+              </div>
+            </details>
+
+            <details class="faq-item" id="recipe-kometa">
+              <summary class="faq-q">Collection Builders &amp; Retention Rules (Kometa / Maintainerr-style)</summary>
+              <div class="faq-a">
+                <p>Use <code>GET /api/v1/stats/top</code> for bounded, paginated rankings across <code>movies</code>, <code>shows</code>, <code>artists</code>, and <code>users</code> sorted by <code>plays</code>, <code>duration</code>, or canonical <code>uniqueViewers</code> (with <code>limit</code> up to <code>10000</code> and custom ISO-8601 <code>from</code>/<code>to</code> or rolling <code>days</code>). Traverse show/season/album hierarchies via <code>GET /api/v1/media/{ratingKey}/children</code> (gated by <code>capabilities.supportsMediaChildren</code>) and filter history by <code>ratingKey</code>, <code>parentRatingKey</code>, or <code>grandparentRatingKey</code>.</p>
+                <div class="code-bar">
+                  <span>Ranked popular movies &amp; container history lookup</span>
+                  <button class="copy copy-sm" type="button" data-copy="#recipe-kometa-code">Copy</button>
+                </div>
+                <pre class="term term-sm" id="recipe-kometa-code" tabindex="0"><span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/stats/top?entity=movies&amp;sortBy=uniqueViewers&amp;days=30&amp;serverId=plex-main&amp;libraryId=1&amp;limit=50"
+
+<span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/media/54000/children?serverId=plex-main&amp;allLeaves=true"
+
+<span class="p">$ </span>curl -fsS -H "X-Api-Key: $MIRU_API_KEY" \
+  "http://localhost:8080/api/v1/history?serverId=plex-main&amp;grandparentRatingKey=54000&amp;pageSize=100"</pre>
+              </div>
+            </details>
+
+            <details class="faq-item" id="recipe-tautulli-map">
+              <summary class="faq-q">Tautulli → Miru <code>/api/v1</code> Cheat Sheet</summary>
+              <div class="faq-a">
+                <p>Migrating an existing Tautulli script or widget to Miru's native multi-server API? Map common Tautulli <code>cmd</code> calls directly to <code>/api/v1</code>:</p>
+                <div class="api-table-wrap">
+                  <table class="api-table">
+                    <thead><tr><th>Tautulli <code>cmd</code></th><th>Miru native <code>/api/v1</code> equivalent</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>get_activity</code></td><td><code>GET /api/v1/streams</code> (with <code>summary</code>, <code>sessionKey</code>, <code>sessionId</code>) or SSE <code>GET /api/v1/streams/events</code></td></tr>
+                      <tr><td><code>terminate_session</code></td><td><code>POST /api/v1/streams/{sessionId}/terminate</code></td></tr>
+                      <tr><td><code>get_history</code></td><td><code>GET /api/v1/history?ratingKey=…&amp;parentRatingKey=…&amp;grandparentRatingKey=…&amp;externalUserId=…</code></td></tr>
+                      <tr><td><code>get_home_stats</code></td><td><code>GET /api/v1/stats/top?entity=movies|shows|artists|users&amp;sortBy=plays|duration|uniqueViewers</code></td></tr>
+                      <tr><td><code>get_libraries</code> / <code>get_libraries_table</code></td><td><code>GET /api/v1/libraries?includeStats=true</code></td></tr>
+                      <tr><td><code>get_metadata</code></td><td><code>GET /api/v1/media/{ratingKey}?serverId=…</code></td></tr>
+                      <tr><td><code>get_children_metadata</code></td><td><code>GET /api/v1/media/{ratingKey}/children?serverId=…&amp;allLeaves=false|true</code></td></tr>
+                      <tr><td><code>get_item_watch_time_stats</code> + <code>get_item_user_stats</code></td><td><code>GET /api/v1/media/{ratingKey}/stats?serverId=…&amp;days=1,7,30,0</code></td></tr>
+                      <tr><td><em>External GUID lookup (new)</em></td><td><code>GET /api/v1/media/resolve?guid=tmdb://…</code></td></tr>
+                      <tr><td><code>get_users</code> / <code>get_user_watch_time_stats</code></td><td><code>GET /api/v1/users?externalUserId=…</code> &amp; <code>GET /api/v1/users/{id}/stats?range=1d|7d|30d|90d|365d|all</code></td></tr>
+                      <tr><td><code>get_server_info</code> / <code>pms_image_proxy</code></td><td><code>GET /api/v1/servers</code>, <code>GET /api/v1/admin/servers</code> &amp; <code>GET /api/v1/media/{ratingKey}/thumb</code></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
         <section id="endpoints" class="api-explorer" data-api-explorer>
           <div class="api-section-top">
             <h2>Endpoint Directory</h2>
-            <p class="api-count" id="api-count" aria-live="polite">Showing <strong>102</strong> of 102 endpoints</p>
+            <p class="api-count" id="api-count" aria-live="polite">Showing <strong>106</strong> of 106 endpoints</p>
           </div>
 
           <div class="api-toolbar" role="search" aria-label="Filter API endpoints">
             <label class="sr-only" for="api-search">Filter endpoints by path, summary, or parameter</label>
-            <input id="api-search" class="api-search" type="search" placeholder="Filter 102 endpoints by path, summary, or parameter…" autocomplete="off" spellcheck="false">
+            <input id="api-search" class="api-search" type="search" placeholder="Filter 106 endpoints by path, summary, or parameter…" autocomplete="off" spellcheck="false">
             <div class="api-pills" role="group" aria-label="Filter by HTTP method">
               <button type="button" class="api-pill" data-filter-method="ALL" aria-pressed="true">ALL</button>
               <button type="button" class="api-pill" data-filter-method="GET" aria-pressed="false">GET</button>
@@ -889,11 +1008,11 @@
           </div>
           <p class="api-group-desc">Active playback sessions, real-time Server-Sent Events push stream, and admin stream termination.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/streams list currently active media playback sessions live streams &amp; sse auth  serverid">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/streams list currently active media playback sessions summary bandwidth sessionkey sessionid live streams &amp; sse auth  serverid sessionkey sessionid">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/streams</code>
-                <span class="ep-sum">List currently active media playback sessions</span>
+                <span class="ep-sum">List currently active media playback sessions with pre-aggregated summary</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-auth">Auth</span>
                 </span>
@@ -905,7 +1024,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr><tr><td><code>sessionKey</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>sessionId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -913,7 +1032,7 @@
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-2xx">200</span> <code>ActiveStreamsResponse</code><span class="resp-desc">Active streams list</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>ActiveStreamsResponse</code><span class="resp-desc">Active streams list with pre-aggregated transcode &amp; bandwidth summary</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li>
                   </ul>
                 </div>
                 </div>
@@ -1029,7 +1148,7 @@
           </div>
           <p class="api-group-desc">Media server user directory, per-user playback details, and admin display name updates.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/users list media users with live streaming status and aggregate playback stats (admin only) users admin  serverid merged">
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/users list media users with live streaming status and aggregate playback stats (admin only) users admin  serverid externaluserid merged includestats sharedlibraries">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/users</code>
@@ -1045,7 +1164,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>merged</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr><tr><td><code>externalUserId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>merged</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr><tr><td><code>includeStats</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1166,7 +1285,7 @@
           </div>
           <p class="api-group-desc">Paginated, filterable, sortable playback history, rollup-backed filter facets, and full single-play session records.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/history query paginated, filtered, and sorted playback history playback history auth  serverid userid mediatype libraryid decision from to q transcodecause player platform sortby sortdir page pagesize cursor includetotal">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/history query paginated, filtered, and sorted playback history playback history auth  serverid userid externaluserid mediatype libraryid decision from to q ratingkey parentratingkey grandparentratingkey transcodecause player platform sortby sortdir page pagesize cursor includetotal">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/history</code>
@@ -1182,7 +1301,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | episode | track | clip | live_tv (repeatable, max 50)</td><td>—</td></tr><tr><td><code>libraryId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>decision</code></td><td>query</td><td class="mono-cell">direct_play | direct_stream | audio_transcode | transcode (repeatable, max 50)</td><td>—</td></tr><tr><td><code>from</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>q</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>transcodeCause</code></td><td>query</td><td class="mono-cell">subtitle_burn_in | hdr_tone_mapping | resolution_or_bitrate | video_codec | audio_channels | audio_codec | subtitle_transcode | container_remux | other (repeatable, max 50)</td><td>—</td></tr><tr><td><code>player</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>platform</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>sortBy</code></td><td>query</td><td class="mono-cell">stopped_at | started_at | watched_duration | completion_percent | title</td><td><code>stopped_at</code></td></tr><tr><td><code>sortDir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>page</code></td><td>query</td><td class="mono-cell">integer (1..)</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr><tr><td><code>cursor</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>includeTotal</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>externalUserId</code></td><td>query</td><td class="mono-cell">string (requires serverId)</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | episode | track | clip | live_tv (repeatable, max 50)</td><td>—</td></tr><tr><td><code>libraryId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>decision</code></td><td>query</td><td class="mono-cell">direct_play | direct_stream | audio_transcode | transcode (repeatable, max 50)</td><td>—</td></tr><tr><td><code>from</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>q</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>ratingKey</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>parentRatingKey</code></td><td>query</td><td class="mono-cell">string | string[] (max 50, requires serverId)</td><td>—</td></tr><tr><td><code>grandparentRatingKey</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>transcodeCause</code></td><td>query</td><td class="mono-cell">subtitle_burn_in | hdr_tone_mapping | resolution_or_bitrate | video_codec | audio_channels | audio_codec | subtitle_transcode | container_remux | other (repeatable, max 50)</td><td>—</td></tr><tr><td><code>player</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>platform</code></td><td>query</td><td class="mono-cell">string | string[] (max 50)</td><td>—</td></tr><tr><td><code>sortBy</code></td><td>query</td><td class="mono-cell">stopped_at | started_at | watched_duration | completion_percent | title</td><td><code>stopped_at</code></td></tr><tr><td><code>sortDir</code></td><td>query</td><td class="mono-cell">asc | desc</td><td><code>desc</code></td></tr><tr><td><code>page</code></td><td>query</td><td class="mono-cell">integer (1..)</td><td><code>1</code></td></tr><tr><td><code>pageSize</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>50</code></td></tr><tr><td><code>cursor</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>includeTotal</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1288,9 +1407,9 @@
         <section class="api-group" id="sec-stats" data-api-group>
           <div class="api-group-head">
             <h3>Stats, Wrapped &amp; Highlights</h3>
-            <span class="api-group-ct" data-group-count>7</span>
+            <span class="api-group-ct" data-group-count>8</span>
           </div>
-          <p class="api-group-desc">Overview KPIs, local-time activity heatmaps, client/codec breakdowns, transcode root causes, daily-rotated Timely Personal Highlights (with strict seasonal priority), and annual Wrapped.</p>
+          <p class="api-group-desc">Overview KPIs, flexible paginated top rankings (<code>/stats/top</code>), local-time activity heatmaps, client/codec breakdowns, transcode root causes, daily-rotated Timely Personal Highlights (with strict seasonal priority), and annual Wrapped.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/stats/overview retrieve overview playback statistics across accessible users stats, wrapped &amp; highlights auth  serverid range metric tz">
               <summary class="ep-head">
@@ -1308,7 +1427,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>tz</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">1d | 7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>tz</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1328,6 +1447,45 @@
                   <pre class="term term-sm" id="curl-ep-80" tabindex="0">curl -fsS \
   -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
   &quot;http://localhost:8080/api/v1/stats/overview&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/stats/top query flexible paginated ranked playback statistics movies shows artists users uniqueviewers stats, wrapped &amp; highlights auth  entity sortby days from to serverid libraryid userid limit offset">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/stats/top</code>
+                <span class="ep-sum">Query flexible, paginated ranked playback statistics across movies, shows, artists, and users</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-auth">Auth</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>entity</code> <span class="req" aria-label="required">*</span></td><td>query</td><td class="mono-cell">movies | shows | artists | users</td><td>—</td></tr><tr><td><code>sortBy</code></td><td>query</td><td class="mono-cell">plays | duration | uniqueViewers</td><td><code>plays</code></td></tr><tr><td><code>days</code></td><td>query</td><td class="mono-cell">integer (0..36500, 0 = all time)</td><td><code>30</code></td></tr><tr><td><code>from</code></td><td>query</td><td class="mono-cell">string (ISO-8601)</td><td>—</td></tr><tr><td><code>to</code></td><td>query</td><td class="mono-cell">string (ISO-8601)</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr><tr><td><code>libraryId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>limit</code></td><td>query</td><td class="mono-cell">integer (1..10000)</td><td><code>10</code></td></tr><tr><td><code>offset</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>TopStatsResponse</code><span class="resp-desc">Paginated ranked statistics with totalCount and hasMore</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameters</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Forbidden access to target user</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-105">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-105" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/stats/top?entity=movies&amp;sortBy=uniqueViewers&amp;days=30&amp;limit=25&quot;</pre>
                 </div>
               </div>
             </details>
@@ -1386,7 +1544,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">1d | 7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1425,7 +1583,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>scope</code></td><td>query</td><td class="mono-cell">video_transcode | all_conversions</td><td><code>video_transcode</code></td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">1d | 7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>userId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>scope</code></td><td>query</td><td class="mono-cell">video_transcode | all_conversions</td><td><code>video_transcode</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1542,7 +1700,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>tz</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">1d | 7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>tz</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1575,7 +1733,7 @@
           </div>
           <p class="api-group-desc">Library sections, growth snapshots, recently added items, storage ROI, stale-storage hygiene reports, and manual sync triggers.</p>
           <div class="api-ledger">
-            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/libraries list library sections accessible to the authenticated principal libraries auth  serverid">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/libraries list library sections accessible to the authenticated principal libraries auth  serverid includestats">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
                 <code class="ep-path">/api/v1/libraries</code>
@@ -1591,7 +1749,7 @@
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr><tr><td><code>includeStats</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>false</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1972,10 +2130,127 @@
         <section class="api-group" id="sec-media-artwork" data-api-group>
           <div class="api-group-head">
             <h3>Media &amp; Artwork Proxy</h3>
-            <span class="api-group-ct" data-group-count>4</span>
+            <span class="api-group-ct" data-group-count>7</span>
           </div>
-          <p class="api-group-desc">Rich upstream metadata merged with Miru play summaries, plus RBAC-scoped L1/L2-cached poster, art, and avatar proxies with <code>Accept: image/webp</code> negotiation (<code>Vary: Accept</code>), canonical dimension bucketing (<code>160, 320, 640, 960, 1280</code>), and optional <code>?v=</code> immutable caching.</p>
+          <p class="api-group-desc">Canonical external GUID resolution (<code>tmdb://</code>, <code>tvdb://</code>, <code>imdb://</code>, <code>mbid://</code>), rich upstream metadata, container children, rolling item watch stats, plus RBAC-scoped L1/L2-cached poster, art, and avatar proxies with <code>Accept: image/webp</code> negotiation (<code>Vary: Accept</code>), canonical dimension bucketing (<code>160, 320, 640, 960, 1280</code>), and optional <code>?v=</code> immutable caching.</p>
           <div class="api-ledger">
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/resolve resolve a canonical external provider guid tmdb tvdb imdb mbid across synced servers media &amp; artwork proxy auth  guid mediatype serverid">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/media/resolve</code>
+                <span class="ep-sum">Resolve a canonical external provider GUID (TMDB, TVDB, IMDb, MBID) across synced servers</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-auth">Auth</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>guid</code> <span class="req" aria-label="required">*</span></td><td>query</td><td class="mono-cell">string (tmdb://, tvdb://, imdb://, mbid://)</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | show | episode | artist | album | track</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>MediaResolveResponse</code><span class="resp-desc">Canonical media entities and RBAC-scoped per-server targets</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid guid or mediaType parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-106">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-106" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/media/resolve?guid=tmdb://603&amp;mediaType=movie&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/children list child items seasons episodes albums tracks of a media container media &amp; artwork proxy auth  ratingkey serverid allleaves">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/media/{ratingKey}/children</code>
+                <span class="ep-sum">List child items (seasons, episodes, albums, or tracks) of a media container</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-auth">Auth</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>ratingKey</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr><tr><td><code>allLeaves</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>false</code></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>MediaChildrenResponse</code><span class="resp-desc">Direct children or all leaf items</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid ratingKey or allLeaves parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Media item belongs to an unshared library section</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media item or server not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Media server does not support listing media children</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Upstream media server error</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-107">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-107" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/media/54000/children?serverId=plex-main&amp;allLeaves=false&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey}/stats retrieve multi-window watch counts and per-user playback breakdown for a media item or container media &amp; artwork proxy auth  ratingkey serverid days">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/media/{ratingKey}/stats</code>
+                <span class="ep-sum">Retrieve multi-window watch counts and per-user playback breakdown for a media item or container</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-auth">Auth</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>ratingKey</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string (UUID or slug)</td><td>—</td></tr><tr><td><code>days</code></td><td>query</td><td class="mono-cell">string (comma-separated 0..36500, max 20)</td><td><code>1,7,30,0</code></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>MediaStatsResponse</code><span class="resp-desc">Multi-window and per-user watch statistics (supports archived items)</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid ratingKey or days parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Media item belongs to an unshared library section</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media item not found</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-108">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-108" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/media/12345/stats?serverId=plex-main&amp;days=1,7,30,0&quot;</pre>
+                </div>
+              </div>
+            </details>
             <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/media/{ratingkey} retrieve rich media details, series/season context, technical specs, and miru play summary media &amp; artwork proxy auth  ratingkey serverid archived">
               <summary class="ep-head">
                 <span class="method m-get">GET</span>
@@ -4390,7 +4665,7 @@
             </div>
             <div class="conv-item">
               <dt>Pagination &amp; multi-select filtering</dt>
-              <dd><code>/api/v1/history</code> pages with 1-based <code>page</code> and <code>pageSize</code> (default <code>50</code>, max <code>100</code>; pass <code>includeTotal=false</code> to skip total counts), and accepts up to 50 repeated values (OR-matched) on <code>userId</code>, <code>mediaType</code>, <code>decision</code>, <code>transcodeCause</code>, <code>player</code>, and <code>platform</code>. Guardrail audit, webhook deliveries, and stale media use <code>limit</code> and <code>offset</code>.</dd>
+              <dd><code>/api/v1/history</code> pages with 1-based <code>page</code> and <code>pageSize</code> (default <code>50</code>, max <code>100</code>; pass <code>includeTotal=false</code> to skip total counts), accepts up to 50 repeated values (OR-matched) on <code>userId</code>, <code>mediaType</code>, <code>decision</code>, <code>transcodeCause</code>, <code>player</code>, <code>platform</code>, <code>ratingKey</code>, <code>parentRatingKey</code>, and <code>grandparentRatingKey</code>, and accepts either a server UUID or persistent <code>slug</code> on every <code>?serverId=</code> filter across <code>/api/v1</code> and SSE. <code>/api/v1/stats/top</code>, guardrail audit, webhook deliveries, and stale media use <code>limit</code> and <code>offset</code>.</dd>
             </div>
             <div class="conv-item">
               <dt>Artwork caching &amp; WebP negotiation</dt>
@@ -4456,7 +4731,7 @@
             <table class="api-table">
               <thead><tr><th>Event</th><th>Payload</th></tr></thead>
               <tbody>
-                <tr><td><code>snapshot</code></td><td>Full <code>ActiveStreamsResponse</code> visible to the authenticated principal (filtered by <code>serverId</code> if provided).</td></tr>
+                <tr><td><code>snapshot</code></td><td>Full <code>ActiveStreamsResponse</code> (including pre-aggregated <code>summary</code>) visible to the authenticated principal (filtered by <code>serverId</code> UUID or slug if provided).</td></tr>
                 <tr><td><code>session_started</code></td><td>Newly started active stream DTO (RBAC-filtered per connection).</td></tr>
                 <tr><td><code>session_updated</code></td><td>Updated active stream DTO (state, progress, transcode, or bandwidth change).</td></tr>
                 <tr><td><code>session_stopped</code></td><td>Stopped session payload identifying the ended stream.</td></tr>
@@ -4491,6 +4766,7 @@
         <a href="https://doppel.hononeko.app/">doppel</a>
         <a href="https://koshin.hononeko.app/">koshin</a>
         <a href="https://github.com/hononeko/miru">Source</a>
+        <a href="https://github.com/hononeko/miru/blob/main/docs/integrating.md">Integration Guide</a>
         <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">Webhooks</a>
         <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md">Tautulli API</a>
         <a href="https://github.com/hononeko/miru/blob/main/LICENSE">Apache-2.0 License</a>

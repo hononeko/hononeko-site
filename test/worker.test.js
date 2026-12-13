@@ -297,6 +297,27 @@ describe("discovery", () => {
     expect(html).toContain('<details class="faq-item" id="import-tracearr">');
   });
 
+  test("miru.hononeko.app/api/ surfaces the Integration Guide, recipes, cheat sheet, and accurate endpoint count", () => {
+    const html = readFileSync("public/miru/api/index.html", "utf8");
+    const endpointCount = [...html.matchAll(/<details class="api-ep"/g)].length;
+    expect(endpointCount).toBe(106);
+    expect(html).toContain(`Showing <strong>${endpointCount}</strong> of ${endpointCount} endpoints`);
+    expect(html).toContain('id="integrating"');
+    expect(html).toContain('data-rail-sec="integrating"');
+    expect(html).toContain("https://github.com/hononeko/miru/blob/main/docs/integrating.md");
+    for (const id of ["recipe-hud", "recipe-ha", "recipe-seerr", "recipe-kometa", "recipe-tautulli-map"]) {
+      expect(html, id).toContain(`<details class="faq-item" id="${id}">`);
+    }
+    for (const path of [
+      "/api/v1/media/resolve",
+      "/api/v1/media/{ratingKey}/children",
+      "/api/v1/media/{ratingKey}/stats",
+      "/api/v1/stats/top",
+    ]) {
+      expect(html, path).toContain(`<code class="ep-path">${path}</code>`);
+    }
+  });
+
   test.each([
     ["public/miru/api/index.html", "https://miru.hononeko.app/api/"],
     ["public/miru/guide/index.html", "https://miru.hononeko.app/guide/"],
