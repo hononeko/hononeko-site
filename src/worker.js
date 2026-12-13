@@ -52,7 +52,9 @@ export default {
       // page added at this URL later would stay hidden.
       response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
     } else {
-      response = new Response(response.body, response);
+      // Promote Cloudflare Assets' temporary 307 canonicalization redirects (/guide → /guide/, /index.html → /) to 301.
+      const status = response.status === 307 && response.headers.has("Location") ? 301 : response.status;
+      response = new Response(response.body, { status, headers: response.headers });
     }
 
     // Asset redirects (e.g. /index.html → /) point at the folder path; map them back to this host's paths.
