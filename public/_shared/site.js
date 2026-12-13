@@ -243,6 +243,16 @@ if (installPicker) {
         requestAnimationFrame(() => {
           indicator.dataset.segAnimate = "true";
         });
+      } else if (track.scrollWidth > track.clientWidth) {
+        const pad = 4;
+        const left = activeBtn.offsetLeft - pad;
+        const right = activeBtn.offsetLeft + activeBtn.offsetWidth + pad;
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+        if (left < track.scrollLeft) {
+          track.scrollTo({ left: Math.max(0, left), behavior });
+        } else if (right > track.scrollLeft + track.clientWidth) {
+          track.scrollTo({ left: right - track.clientWidth, behavior });
+        }
       }
     };
 
