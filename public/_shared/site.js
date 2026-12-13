@@ -194,20 +194,91 @@ if (
   }
 }
 
-// Install guide selector: toggle installation medium x database backend panels cleanly.
+// Install guide selector: Miru-style segmented controls with sliding indicator & keyboard navigation.
 const installPicker = document.querySelector("[data-install-picker]");
 if (installPicker) {
   const mediumButtons = [...installPicker.querySelectorAll("[data-install-medium]")];
   const dbButtons = [...installPicker.querySelectorAll("[data-install-db]")];
   const panels = [...installPicker.querySelectorAll("[data-install-panel]")];
   const summaryEl = installPicker.querySelector("[data-install-summary]");
+  const tracks = [...installPicker.querySelectorAll("[data-seg-track]")];
 
   let activeMedium =
     mediumButtons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.installMedium || "compose";
   let activeDb =
     dbButtons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.installDb || "sqlite";
 
-  const renderInstallChoice = () => {
+  const trackControllers = tracks.map((track) => {
+    const indicator = track.querySelector("[data-seg-indicator]");
+    const buttons = [...track.querySelectorAll(".seg-btn")];
+    let hasMeasured = false;
+    let last = null;
+
+    const measure = (allowAnimate) => {
+      const activeBtn = buttons.find((b) => b.getAttribute("aria-pressed") === "true");
+      if (!indicator || !activeBtn || activeBtn.offsetWidth === 0 || activeBtn.offsetHeight === 0) return;
+      const next = {
+        x: activeBtn.offsetLeft,
+        y: activeBtn.offsetTop,
+        w: activeBtn.offsetWidth,
+        h: activeBtn.offsetHeight,
+      };
+      if (last && last.x === next.x && last.y === next.y && last.w === next.w && last.h === next.h) return;
+      last = next;
+
+      if (!hasMeasured || !allowAnimate) {
+        indicator.dataset.segAnimate = "false";
+      } else {
+        indicator.dataset.segAnimate = "true";
+      }
+
+      indicator.style.setProperty("--seg-x", `${next.x}px`);
+      indicator.style.setProperty("--seg-y", `${next.y}px`);
+      indicator.style.setProperty("--seg-w", `${next.w}px`);
+      indicator.style.setProperty("--seg-h", `${next.h}px`);
+      track.dataset.segReady = "true";
+
+      if (!hasMeasured || !allowAnimate) {
+        hasMeasured = true;
+        requestAnimationFrame(() => {
+          indicator.dataset.segAnimate = "true";
+        });
+      }
+    };
+
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => measure(false));
+      ro.observe(track);
+    }
+    window.addEventListener("resize", () => measure(false), { passive: true });
+    document.fonts?.ready?.then(() => measure(false));
+
+    return { track, buttons, measure };
+  });
+
+  const bindGroupKeyboard = (buttons, onSelect) => {
+    for (let i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("keydown", (event) => {
+        const lastIdx = buttons.length - 1;
+        const nextIdx =
+          event.key === "ArrowRight" || event.key === "ArrowDown"
+            ? (i + 1) % buttons.length
+            : event.key === "ArrowLeft" || event.key === "ArrowUp"
+              ? (i - 1 + buttons.length) % buttons.length
+              : event.key === "Home"
+                ? 0
+                : event.key === "End"
+                  ? lastIdx
+                  : -1;
+        if (nextIdx < 0) return;
+        event.preventDefault();
+        onSelect(buttons[nextIdx]);
+        buttons[nextIdx].focus();
+      });
+    }
+  };
+
+  const renderInstallChoice = (animate = true) => {
     const key = `${activeMedium}:${activeDb}`;
     let activePanel = null;
     for (const panel of panels) {
@@ -218,25 +289,27 @@ if (installPicker) {
     if (summaryEl && activePanel?.dataset.installSummary) {
       summaryEl.textContent = activePanel.dataset.installSummary;
     }
+    for (const ctrl of trackControllers) ctrl.measure(animate);
   };
 
-  for (const btn of mediumButtons) {
-    btn.addEventListener("click", () => {
-      activeMedium = btn.dataset.installMedium || "compose";
-      for (const b of mediumButtons) b.setAttribute("aria-pressed", String(b === btn));
-      renderInstallChoice();
-    });
-  }
+  const selectMedium = (btn) => {
+    activeMedium = btn.dataset.installMedium || "compose";
+    for (const b of mediumButtons) b.setAttribute("aria-pressed", String(b === btn));
+    renderInstallChoice(true);
+  };
 
-  for (const btn of dbButtons) {
-    btn.addEventListener("click", () => {
-      activeDb = btn.dataset.installDb || "sqlite";
-      for (const b of dbButtons) b.setAttribute("aria-pressed", String(b === btn));
-      renderInstallChoice();
-    });
-  }
+  const selectDb = (btn) => {
+    activeDb = btn.dataset.installDb || "sqlite";
+    for (const b of dbButtons) b.setAttribute("aria-pressed", String(b === btn));
+    renderInstallChoice(true);
+  };
 
-  renderInstallChoice();
+  for (const btn of mediumButtons) btn.addEventListener("click", () => selectMedium(btn));
+  for (const btn of dbButtons) btn.addEventListener("click", () => selectDb(btn));
+  bindGroupKeyboard(mediumButtons, selectMedium);
+  bindGroupKeyboard(dbButtons, selectDb);
+
+  renderInstallChoice(false);
 }
 
 // Open a collapsible <details> section automatically when linked directly via URL hash.
