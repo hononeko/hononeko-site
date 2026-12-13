@@ -326,7 +326,8 @@ window.addEventListener("hashchange", openHashedDetails);
 const disclosureDrawers = [...document.querySelectorAll(".faq-item")];
 if (disclosureDrawers.length > 0) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const MARGIN = 24;
+  const TOP_MARGIN = 24;
+  const BOTTOM_MARGIN = 96;
   const FOLLOW_MS = 380;
 
   let activeRaf = 0;
@@ -348,8 +349,8 @@ if (disclosureDrawers.length > 0) {
 
   const nudgeIntoView = (details, behavior = "instant") => {
     const rect = details.getBoundingClientRect();
-    const overflowBottom = rect.bottom + MARGIN - window.innerHeight;
-    const maxScrollDown = Math.max(0, rect.top - MARGIN);
+    const overflowBottom = rect.bottom + BOTTOM_MARGIN - window.innerHeight;
+    const maxScrollDown = Math.max(0, rect.top - TOP_MARGIN);
     const delta = Math.min(overflowBottom, maxScrollDown);
     if (delta > 0.5) {
       window.scrollBy({ top: delta, behavior });
