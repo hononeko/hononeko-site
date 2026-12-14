@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=15">
+  <link rel="stylesheet" href="/_shared/theme.css?v=16">
   <script src="/_shared/site.js?v=9" defer></script>
   <script type="application/ld+json">
   {
@@ -49,7 +49,7 @@
           "Miru",
           "Miru Media Server Monitor"
         ],
-        "description": "Fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo, built with Kotlin/Ktor and a SvelteKit PWA.",
+        "description": "Fast, security-hardened media server monitor and analytics service for Plex, Jellyfin, and Silo with sub-second SSE live stream telemetry, searchable playback history, Year in Review, library bundles and Storage ROI, automated stream guardrails, OIDC and library-section RBAC, Tautulli /api/v2 compatibility, Tautulli and Tracearr importers, OpenAPI 3.1 REST API, 30+ signed webhooks, Prometheus metrics, and zero-downtime SQLite and encrypted S3 backups.",
         "url": "https://miru.hononeko.app/",
         "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
         "screenshot": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
@@ -57,7 +57,7 @@
         "applicationSubCategory": "Media Server Monitoring and Analytics",
         "operatingSystem": "Linux, Kubernetes, Docker",
         "softwareRequirements": "Plex Media Server, Jellyfin, or Silo",
-        "keywords": "Plex monitor, Jellyfin monitor, Silo monitor, Tautulli alternative, Tracearr alternative, media server analytics, self-hosted, Docker, Kubernetes",
+        "keywords": "Plex monitor, Jellyfin monitor, Silo monitor, Tautulli alternative, Tracearr alternative, media server analytics, stream guardrails, Year in Review, library analytics, SQLite backups, OpenAPI, Prometheus, self-hosted, Docker, Kubernetes",
         "codeRepository": "https://github.com/hononeko/miru",
         "downloadUrl": "https://github.com/hononeko/miru/releases/latest",
         "softwareHelp": {
@@ -66,16 +66,24 @@
           "url": "https://miru.hononeko.app/api/"
         },
         "featureList": [
-          "Multi-server monitoring for Plex, Jellyfin, and Silo",
-          "Real-time WebSocket to SSE live stream telemetry",
-          "Searchable playback history, heatmaps, transcode causes, and Year in Review",
-          "Library codec analytics, Stale Media report, and Storage ROI",
-          "Automated stream guardrails in Warn and Enforce modes",
-          "Fail-closed per-user and library-section RBAC with native OIDC PKCE",
-          "Opt-in Tautulli /api/v2 compatibility for Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant",
-          "Idempotent Tautulli SQLite and Tracearr Public API v2 history importers",
-          "HMAC-SHA256 signed outbound webhooks, OpenAPI 3.1 REST API, and Prometheus metrics",
-          "SQLite and PostgreSQL persistence in a 79.5 MiB Distroless container and OCI Helm chart"
+          "Multi-server monitoring for Plex, Jellyfin, and Silo in one instance (default 10 servers, up to 50) with no Jellyfin or Silo server plugin required",
+          "Sub-second live stream updates pushed from native Plex, Jellyfin, and Silo WebSockets to browsers over Server-Sent Events (SSE) in ~0.5 s with automatic polling fallback",
+          "Live LAN and WAN bandwidth telemetry, active session counts, and Direct Play, Direct Stream, and hardware or software transcode breakdowns",
+          "Installable SvelteKit 3 and Svelte 5 desktop and mobile Progressive Web App (PWA) with dark and light themes",
+          "Searchable playback history with multi-select facet filters, key:value search shorthand, keyset pagination, and resume-window merging",
+          "Daily activity charts, 7-day and 30-day hourly viewing heatmaps with drill-down, transcode root-cause breakdowns, and client/player/platform analytics",
+          "All-server seasonal Year in Review (Wrapped) with hemisphere-aware viewing patterns and Timely Personal Highlights throughout the year",
+          "Library codec and resolution analytics, growth snapshots, cross-server Library Bundles, excluded library controls, Stale Media cleanup reports (CSV export and digests), and Storage ROI",
+          "Manual stream termination with custom viewer messages and automated stream guardrails (4K transcode, paused timeout, per-user concurrent stream limits) in dry-run Warn or Enforce mode with an audit log",
+          "Local Argon2id accounts, native OIDC (PKCE S256 with group-to-role sync), SHA-256 API keys, and optional AUTH_MODE=none",
+          "Unified cross-server viewer profiles linking Plex, Jellyfin, and Silo accounts with fail-closed per-user and library-section RBAC across history, stats, artwork, and live SSE",
+          "Opt-in per-Plex-server Tautulli /tautulli/<slug>/api/v2 compatibility for Kometa, Seerr (with deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant",
+          "Idempotent Tautulli SQLite history importer (chunked browser-gzipped UI uploads up to 1 GiB or CLI) and Tracearr Public API v2 multi-server importer with dry-run previews",
+          "Versioned OpenAPI 3.1 REST and SSE API (/api/v1) with cross-server TMDB, TVDB, IMDb, and MusicBrainz GUID resolution (/api/v1/media/resolve) and ranked stats (/api/v1/stats/top)",
+          "30+ HMAC-SHA256 signed outbound webhook events with server scoping, cooldowns, retries, and a 1,000-entry delivery log",
+          "Opt-in Prometheus /metrics endpoint with a bundled Grafana dashboard and built-in scheduled background tasks UI",
+          "Zero-downtime SQLite hot backups (VACUUM INTO and PRAGMA quick_check), scheduled retention pruning, and off-site S3-compatible backups (AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, SeaweedFS) with optional client-side AES-256-GCM encryption (MIRUENC1)",
+          "Dual SQLite and PostgreSQL 17 persistence (with advisory-lock rolling updates), local Rust artwork proxy with L1/L2 LRU caching, 79.5 MiB Distroless container image, declarative env vars, and official OCI Helm chart"
         ],
         "license": "https://opensource.org/licenses/Apache-2.0",
         "isAccessibleForFree": true,
@@ -113,6 +121,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "What are Miru's main features?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Miru monitors multiple Plex, Jellyfin, and Silo servers from a single 79.5 MiB container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review (Wrapped). For libraries and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails. For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE S256) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli /api/v2 compatibility, Tautulli and Tracearr history importers, a versioned OpenAPI 3.1 REST and SSE API, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Which media servers does Miru support?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -125,6 +141,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Miru connects directly to Plex, Jellyfin, and Silo using their native HTTP and WebSocket APIs (with automatic polling fallback if a socket drops) and pushes live updates to connected browsers over Server-Sent Events in about half a second."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Miru support stream guardrails, notifications, and automated backups?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Miru includes manual stream termination with a custom viewer message plus automated guardrails for 4K transcodes, paused-stream timeouts, and per-user concurrent stream limits in dry-run Warn or Enforce mode with a full audit log. Instead of bundled chat integrations, Miru sends 30+ HMAC-SHA256 signed outbound webhook events (playback, transcode, buffering, bandwidth, guardrails, server health, library sync, new devices, imports, and backups) with server scoping, cooldowns, and retries. For file-backed SQLite deployments, Miru provides zero-downtime VACUUM INTO hot backups verified with PRAGMA quick_check, scheduled retention pruning, and off-site S3-compatible uploads (AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, SeaweedFS) with optional client-side AES-256-GCM streaming encryption (MIRUENC1) and an offline miru backup decrypt CLI."
             }
           },
           {
@@ -238,45 +262,88 @@
     <section id="features">
       <div class="wrap">
         <div class="section-head">
-          <h2>Monitor Plex, Jellyfin &amp; Silo in one place</h2>
-          <p>Miru monitors multiple Plex, Jellyfin, and Silo servers side by side — tracking live streams, playback history, guardrails, and library health in a single self-contained container.</p>
+          <h2>Key features for Plex, Jellyfin &amp; Silo</h2>
+          <p>Everything Miru tracks, automates, and integrates in one self-hosted container — from live stream telemetry and viewing analytics to guardrails, Tautulli compatibility, and encrypted backups.</p>
         </div>
-        <div class="grid">
-          <article class="card">
+        <div class="feature-groups">
+          <article class="feature-group">
             <h3>Multi-server live activity</h3>
-            <p>Connect multiple Plex, Jellyfin, and Silo servers via OAuth, Quick Connect, API keys, or declarative env vars. WebSocket feeds push streams, LAN/WAN bandwidth, and Direct Play / Direct Stream / HW &amp; SW Transcode decisions over SSE in ~0.5 s with polling fallback.</p>
+            <ul class="feature-list">
+              <li><strong>Plex, Jellyfin, and Silo side by side:</strong> Monitor up to 50 servers in one instance (<code>MIRU_MAX_MEDIA_SERVERS</code>, default 10) via Plex PIN OAuth, Jellyfin Quick Connect, API keys, or declarative env vars — no server plugin required.</li>
+              <li><strong>Sub-second live stream updates:</strong> Native WebSocket feeds push active sessions to browsers over Server-Sent Events (SSE) in ~0.5 s, with automatic polling fallback and server health indicators.</li>
+              <li><strong>Stream &amp; bandwidth telemetry:</strong> Track live LAN and WAN bandwidth, active stream counts, playback states (playing, paused, buffering), and Direct Play, Direct Stream, and hardware or software transcode decisions.</li>
+              <li><strong>Installable desktop &amp; mobile PWA:</strong> Responsive SvelteKit 3 + Svelte 5 web app with automatic dark and light themes on desktop and mobile.</li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>History, heatmaps &amp; transcode causes</h3>
-            <p>Searchable playback history with multi-select facet pills, <code>key:value</code> shorthand, and resume-window merging — paired with daily activity charts, 7d/30d hourly heatmaps with drill-down, and transcode root-cause breakdowns.</p>
+
+          <article class="feature-group">
+            <h3>Playback history &amp; viewing analytics</h3>
+            <ul class="feature-list">
+              <li><strong>Multi-facet history search:</strong> Filter playback history with multi-select facet pills (user, media type, decision, transcode cause, player, platform), <code>key:value</code> search shorthand, keyset pagination, and resume-window merging.</li>
+              <li><strong>Activity charts &amp; hourly heatmaps:</strong> Explore daily activity charts, 7-day and 30-day hourly viewing heatmaps with click-through drill-down, top-watched rankings, and recently watched feeds.</li>
+              <li><strong>Transcode causes &amp; client analytics:</strong> Surface transcode root causes (subtitle burn-in, HDR tone mapping, resolution or bitrate limits, video and audio codecs) alongside player and platform breakdowns.</li>
+              <li><strong>Year in Review &amp; Personal Highlights:</strong> Built-in all-server seasonal Year in Review ("Wrapped") with hemisphere-aware viewing patterns and milestones, plus Timely Personal Highlights throughout the year.</li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>Year in Review &amp; Personal Highlights</h3>
-            <p>All-server seasonal Year in Review ("Wrapped") featuring surprise-scored, hemisphere-aware viewing patterns and milestones, plus calendar-gated Timely Personal Highlights year-round.</p>
+
+          <article class="feature-group">
+            <h3>Libraries, bundles &amp; Storage ROI</h3>
+            <ul class="feature-list">
+              <li><strong>Codec &amp; resolution breakdowns:</strong> Inspect Movies, TV, and Music library sections by resolution, video and audio codec, item counts, recently added media, and historical growth snapshots.</li>
+              <li><strong>Cross-server Library Bundles:</strong> Group matching sections across Plex, Jellyfin, and Silo into unified Library Bundles (with automatic suggestions) so duplicate libraries roll up cleanly in analytics.</li>
+              <li><strong>Stale Media &amp; Storage ROI:</strong> Find unwatched and never-played items with reclaimable disk totals, CSV export, scheduled hygiene digests, and Storage ROI breakdowns by quality tier.</li>
+              <li><strong>Excluded library controls:</strong> Hide specific library sections from history, analytics, and dashboards without disconnecting the underlying media server.</li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>Library codecs, Stale Media &amp; Storage ROI</h3>
-            <p>Inspect Movies, TV, and Music libraries by resolution, video/audio codec, and growth snapshots. Surface unwatched files with the Stale Media cleanup report (CSV export &amp; digests) and Storage ROI insights.</p>
+
+          <article class="feature-group">
+            <h3>Stream guardrails &amp; moderation</h3>
+            <ul class="feature-list">
+              <li><strong>Manual stream termination:</strong> Stop any active stream directly from Live Activity with a custom message shown to the viewer.</li>
+              <li><strong>Built-in automated rules:</strong> Enforce guardrails for 4K video transcodes, long-paused stream timeouts, and per-user concurrent stream limits without external scripts.</li>
+              <li><strong>Dry-run Warn &amp; Enforce modes:</strong> Test rules safely in non-destructive Warn mode (firing <code>guardrail.warned</code> webhooks) before switching to automatic Enforce terminations.</li>
+              <li><strong>Full termination audit log:</strong> Review every manual and automated warning or termination with rule type, actor, viewer message, and upstream result.</li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>Automated stream guardrails</h3>
-            <p>Terminate active streams manually with a custom viewer message, or run built-in 4K transcode, paused-timeout, and per-user concurrent-stream guardrails in dry-run Warn or Enforce mode with a full audit log.</p>
+
+          <article class="feature-group">
+            <h3>Users, access control &amp; SSO</h3>
+            <ul class="feature-list">
+              <li><strong>Flexible authentication:</strong> Sign in with local Argon2id accounts, native OIDC (PKCE <code>S256</code> with group-to-role sync and verified-email linking), SHA-256 API keys, or <code>AUTH_MODE=none</code> on trusted LANs.</li>
+              <li><strong>Unified cross-server viewer profiles:</strong> Link a viewer's Plex, Jellyfin, and Silo profiles into one canonical account (or create unclaimed profiles) for combined history and stats.</li>
+              <li><strong>Per-user stats &amp; device tracking:</strong> Inspect each viewer's watch history, top titles, playback trends, and client devices, with optional <code>user.new_device</code> webhook alerts.</li>
+              <li><strong>Fail-closed user &amp; library RBAC:</strong> Non-admin <code>USER</code> accounts and scoped API keys enforce fail-closed per-viewer and library-section permissions across history, stats, Year in Review, media details, artwork, and live SSE.</li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>Scoped accounts, unified users &amp; OIDC</h3>
-            <p>Sign in with local Argon2id accounts, native OIDC (PKCE <code>S256</code> with group-to-role sync), API keys, or <code>AUTH_MODE=none</code>. Link Plex, Jellyfin, and Silo profiles per viewer with fail-closed per-user and library-section RBAC.</p>
+
+          <article class="feature-group">
+            <h3>Tautulli compatibility &amp; history migration</h3>
+            <ul class="feature-list">
+              <li><strong>Drop-in Tautulli API compatibility:</strong> Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoints supporting Kometa, Seerr (including <code>/tautulli/&lt;slug&gt;/info</code> deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant.</li>
+              <li><strong>Tautulli SQLite history importer:</strong> Import existing <code>tautulli.db</code> history via read-only CLI or browser-gzipped chunked Admin UI uploads up to 1 GiB by default.</li>
+              <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI.</li>
+              <li><strong>Dry-run previews &amp; idempotent re-runs:</strong> Verify matched users and plays before committing and safely re-run imports without duplicate history — see the <a href="/migrate/">migration &amp; compatibility guide</a>.</li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>Tautulli API compat &amp; history importers</h3>
-            <p>Opt-in per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> compatibility for Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant, plus idempotent Tautulli SQLite (chunked up to 1 GiB) and Tracearr Public API v2 importers. Follow the <a href="/migrate/">migration &amp; compatibility guide</a>.</p>
+
+          <article class="feature-group">
+            <h3>REST API, signed webhooks &amp; observability</h3>
+            <ul class="feature-list">
+              <li><strong>Versioned OpenAPI 3.1 REST &amp; SSE API:</strong> One unified <code>/api/v1</code> contract across Plex, Jellyfin, and Silo (served at <code>/api/v1/openapi.yaml</code>) with SemVer stability guarantees and capability discovery — browse the <a href="/api/">REST &amp; SSE API reference</a>.</li>
+              <li><strong>Canonical cross-server GUID lookup:</strong> Resolve items across connected servers by TMDB, TVDB, IMDb, or MusicBrainz ID via <code>GET /api/v1/media/resolve</code>, alongside ranked <code>/api/v1/stats/top</code> queries.</li>
+              <li><strong>30+ HMAC-SHA256 signed webhooks:</strong> Subscribe to playback, transcode, buffering, bandwidth, guardrail, server health, library, user, auth, import, and backup events with server scoping, cooldowns, retries, and a 1,000-entry delivery log — see the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</li>
+              <li><strong>Prometheus metrics &amp; task scheduler:</strong> Export opt-in Prometheus <code>GET /metrics</code> with a bundled Grafana dashboard and manage scheduled background jobs and run history in Admin → Tasks.</li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>Signed webhooks, OpenAPI &amp; Prometheus</h3>
-            <p>28+ HMAC-SHA256 signed outbound webhook events with server scoping, cooldowns, retries, and a 1,000-entry delivery log; a versioned <a href="/api/">OpenAPI 3.1 REST API</a>; and opt-in Prometheus <code>/metrics</code> with a bundled Grafana dashboard.</p>
-          </article>
-          <article class="card">
-            <h3>Rust artwork cache, dual DB &amp; Distroless</h3>
-            <p>Token-free artwork proxy with local Rust/FFM WebP/JPEG downscaling and L1 memory + L2 disk LRU caching. Runs on zero-dependency SQLite or PostgreSQL (with advisory-lock rolling updates) in a 79.5 MiB Distroless image and official OCI Helm chart.</p>
+
+          <article class="feature-group">
+            <h3>Backups, databases &amp; operations</h3>
+            <ul class="feature-list">
+              <li><strong>Zero-downtime SQLite hot backups:</strong> Run manual or scheduled <code>VACUUM INTO</code> hot snapshots verified with <code>PRAGMA quick_check</code>, SHA-256 checksums, and safe retention pruning — see the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</li>
+              <li><strong>Encrypted off-site S3 backups:</strong> Mirror or upload SQLite archives to AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, or SeaweedFS with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI.</li>
+              <li><strong>SQLite or PostgreSQL 17 persistence:</strong> Start with zero-dependency SQLite or switch to PostgreSQL (<code>DB_ENGINE=postgres</code>) with advisory-lock leader election for zero-downtime Kubernetes rolling updates.</li>
+              <li><strong>Rust artwork cache, Distroless &amp; GitOps:</strong> Token-free artwork proxy with local Rust WebP/JPEG downscaling and L1 memory + L2 disk LRU caching in a 79.5 MiB shell-less Distroless image with declarative env vars and an official OCI Helm chart.</li>
+            </ul>
           </article>
         </div>
       </div>
@@ -523,6 +590,15 @@ EOF
 
         <div class="faq-list">
           <details class="faq-item">
+            <summary class="faq-q">What are Miru's main features?</summary>
+            <div class="faq-a">
+              <p>Miru monitors multiple <strong>Plex</strong>, <strong>Jellyfin</strong>, and <strong>Silo</strong> servers from a single 79.5 MiB container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review ("Wrapped").</p>
+              <p>For libraries and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails.</p>
+              <p>For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE <code>S256</code>) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli <code>/api/v2</code> compatibility, Tautulli and Tracearr history importers, a versioned <a href="/api/">OpenAPI 3.1 REST and SSE API</a>, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
             <summary class="faq-q">Which media servers does Miru support?</summary>
             <div class="faq-a">
               <p>Miru supports <strong>Plex</strong>, <strong>Jellyfin</strong>, and <strong>Silo</strong> as first-class peers and can monitor multiple servers simultaneously in one instance (<code>MIRU_MAX_MEDIA_SERVERS</code>, default 10, up to 50). Connect them in the Admin UI via Plex PIN OAuth, Jellyfin Quick Connect, or API keys, or declare them via <code>MEDIA_SERVER_&lt;KEY&gt;_*</code> environment variables and Helm values.</p>
@@ -533,6 +609,15 @@ EOF
             <summary class="faq-q">Does Miru require a server plugin for Jellyfin or Silo?</summary>
             <div class="faq-a">
               <p>No. Miru connects directly to Plex, Jellyfin, and Silo using their native HTTP and WebSocket APIs (with automatic polling fallback if a socket drops) and pushes live updates to connected browsers over Server-Sent Events in about half a second.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">Does Miru support stream guardrails, notifications, and automated backups?</summary>
+            <div class="faq-a">
+              <p><strong>Stream guardrails:</strong> Terminate active streams manually with a custom viewer message, or run built-in rules for 4K transcodes, paused-stream timeouts, and per-user concurrent stream limits in dry-run Warn or Enforce mode with a full audit log.</p>
+              <p><strong>Notifications:</strong> Instead of bundled chat integrations, Miru sends 30+ HMAC-SHA256 signed outbound webhook events (playback, transcode, buffering, bandwidth, guardrails, server health, library sync, new devices, imports, and backups) with server scoping, cooldowns, and retries — see the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</p>
+              <p><strong>Automated backups:</strong> For file-backed SQLite deployments, Miru provides zero-downtime <code>VACUUM INTO</code> hot backups verified with <code>PRAGMA quick_check</code>, scheduled retention pruning, and off-site S3-compatible uploads (AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, SeaweedFS) with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI — see the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</p>
             </div>
           </details>
 

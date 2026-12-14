@@ -287,6 +287,34 @@ describe("discovery", () => {
     expect(faq.mainEntity.length).toBe(visibleFaqs);
   });
 
+  test("miru.hononeko.app exposes structured feature groups and detailed JSON-LD featureList", () => {
+    const html = readFileSync("public/miru/index.html", "utf8");
+    const groups = [...html.matchAll(/<article class="feature-group">/g)].length;
+    const items = [...html.matchAll(/<ul class="feature-list">([\s\S]*?)<\/ul>/g)].flatMap((m) => [
+      ...m[1].matchAll(/<li>/g),
+    ]).length;
+    expect(groups).toBeGreaterThanOrEqual(8);
+    expect(items).toBeGreaterThanOrEqual(24);
+
+    const { graph } = parseJsonLd(html);
+    const software = graph.find((node) => node["@type"] === "SoftwareApplication");
+    expect(software?.featureList?.length).toBeGreaterThanOrEqual(15);
+    const joined = software.featureList.join("\n");
+    for (const term of [
+      "Plex, Jellyfin, and Silo",
+      "Library Bundles",
+      "Stale Media",
+      "guardrails",
+      "Tautulli",
+      "Tracearr",
+      "OpenAPI 3.1",
+      "VACUUM INTO",
+      "MIRUENC1",
+    ]) {
+      expect(joined).toContain(term);
+    }
+  });
+
   test("miru.hononeko.app/guide/ includes AI agent prompt, all 6 install panels, and collapsible importers", () => {
     const html = readFileSync("public/miru/guide/index.html", "utf8");
     expect(html).toContain('href="/prompt.md"');
