@@ -332,8 +332,32 @@ const openHashedDetails = () => {
 openHashedDetails();
 window.addEventListener("hashchange", openHashedDetails);
 
-// Smoothly scroll the viewport along with expanding FAQ and import collapsibles without pushing the header off-screen.
-const disclosureDrawers = [...document.querySelectorAll(".faq-item")];
+// Smoothly scroll the viewport along with expanding FAQ, import, and feature collapsibles without pushing the header off-screen.
+const disclosureDrawers = [...document.querySelectorAll(".faq-item, .feat-card")];
+let suppressDrawerScroll = false;
+
+const featuresToggle = document.querySelector("[data-features-toggle]");
+if (featuresToggle) {
+  const featCards = [...document.querySelectorAll(".feat-card")];
+  const syncToggle = () => {
+    const allOpen = featCards.length > 0 && featCards.every((card) => card.open);
+    featuresToggle.setAttribute("aria-pressed", String(allOpen));
+    featuresToggle.textContent = allOpen ? "Collapse all" : "Expand all details";
+  };
+  featuresToggle.addEventListener("click", () => {
+    const nextOpen = featuresToggle.getAttribute("aria-pressed") !== "true";
+    suppressDrawerScroll = true;
+    for (const card of featCards) card.open = nextOpen;
+    syncToggle();
+    announce(nextOpen ? "All feature details expanded" : "All feature details collapsed");
+    requestAnimationFrame(() => {
+      suppressDrawerScroll = false;
+    });
+  });
+  for (const card of featCards) card.addEventListener("toggle", syncToggle);
+  syncToggle();
+}
+
 if (disclosureDrawers.length > 0) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TOP_MARGIN = 24;
@@ -370,7 +394,7 @@ if (disclosureDrawers.length > 0) {
   for (const details of disclosureDrawers) {
     details.addEventListener("toggle", () => {
       cancelFollow();
-      if (!details.open) return;
+      if (!details.open || suppressDrawerScroll) return;
 
       if (reducedMotion.matches || !supportsSmoothDetails) {
         const behavior = reducedMotion.matches ? "instant" : "smooth";
