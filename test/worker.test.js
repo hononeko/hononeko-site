@@ -287,14 +287,15 @@ describe("discovery", () => {
     expect(faq.mainEntity.length).toBe(visibleFaqs);
   });
 
-  test("miru.hononeko.app exposes structured feature groups and detailed JSON-LD featureList", () => {
+  test("miru.hononeko.app exposes collapsible feature cards and detailed JSON-LD featureList", () => {
     const html = readFileSync("public/miru/index.html", "utf8");
-    const groups = [...html.matchAll(/<article class="feature-group">/g)].length;
+    const groups = [...html.matchAll(/<details class="feat-card"/g)].length;
     const items = [...html.matchAll(/<ul class="feature-list">([\s\S]*?)<\/ul>/g)].flatMap((m) => [
       ...m[1].matchAll(/<li>/g),
     ]).length;
     expect(groups).toBeGreaterThanOrEqual(8);
     expect(items).toBeGreaterThanOrEqual(24);
+    expect(html).toContain("data-features-toggle");
 
     const { graph } = parseJsonLd(html);
     const software = graph.find((node) => node["@type"] === "SoftwareApplication");

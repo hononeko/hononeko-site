@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=16">
-  <script src="/_shared/site.js?v=9" defer></script>
+  <link rel="stylesheet" href="/_shared/theme.css?v=17">
+  <script src="/_shared/site.js?v=10" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -261,90 +261,150 @@
 
     <section id="features">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Key features for Plex, Jellyfin &amp; Silo</h2>
-          <p>Everything Miru tracks, automates, and integrates in one self-hosted container — from live stream telemetry and viewing analytics to guardrails, Tautulli compatibility, and encrypted backups.</p>
+        <div class="features-head">
+          <div class="section-head">
+            <h2>Key features for Plex, Jellyfin &amp; Silo</h2>
+            <p>Everything Miru tracks, automates, and integrates in one self-hosted container — expand any category for the full technical breakdown.</p>
+          </div>
+          <button class="feat-toggle" type="button" data-features-toggle aria-pressed="false">Expand all details</button>
         </div>
-        <div class="feature-groups">
-          <article class="feature-group">
-            <h3>Multi-server live activity</h3>
-            <ul class="feature-list">
-              <li><strong>Plex, Jellyfin, and Silo side by side:</strong> Monitor up to 50 servers in one instance (<code>MIRU_MAX_MEDIA_SERVERS</code>, default 10) via Plex PIN OAuth, Jellyfin Quick Connect, API keys, or declarative env vars — no server plugin required.</li>
-              <li><strong>Sub-second live stream updates:</strong> Native WebSocket feeds push active sessions to browsers over Server-Sent Events (SSE) in ~0.5 s, with automatic polling fallback and server health indicators.</li>
-              <li><strong>Stream &amp; bandwidth telemetry:</strong> Track live LAN and WAN bandwidth, active stream counts, playback states (playing, paused, buffering), and Direct Play, Direct Stream, and hardware or software transcode decisions.</li>
-              <li><strong>Installable desktop &amp; mobile PWA:</strong> Responsive SvelteKit 3 + Svelte 5 web app with automatic dark and light themes on desktop and mobile.</li>
-            </ul>
-          </article>
 
-          <article class="feature-group">
-            <h3>Playback history &amp; viewing analytics</h3>
-            <ul class="feature-list">
-              <li><strong>Multi-facet history search:</strong> Filter playback history with multi-select facet pills (user, media type, decision, transcode cause, player, platform), <code>key:value</code> search shorthand, keyset pagination, and resume-window merging.</li>
-              <li><strong>Activity charts &amp; hourly heatmaps:</strong> Explore daily activity charts, 7-day and 30-day hourly viewing heatmaps with click-through drill-down, top-watched rankings, and recently watched feeds.</li>
-              <li><strong>Transcode causes &amp; client analytics:</strong> Surface transcode root causes (subtitle burn-in, HDR tone mapping, resolution or bitrate limits, video and audio codecs) alongside player and platform breakdowns.</li>
-              <li><strong>Year in Review &amp; Personal Highlights:</strong> Built-in all-server seasonal Year in Review ("Wrapped") with hemisphere-aware viewing patterns and milestones, plus Timely Personal Highlights throughout the year.</li>
-            </ul>
-          </article>
+        <div class="feat-grid">
+          <details class="feat-card" id="feat-live">
+            <summary class="feat-head">
+              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span>Multi-server live activity</span></h3>
+              <span class="feat-summary">Watch Plex, Jellyfin, and Silo sessions update live in ~0.5 s from one PWA.</span>
+              <span class="feat-chips" aria-hidden="true"><span>Up to 50 servers</span><span>WebSocket → SSE</span><span>Desktop &amp; mobile PWA</span></span>
+              <span class="feat-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="feat-body">
+              <ul class="feature-list">
+                <li><strong>Plex, Jellyfin, and Silo side by side:</strong> Monitor up to 50 servers in one instance (<code>MIRU_MAX_MEDIA_SERVERS</code>, default 10) via Plex PIN OAuth, Jellyfin Quick Connect, API keys, or declarative env vars — no server plugin required.</li>
+                <li><strong>Sub-second live stream updates:</strong> Native WebSocket feeds push active sessions to browsers over Server-Sent Events (SSE) in ~0.5 s, with automatic polling fallback and server health indicators.</li>
+                <li><strong>Stream &amp; bandwidth telemetry:</strong> Track live LAN and WAN bandwidth, active stream counts, playback states (playing, paused, buffering), and Direct Play, Direct Stream, and hardware or software transcode decisions.</li>
+                <li><strong>Installable desktop &amp; mobile PWA:</strong> Responsive SvelteKit 3 + Svelte 5 web app with automatic dark and light themes on desktop and mobile.</li>
+              </ul>
+            </div>
+          </details>
 
-          <article class="feature-group">
-            <h3>Libraries, bundles &amp; Storage ROI</h3>
-            <ul class="feature-list">
-              <li><strong>Codec &amp; resolution breakdowns:</strong> Inspect Movies, TV, and Music library sections by resolution, video and audio codec, item counts, recently added media, and historical growth snapshots.</li>
-              <li><strong>Cross-server Library Bundles:</strong> Group matching sections across Plex, Jellyfin, and Silo into unified Library Bundles (with automatic suggestions) so duplicate libraries roll up cleanly in analytics.</li>
-              <li><strong>Stale Media &amp; Storage ROI:</strong> Find unwatched and never-played items with reclaimable disk totals, CSV export, scheduled hygiene digests, and Storage ROI breakdowns by quality tier.</li>
-              <li><strong>Excluded library controls:</strong> Hide specific library sections from history, analytics, and dashboards without disconnecting the underlying media server.</li>
-            </ul>
-          </article>
+          <details class="feat-card" id="feat-history">
+            <summary class="feat-head">
+              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M7 20v-6"/><path d="M12 20V6"/><path d="M17 20v-9"/></svg></span><span>Playback history &amp; viewing analytics</span></h3>
+              <span class="feat-summary">Search plays with facet filters, hourly heatmaps, transcode causes, and Year in Review.</span>
+              <span class="feat-chips" aria-hidden="true"><span>Facet search</span><span>Hourly heatmaps</span><span>Year in Review</span></span>
+              <span class="feat-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="feat-body">
+              <ul class="feature-list">
+                <li><strong>Multi-facet history search:</strong> Filter playback history with multi-select facet pills (user, media type, decision, transcode cause, player, platform), <code>key:value</code> search shorthand, keyset pagination, and resume-window merging.</li>
+                <li><strong>Activity charts &amp; hourly heatmaps:</strong> Explore daily activity charts, 7-day and 30-day hourly viewing heatmaps with click-through drill-down, top-watched rankings, and recently watched feeds.</li>
+                <li><strong>Transcode causes &amp; client analytics:</strong> Surface transcode root causes (subtitle burn-in, HDR tone mapping, resolution or bitrate limits, video and audio codecs) alongside player and platform breakdowns.</li>
+                <li><strong>Year in Review &amp; Personal Highlights:</strong> Built-in all-server seasonal Year in Review ("Wrapped") with hemisphere-aware viewing patterns and milestones, plus Timely Personal Highlights throughout the year.</li>
+              </ul>
+            </div>
+          </details>
 
-          <article class="feature-group">
-            <h3>Stream guardrails &amp; moderation</h3>
-            <ul class="feature-list">
-              <li><strong>Manual stream termination:</strong> Stop any active stream directly from Live Activity with a custom message shown to the viewer.</li>
-              <li><strong>Built-in automated rules:</strong> Enforce guardrails for 4K video transcodes, long-paused stream timeouts, and per-user concurrent stream limits without external scripts.</li>
-              <li><strong>Dry-run Warn &amp; Enforce modes:</strong> Test rules safely in non-destructive Warn mode (firing <code>guardrail.warned</code> webhooks) before switching to automatic Enforce terminations.</li>
-              <li><strong>Full termination audit log:</strong> Review every manual and automated warning or termination with rule type, actor, viewer message, and upstream result.</li>
-            </ul>
-          </article>
+          <details class="feat-card" id="feat-libraries">
+            <summary class="feat-head">
+              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg></span><span>Libraries, bundles &amp; Storage ROI</span></h3>
+              <span class="feat-summary">Audit codecs, bundle duplicate cross-server libraries, and find stale media to reclaim.</span>
+              <span class="feat-chips" aria-hidden="true"><span>Library Bundles</span><span>Stale Media CSV</span><span>Storage ROI</span></span>
+              <span class="feat-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="feat-body">
+              <ul class="feature-list">
+                <li><strong>Codec &amp; resolution breakdowns:</strong> Inspect Movies, TV, and Music library sections by resolution, video and audio codec, item counts, recently added media, and historical growth snapshots.</li>
+                <li><strong>Cross-server Library Bundles:</strong> Group matching sections across Plex, Jellyfin, and Silo into unified Library Bundles (with automatic suggestions) so duplicate libraries roll up cleanly in analytics.</li>
+                <li><strong>Stale Media &amp; Storage ROI:</strong> Find unwatched and never-played items with reclaimable disk totals, CSV export, scheduled hygiene digests, and Storage ROI breakdowns by quality tier.</li>
+                <li><strong>Excluded library controls:</strong> Hide specific library sections from history, analytics, and dashboards without disconnecting the underlying media server.</li>
+              </ul>
+            </div>
+          </details>
 
-          <article class="feature-group">
-            <h3>Users, access control &amp; SSO</h3>
-            <ul class="feature-list">
-              <li><strong>Flexible authentication:</strong> Sign in with local Argon2id accounts, native OIDC (PKCE <code>S256</code> with group-to-role sync and verified-email linking), SHA-256 API keys, or <code>AUTH_MODE=none</code> on trusted LANs.</li>
-              <li><strong>Unified cross-server viewer profiles:</strong> Link a viewer's Plex, Jellyfin, and Silo profiles into one canonical account (or create unclaimed profiles) for combined history and stats.</li>
-              <li><strong>Per-user stats &amp; device tracking:</strong> Inspect each viewer's watch history, top titles, playback trends, and client devices, with optional <code>user.new_device</code> webhook alerts.</li>
-              <li><strong>Fail-closed user &amp; library RBAC:</strong> Non-admin <code>USER</code> accounts and scoped API keys enforce fail-closed per-viewer and library-section permissions across history, stats, Year in Review, media details, artwork, and live SSE.</li>
-            </ul>
-          </article>
+          <details class="feat-card" id="feat-guardrails">
+            <summary class="feat-head">
+              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Stream guardrails &amp; moderation</span></h3>
+              <span class="feat-summary">Stop streams manually or enforce 4K transcode, pause, and concurrency rules.</span>
+              <span class="feat-chips" aria-hidden="true"><span>Manual terminate</span><span>4K &amp; pause rules</span><span>Warn / Enforce</span></span>
+              <span class="feat-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="feat-body">
+              <ul class="feature-list">
+                <li><strong>Manual stream termination:</strong> Stop any active stream directly from Live Activity with a custom message shown to the viewer.</li>
+                <li><strong>Built-in automated rules:</strong> Enforce guardrails for 4K video transcodes, long-paused stream timeouts, and per-user concurrent stream limits without external scripts.</li>
+                <li><strong>Dry-run Warn &amp; Enforce modes:</strong> Test rules safely in non-destructive Warn mode (firing <code>guardrail.warned</code> webhooks) before switching to automatic Enforce terminations.</li>
+                <li><strong>Full termination audit log:</strong> Review every manual and automated warning or termination with rule type, actor, viewer message, and upstream result.</li>
+              </ul>
+            </div>
+          </details>
 
-          <article class="feature-group">
-            <h3>Tautulli compatibility &amp; history migration</h3>
-            <ul class="feature-list">
-              <li><strong>Drop-in Tautulli API compatibility:</strong> Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoints supporting Kometa, Seerr (including <code>/tautulli/&lt;slug&gt;/info</code> deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant.</li>
-              <li><strong>Tautulli SQLite history importer:</strong> Import existing <code>tautulli.db</code> history via read-only CLI or browser-gzipped chunked Admin UI uploads up to 1 GiB by default.</li>
-              <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI.</li>
-              <li><strong>Dry-run previews &amp; idempotent re-runs:</strong> Verify matched users and plays before committing and safely re-run imports without duplicate history — see the <a href="/migrate/">migration &amp; compatibility guide</a>.</li>
-            </ul>
-          </article>
+          <details class="feat-card" id="feat-users">
+            <summary class="feat-head">
+              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.5a4.5 4.5 0 0 1 4.5 4.5"/></svg></span><span>Users, access control &amp; SSO</span></h3>
+              <span class="feat-summary">Link viewer profiles across servers with OIDC SSO and fail-closed library RBAC.</span>
+              <span class="feat-chips" aria-hidden="true"><span>Argon2id &amp; OIDC</span><span>Unified profiles</span><span>Section RBAC</span></span>
+              <span class="feat-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="feat-body">
+              <ul class="feature-list">
+                <li><strong>Flexible authentication:</strong> Sign in with local Argon2id accounts, native OIDC (PKCE <code>S256</code> with group-to-role sync and verified-email linking), SHA-256 API keys, or <code>AUTH_MODE=none</code> on trusted LANs.</li>
+                <li><strong>Unified cross-server viewer profiles:</strong> Link a viewer's Plex, Jellyfin, and Silo profiles into one canonical account (or create unclaimed profiles) for combined history and stats.</li>
+                <li><strong>Per-user stats &amp; device tracking:</strong> Inspect each viewer's watch history, top titles, playback trends, and client devices, with optional <code>user.new_device</code> webhook alerts.</li>
+                <li><strong>Fail-closed user &amp; library RBAC:</strong> Non-admin <code>USER</code> accounts and scoped API keys enforce fail-closed per-viewer and library-section permissions across history, stats, Year in Review, media details, artwork, and live SSE.</li>
+              </ul>
+            </div>
+          </details>
 
-          <article class="feature-group">
-            <h3>REST API, signed webhooks &amp; observability</h3>
-            <ul class="feature-list">
-              <li><strong>Versioned OpenAPI 3.1 REST &amp; SSE API:</strong> One unified <code>/api/v1</code> contract across Plex, Jellyfin, and Silo (served at <code>/api/v1/openapi.yaml</code>) with SemVer stability guarantees and capability discovery — browse the <a href="/api/">REST &amp; SSE API reference</a>.</li>
-              <li><strong>Canonical cross-server GUID lookup:</strong> Resolve items across connected servers by TMDB, TVDB, IMDb, or MusicBrainz ID via <code>GET /api/v1/media/resolve</code>, alongside ranked <code>/api/v1/stats/top</code> queries.</li>
-              <li><strong>30+ HMAC-SHA256 signed webhooks:</strong> Subscribe to playback, transcode, buffering, bandwidth, guardrail, server health, library, user, auth, import, and backup events with server scoping, cooldowns, retries, and a 1,000-entry delivery log — see the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</li>
-              <li><strong>Prometheus metrics &amp; task scheduler:</strong> Export opt-in Prometheus <code>GET /metrics</code> with a bundled Grafana dashboard and manage scheduled background jobs and run history in Admin → Tasks.</li>
-            </ul>
-          </article>
+          <details class="feat-card" id="feat-migration">
+            <summary class="feat-head">
+              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13m0 0-3.5-3.5M20 7l-3.5 3.5"/><path d="M17 17H4m0 0 3.5 3.5M4 17l3.5-3.5"/></svg></span><span>Tautulli compatibility &amp; history migration</span></h3>
+              <span class="feat-summary">Drop in for Tautulli API clients and import existing Tautulli or Tracearr history.</span>
+              <span class="feat-chips" aria-hidden="true"><span>Kometa &amp; Seerr</span><span>Tautulli SQLite</span><span>Tracearr API v2</span></span>
+              <span class="feat-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="feat-body">
+              <ul class="feature-list">
+                <li><strong>Drop-in Tautulli API compatibility:</strong> Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoints supporting Kometa, Seerr (including <code>/tautulli/&lt;slug&gt;/info</code> deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant.</li>
+                <li><strong>Tautulli SQLite history importer:</strong> Import existing <code>tautulli.db</code> history via read-only CLI or browser-gzipped chunked Admin UI uploads up to 1 GiB by default.</li>
+                <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI.</li>
+                <li><strong>Dry-run previews &amp; idempotent re-runs:</strong> Verify matched users and plays before committing and safely re-run imports without duplicate history — see the <a href="/migrate/">migration &amp; compatibility guide</a>.</li>
+              </ul>
+            </div>
+          </details>
 
-          <article class="feature-group">
-            <h3>Backups, databases &amp; operations</h3>
-            <ul class="feature-list">
-              <li><strong>Zero-downtime SQLite hot backups:</strong> Run manual or scheduled <code>VACUUM INTO</code> hot snapshots verified with <code>PRAGMA quick_check</code>, SHA-256 checksums, and safe retention pruning — see the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</li>
-              <li><strong>Encrypted off-site S3 backups:</strong> Mirror or upload SQLite archives to AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, or SeaweedFS with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI.</li>
-              <li><strong>SQLite or PostgreSQL 17 persistence:</strong> Start with zero-dependency SQLite or switch to PostgreSQL (<code>DB_ENGINE=postgres</code>) with advisory-lock leader election for zero-downtime Kubernetes rolling updates.</li>
-              <li><strong>Rust artwork cache, Distroless &amp; GitOps:</strong> Token-free artwork proxy with local Rust WebP/JPEG downscaling and L1 memory + L2 disk LRU caching in a 79.5 MiB shell-less Distroless image with declarative env vars and an official OCI Helm chart.</li>
-            </ul>
-          </article>
+          <details class="feat-card" id="feat-api">
+            <summary class="feat-head">
+              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7L3 12l5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 5l-3 14"/></svg></span><span>REST API, signed webhooks &amp; observability</span></h3>
+              <span class="feat-summary">Automate with a versioned OpenAPI 3.1 API, 30+ signed webhooks, and Prometheus.</span>
+              <span class="feat-chips" aria-hidden="true"><span>OpenAPI 3.1</span><span>30+ webhooks</span><span>Prometheus &amp; Grafana</span></span>
+              <span class="feat-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="feat-body">
+              <ul class="feature-list">
+                <li><strong>Versioned OpenAPI 3.1 REST &amp; SSE API:</strong> One unified <code>/api/v1</code> contract across Plex, Jellyfin, and Silo (served at <code>/api/v1/openapi.yaml</code>) with SemVer stability guarantees and capability discovery — browse the <a href="/api/">REST &amp; SSE API reference</a>.</li>
+                <li><strong>Canonical cross-server GUID lookup:</strong> Resolve items across connected servers by TMDB, TVDB, IMDb, or MusicBrainz ID via <code>GET /api/v1/media/resolve</code>, alongside ranked <code>/api/v1/stats/top</code> queries.</li>
+                <li><strong>30+ HMAC-SHA256 signed webhooks:</strong> Subscribe to playback, transcode, buffering, bandwidth, guardrail, server health, library, user, auth, import, and backup events with server scoping, cooldowns, retries, and a 1,000-entry delivery log — see the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</li>
+                <li><strong>Prometheus metrics &amp; task scheduler:</strong> Export opt-in Prometheus <code>GET /metrics</code> with a bundled Grafana dashboard and manage scheduled background jobs and run history in Admin → Tasks.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="feat-card" id="feat-operations">
+            <summary class="feat-head">
+              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><span>Backups, databases &amp; operations</span></h3>
+              <span class="feat-summary">Run zero-downtime SQLite or encrypted S3 backups in a 79.5 MiB Distroless image.</span>
+              <span class="feat-chips" aria-hidden="true"><span>SQLite hot backup</span><span>Encrypted S3/R2/B2</span><span>PostgreSQL &amp; Helm</span></span>
+              <span class="feat-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="feat-body">
+              <ul class="feature-list">
+                <li><strong>Zero-downtime SQLite hot backups:</strong> Run manual or scheduled <code>VACUUM INTO</code> hot snapshots verified with <code>PRAGMA quick_check</code>, SHA-256 checksums, and safe retention pruning — see the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</li>
+                <li><strong>Encrypted off-site S3 backups:</strong> Mirror or upload SQLite archives to AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, or SeaweedFS with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI.</li>
+                <li><strong>SQLite or PostgreSQL 17 persistence:</strong> Start with zero-dependency SQLite or switch to PostgreSQL (<code>DB_ENGINE=postgres</code>) with advisory-lock leader election for zero-downtime Kubernetes rolling updates.</li>
+                <li><strong>Rust artwork cache, Distroless &amp; GitOps:</strong> Token-free artwork proxy with local Rust WebP/JPEG downscaling and L1 memory + L2 disk LRU caching in a 79.5 MiB shell-less Distroless image with declarative env vars and an official OCI Helm chart.</li>
+              </ul>
+            </div>
+          </details>
         </div>
       </div>
     </section>
