@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=17">
-  <script src="/_shared/site.js?v=10" defer></script>
+  <link rel="stylesheet" href="/_shared/theme.css?v=18">
+  <script src="/_shared/site.js?v=11" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -264,9 +264,9 @@
         <div class="features-head">
           <div class="section-head">
             <h2>Key features for Plex, Jellyfin &amp; Silo</h2>
-            <p>Everything Miru tracks, automates, and integrates in one self-hosted container — expand any category for the full technical breakdown.</p>
+            <p>Everything Miru tracks, automates, and integrates in one self-hosted container. Expand any category for the full technical breakdown.</p>
           </div>
-          <button class="feat-toggle" type="button" data-features-toggle aria-pressed="false">Expand all details</button>
+          <button class="feat-toggle" type="button" data-features-toggle aria-pressed="false">Expand all</button>
         </div>
 
         <div class="feat-grid">
@@ -279,7 +279,7 @@
             </summary>
             <div class="feat-body">
               <ul class="feature-list">
-                <li><strong>Plex, Jellyfin, and Silo side by side:</strong> Monitor up to 50 servers in one instance (<code>MIRU_MAX_MEDIA_SERVERS</code>, default 10) via Plex PIN OAuth, Jellyfin Quick Connect, API keys, or declarative env vars — no server plugin required.</li>
+                <li><strong>Plex, Jellyfin, and Silo side by side:</strong> Monitor up to 50 servers in one instance (<code>MIRU_MAX_MEDIA_SERVERS</code>, default 10) via Plex PIN OAuth, Jellyfin Quick Connect, API keys, or declarative env vars, with no server plugin required.</li>
                 <li><strong>Sub-second live stream updates:</strong> Native WebSocket feeds push active sessions to browsers over Server-Sent Events (SSE) in ~0.5 s, with automatic polling fallback and server health indicators.</li>
                 <li><strong>Stream &amp; bandwidth telemetry:</strong> Track live LAN and WAN bandwidth, active stream counts, playback states (playing, paused, buffering), and Direct Play, Direct Stream, and hardware or software transcode decisions.</li>
                 <li><strong>Installable desktop &amp; mobile PWA:</strong> Responsive SvelteKit 3 + Svelte 5 web app with automatic dark and light themes on desktop and mobile.</li>
@@ -367,7 +367,7 @@
                 <li><strong>Drop-in Tautulli API compatibility:</strong> Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoints supporting Kometa, Seerr (including <code>/tautulli/&lt;slug&gt;/info</code> deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant.</li>
                 <li><strong>Tautulli SQLite history importer:</strong> Import existing <code>tautulli.db</code> history via read-only CLI or browser-gzipped chunked Admin UI uploads up to 1 GiB by default.</li>
                 <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI.</li>
-                <li><strong>Dry-run previews &amp; idempotent re-runs:</strong> Verify matched users and plays before committing and safely re-run imports without duplicate history — see the <a href="/migrate/">migration &amp; compatibility guide</a>.</li>
+                <li><strong>Dry-run previews &amp; idempotent re-runs:</strong> Verify matched users and plays before committing and safely re-run imports without duplicate history. See the <a href="/migrate/">migration &amp; compatibility guide</a>.</li>
               </ul>
             </div>
           </details>
@@ -381,9 +381,9 @@
             </summary>
             <div class="feat-body">
               <ul class="feature-list">
-                <li><strong>Versioned OpenAPI 3.1 REST &amp; SSE API:</strong> One unified <code>/api/v1</code> contract across Plex, Jellyfin, and Silo (served at <code>/api/v1/openapi.yaml</code>) with SemVer stability guarantees and capability discovery — browse the <a href="/api/">REST &amp; SSE API reference</a>.</li>
+                <li><strong>Versioned OpenAPI 3.1 REST &amp; SSE API:</strong> One unified <code>/api/v1</code> contract across Plex, Jellyfin, and Silo (served at <code>/api/v1/openapi.yaml</code>) with SemVer stability guarantees and capability discovery. Browse the <a href="/api/">REST &amp; SSE API reference</a>.</li>
                 <li><strong>Canonical cross-server GUID lookup:</strong> Resolve items across connected servers by TMDB, TVDB, IMDb, or MusicBrainz ID via <code>GET /api/v1/media/resolve</code>, alongside ranked <code>/api/v1/stats/top</code> queries.</li>
-                <li><strong>30+ HMAC-SHA256 signed webhooks:</strong> Subscribe to playback, transcode, buffering, bandwidth, guardrail, server health, library, user, auth, import, and backup events with server scoping, cooldowns, retries, and a 1,000-entry delivery log — see the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</li>
+                <li><strong>30+ HMAC-SHA256 signed webhooks:</strong> Subscribe to playback, transcode, buffering, bandwidth, guardrail, server health, library, user, auth, import, and backup events with server scoping, cooldowns, retries, and a 1,000-entry delivery log. See the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</li>
                 <li><strong>Prometheus metrics &amp; task scheduler:</strong> Export opt-in Prometheus <code>GET /metrics</code> with a bundled Grafana dashboard and manage scheduled background jobs and run history in Admin → Tasks.</li>
               </ul>
             </div>
@@ -398,7 +398,7 @@
             </summary>
             <div class="feat-body">
               <ul class="feature-list">
-                <li><strong>Zero-downtime SQLite hot backups:</strong> Run manual or scheduled <code>VACUUM INTO</code> hot snapshots verified with <code>PRAGMA quick_check</code>, SHA-256 checksums, and safe retention pruning — see the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</li>
+                <li><strong>Zero-downtime SQLite hot backups:</strong> Run manual or scheduled <code>VACUUM INTO</code> hot snapshots verified with <code>PRAGMA quick_check</code>, SHA-256 checksums, and safe retention pruning. See the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</li>
                 <li><strong>Encrypted off-site S3 backups:</strong> Mirror or upload SQLite archives to AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, or SeaweedFS with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI.</li>
                 <li><strong>SQLite or PostgreSQL 17 persistence:</strong> Start with zero-dependency SQLite or switch to PostgreSQL (<code>DB_ENGINE=postgres</code>) with advisory-lock leader election for zero-downtime Kubernetes rolling updates.</li>
                 <li><strong>Rust artwork cache, Distroless &amp; GitOps:</strong> Token-free artwork proxy with local Rust WebP/JPEG downscaling and L1 memory + L2 disk LRU caching in a 79.5 MiB shell-less Distroless image with declarative env vars and an official OCI Helm chart.</li>
@@ -676,8 +676,8 @@ EOF
             <summary class="faq-q">Does Miru support stream guardrails, notifications, and automated backups?</summary>
             <div class="faq-a">
               <p><strong>Stream guardrails:</strong> Terminate active streams manually with a custom viewer message, or run built-in rules for 4K transcodes, paused-stream timeouts, and per-user concurrent stream limits in dry-run Warn or Enforce mode with a full audit log.</p>
-              <p><strong>Notifications:</strong> Instead of bundled chat integrations, Miru sends 30+ HMAC-SHA256 signed outbound webhook events (playback, transcode, buffering, bandwidth, guardrails, server health, library sync, new devices, imports, and backups) with server scoping, cooldowns, and retries — see the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</p>
-              <p><strong>Automated backups:</strong> For file-backed SQLite deployments, Miru provides zero-downtime <code>VACUUM INTO</code> hot backups verified with <code>PRAGMA quick_check</code>, scheduled retention pruning, and off-site S3-compatible uploads (AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, SeaweedFS) with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI — see the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</p>
+              <p><strong>Notifications:</strong> Instead of bundled chat integrations, Miru sends 30+ HMAC-SHA256 signed outbound webhook events (playback, transcode, buffering, bandwidth, guardrails, server health, library sync, new devices, imports, and backups) with server scoping, cooldowns, and retries. See the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</p>
+              <p><strong>Automated backups:</strong> For file-backed SQLite deployments, Miru provides zero-downtime <code>VACUUM INTO</code> hot backups verified with <code>PRAGMA quick_check</code>, scheduled retention pruning, and off-site S3-compatible uploads (AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, SeaweedFS) with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI. See the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</p>
             </div>
           </details>
 

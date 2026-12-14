@@ -342,7 +342,7 @@ if (featuresToggle) {
   const syncToggle = () => {
     const allOpen = featCards.length > 0 && featCards.every((card) => card.open);
     featuresToggle.setAttribute("aria-pressed", String(allOpen));
-    featuresToggle.textContent = allOpen ? "Collapse all" : "Expand all details";
+    featuresToggle.textContent = allOpen ? "Collapse all" : "Expand all";
   };
   featuresToggle.addEventListener("click", () => {
     const nextOpen = featuresToggle.getAttribute("aria-pressed") !== "true";
@@ -350,9 +350,9 @@ if (featuresToggle) {
     for (const card of featCards) card.open = nextOpen;
     syncToggle();
     announce(nextOpen ? "All feature details expanded" : "All feature details collapsed");
-    requestAnimationFrame(() => {
+    setTimeout(() => {
       suppressDrawerScroll = false;
-    });
+    }, 0);
   });
   for (const card of featCards) card.addEventListener("toggle", syncToggle);
   syncToggle();
