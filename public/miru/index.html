@@ -84,7 +84,7 @@
           "30+ HMAC-SHA256 signed outbound webhook events with server scoping, cooldowns, retries, and a 1,000-entry delivery log",
           "Opt-in Prometheus /metrics endpoint with a bundled Grafana dashboard and built-in scheduled background tasks UI",
           "Zero-downtime SQLite hot backups (VACUUM INTO and PRAGMA quick_check), scheduled retention pruning, and off-site S3-compatible backups (AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, SeaweedFS) with optional client-side AES-256-GCM encryption (MIRUENC1)",
-          "Dual SQLite and PostgreSQL 17 persistence (with advisory-lock rolling updates), local Rust artwork proxy with L1/L2 LRU caching, 79.5 MiB Distroless container image, declarative env vars, and official OCI Helm chart"
+          "Dual SQLite and PostgreSQL 17 persistence (with advisory-lock rolling updates), local Rust artwork proxy with L1/L2 LRU caching, 83.9 MiB Distroless container image, declarative env vars, and official OCI Helm chart"
         ],
         "license": "https://opensource.org/licenses/Apache-2.0",
         "isAccessibleForFree": true,
@@ -125,7 +125,7 @@
             "name": "What are Miru's main features?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Miru monitors multiple Plex, Jellyfin, and Silo servers from a single 79.5 MiB container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review (Wrapped). For libraries, requests, and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, media details deep-links and provenance, and personal request follow-through), manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails. For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE S256) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli /api/v2 compatibility, Tautulli and Tracearr history importers, a versioned OpenAPI 3.1 REST and SSE API, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads."
+              "text": "Miru monitors multiple Plex, Jellyfin, and Silo servers from a single 83.9 MiB container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review (Wrapped). For libraries, requests, and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, media details deep-links and provenance, and personal request follow-through), manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails. For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE S256) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli /api/v2 compatibility, Tautulli and Tracearr history importers, a versioned OpenAPI 3.1 REST and SSE API, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads."
             }
           },
           {
@@ -218,7 +218,7 @@
 
       <div class="hero-body">
         <h1 class="app-name">miru</h1>
-        <p class="lede">Monitor Plex, Jellyfin, and Silo servers from one 79.5 MiB Distroless container — with sub-second live stream SSE, searchable playback history, automated stream guardrails, library analytics, and drop-in Tautulli API compatibility.</p>
+        <p class="lede">Monitor Plex, Jellyfin, and Silo servers from one 83.9 MiB Distroless container — with sub-second live stream SSE, searchable playback history, automated stream guardrails, library analytics, and drop-in Tautulli API compatibility.</p>
 
         <div class="install">
           <code id="install-cmd" tabindex="0">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:latest</code>
@@ -402,7 +402,7 @@
           <details class="feat-card" id="feat-operations">
             <summary class="feat-head">
               <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></span><span>Backups, databases &amp; operations</span></h3>
-              <span class="feat-summary">Run zero-downtime SQLite or encrypted S3 backups in a 79.5 MiB Distroless image.</span>
+              <span class="feat-summary">Run zero-downtime SQLite or encrypted S3 backups in an 83.9 MiB Distroless image.</span>
               <span class="feat-chips" aria-hidden="true"><span>SQLite hot backup</span><span>Encrypted S3/R2/B2</span><span>PostgreSQL &amp; Helm</span></span>
               <span class="feat-chevron" aria-hidden="true"></span>
             </summary>
@@ -411,7 +411,7 @@
                 <li><strong>Zero-downtime SQLite hot backups:</strong> Run manual or scheduled <code>VACUUM INTO</code> hot snapshots verified with <code>PRAGMA quick_check</code>, SHA-256 checksums, and safe retention pruning. See the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</li>
                 <li><strong>Encrypted off-site S3 backups:</strong> Mirror or upload SQLite archives to AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, or SeaweedFS with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI.</li>
                 <li><strong>SQLite or PostgreSQL 17 persistence:</strong> Start with zero-dependency SQLite or switch to PostgreSQL (<code>DB_ENGINE=postgres</code>) with advisory-lock leader election for zero-downtime Kubernetes rolling updates.</li>
-                <li><strong>Rust artwork cache, Distroless &amp; GitOps:</strong> Token-free artwork proxy with local Rust WebP/JPEG downscaling and L1 memory + L2 disk LRU caching in a 79.5 MiB shell-less Distroless image with declarative env vars and an official OCI Helm chart.</li>
+                <li><strong>Rust artwork cache, Distroless &amp; GitOps:</strong> Token-free artwork proxy with local Rust WebP/JPEG downscaling and L1 memory + L2 disk LRU caching in an 83.9 MiB shell-less Distroless image with declarative env vars and an official OCI Helm chart.</li>
               </ul>
             </div>
           </details>
@@ -505,7 +505,7 @@
               </tr>
               <tr>
                 <th scope="row">SQLite single-container &amp; PostgreSQL</th>
-                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Both · 79.5 MiB</span></span></td>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Both · 83.9 MiB</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">SQLite only</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">TimescaleDB + Redis</span></span></td>
               </tr>
@@ -590,7 +590,7 @@
           <article class="stat">
             <span class="stat-value">2.1×–4.4×</span>
             <h3>Lowest stack RAM at 100k plays</h3>
-            <p class="stat-note">Idle working set stays at 226.8 MiB on SQLite (408.3 MiB full stack with PostgreSQL 17) in a single 79.5 MiB Distroless image — with 2.5×–8.8× faster cold LCP (132 ms) than Tracearr (328 ms) and Tautulli (1.17 s).</p>
+            <p class="stat-note">Idle working set stays at 226.8 MiB on SQLite (408.3 MiB full stack with PostgreSQL 17) in a single 83.9 MiB Distroless image — with 2.5×–8.8× faster cold LCP (96 ms at 10k, 132 ms at 100k) than Tracearr (328 ms) and Tautulli (1.17 s).</p>
             <div class="bench-bars" role="group" aria-label="100k-play idle full-stack RAM comparison: Miru SQLite 226.8 MiB, Tautulli 470.0 MiB, Tracearr stack 1,007.9 MiB">
               <div class="bench-row">
                 <div class="bench-meta"><span>Miru (SQLite)</span><strong>226.8 MiB</strong></div>
@@ -608,7 +608,7 @@
           </article>
         </div>
 
-        <p class="bench-note">Trade-offs: at 10k plays Tautulli uses less RAM (109 MiB vs. Miru's 206 MiB SQLite / 274 MiB PG stack), though at 100k plays Tautulli climbs to 470 MiB and its cold LCP slows to 1.17 s. Miru's intentional 500 ms live-event debounce updates the UI in ~0.52 s (18× faster than Tautulli's 9.5 s poll), while Tracearr's undebounced Socket.io pushes start/stop in 43–64 ms (pause in 2.04 s) with lower 30 s live wire traffic (1.3 KiB vs. 7.4 KiB SSE). Uncached 30d overview stats (270 ms PG / 397 ms SQLite at 100k) remain Miru's heaviest cold query due to per-day hover media lists; above ~200k plays PostgreSQL is recommended (1.36 s cold start, 2.8 min 1M import, 3.7 ms uncached all-time stats). See all 10k, 100k, and 1M SQLite, PostgreSQL, uncached vs. warm, import (0.94 s at 10k / 13.8 s at 100k), and browser numbers in <a href="https://github.com/hononeko/miru/blob/main/docs/benchmarks.md"><code>docs/benchmarks.md</code></a>.</p>
+        <p class="bench-note">Trade-offs: at 10k plays Tautulli uses less RAM (109 MiB vs. Miru's 212 MiB SQLite / 279 MiB PG stack), though at 100k plays Tautulli climbs to 470 MiB and its cold LCP slows to 1.17 s. Miru's intentional 500 ms live-event debounce updates the UI in ~0.52–0.53 s (18× faster than Tautulli's 9.5 s poll), while Tracearr's undebounced Socket.io pushes start/stop in 43–64 ms (pause in 2.04 s) with lower 30 s live wire traffic (1.3 KiB vs. 7.4 KiB SSE). Uncached 30d overview stats (270 ms PG / 397 ms SQLite at 100k) remain Miru's heaviest cold query due to per-day hover media lists; above ~200k plays PostgreSQL is recommended (1.36 s cold start, 2.8 min 1M import, 3.7 ms uncached all-time stats). See all 10k, 100k, and 1M SQLite, PostgreSQL, uncached vs. warm, import (0.90 s at 10k / 13.8 s at 100k), and browser numbers in <a href="https://github.com/hononeko/miru/blob/main/docs/benchmarks.md"><code>docs/benchmarks.md</code></a>.</p>
       </div>
     </section>
 
@@ -662,7 +662,7 @@ EOF
           <details class="faq-item">
             <summary class="faq-q">What are Miru's main features?</summary>
             <div class="faq-a">
-              <p>Miru monitors multiple <strong>Plex</strong>, <strong>Jellyfin</strong>, and <strong>Silo</strong> servers from a single 79.5 MiB container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review ("Wrapped").</p>
+              <p>Miru monitors multiple <strong>Plex</strong>, <strong>Jellyfin</strong>, and <strong>Silo</strong> servers from a single 83.9 MiB container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review ("Wrapped").</p>
               <p>For libraries, requests, and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, media details deep-links and requester provenance, and personal request follow-through), manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails.</p>
               <p>For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE <code>S256</code>) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli <code>/api/v2</code> compatibility, Tautulli and Tracearr history importers, a versioned <a href="/api/">OpenAPI 3.1 REST and SSE API</a>, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads.</p>
             </div>
