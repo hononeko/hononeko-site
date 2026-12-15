@@ -194,6 +194,87 @@ if (
   }
 }
 
+// Shared sliding-indicator segmented control helper (used by install guide and benchmark scale switcher).
+const createSegTrackController = (track) => {
+  const indicator = track.querySelector("[data-seg-indicator]");
+  const buttons = [...track.querySelectorAll(".seg-btn")];
+  let hasMeasured = false;
+  let last = null;
+
+  const measure = (allowAnimate) => {
+    const activeBtn = buttons.find((b) => b.getAttribute("aria-pressed") === "true");
+    if (!indicator || !activeBtn || activeBtn.offsetWidth === 0 || activeBtn.offsetHeight === 0) return;
+    const next = {
+      x: activeBtn.offsetLeft,
+      y: activeBtn.offsetTop,
+      w: activeBtn.offsetWidth,
+      h: activeBtn.offsetHeight,
+    };
+    if (last && last.x === next.x && last.y === next.y && last.w === next.w && last.h === next.h) return;
+    last = next;
+
+    if (!hasMeasured || !allowAnimate) {
+      indicator.dataset.segAnimate = "false";
+    } else {
+      indicator.dataset.segAnimate = "true";
+    }
+
+    indicator.style.setProperty("--seg-x", `${next.x}px`);
+    indicator.style.setProperty("--seg-y", `${next.y}px`);
+    indicator.style.setProperty("--seg-w", `${next.w}px`);
+    indicator.style.setProperty("--seg-h", `${next.h}px`);
+    track.dataset.segReady = "true";
+
+    if (!hasMeasured || !allowAnimate) {
+      hasMeasured = true;
+      requestAnimationFrame(() => {
+        indicator.dataset.segAnimate = "true";
+      });
+    } else if (track.scrollWidth > track.clientWidth) {
+      const pad = 4;
+      const left = activeBtn.offsetLeft - pad;
+      const right = activeBtn.offsetLeft + activeBtn.offsetWidth + pad;
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+      if (left < track.scrollLeft) {
+        track.scrollTo({ left: Math.max(0, left), behavior });
+      } else if (right > track.scrollLeft + track.clientWidth) {
+        track.scrollTo({ left: right - track.clientWidth, behavior });
+      }
+    }
+  };
+
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => measure(false));
+    ro.observe(track);
+  }
+  window.addEventListener("resize", () => measure(false), { passive: true });
+  document.fonts?.ready?.then(() => measure(false));
+
+  return { track, buttons, measure };
+};
+
+const bindSegKeyboard = (buttons, onSelect) => {
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("keydown", (event) => {
+      const lastIdx = buttons.length - 1;
+      const nextIdx =
+        event.key === "ArrowRight" || event.key === "ArrowDown"
+          ? (i + 1) % buttons.length
+          : event.key === "ArrowLeft" || event.key === "ArrowUp"
+            ? (i - 1 + buttons.length) % buttons.length
+            : event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? lastIdx
+                : -1;
+      if (nextIdx < 0) return;
+      event.preventDefault();
+      onSelect(buttons[nextIdx]);
+      buttons[nextIdx].focus();
+    });
+  }
+};
+
 // Install guide selector: Miru-style segmented controls with sliding indicator & keyboard navigation.
 const installPicker = document.querySelector("[data-install-picker]");
 if (installPicker) {
@@ -201,92 +282,12 @@ if (installPicker) {
   const dbButtons = [...installPicker.querySelectorAll("[data-install-db]")];
   const panels = [...installPicker.querySelectorAll("[data-install-panel]")];
   const summaryEl = installPicker.querySelector("[data-install-summary]");
-  const tracks = [...installPicker.querySelectorAll("[data-seg-track]")];
+  const trackControllers = [...installPicker.querySelectorAll("[data-seg-track]")].map(createSegTrackController);
 
   let activeMedium =
     mediumButtons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.installMedium || "compose";
   let activeDb =
     dbButtons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.installDb || "sqlite";
-
-  const trackControllers = tracks.map((track) => {
-    const indicator = track.querySelector("[data-seg-indicator]");
-    const buttons = [...track.querySelectorAll(".seg-btn")];
-    let hasMeasured = false;
-    let last = null;
-
-    const measure = (allowAnimate) => {
-      const activeBtn = buttons.find((b) => b.getAttribute("aria-pressed") === "true");
-      if (!indicator || !activeBtn || activeBtn.offsetWidth === 0 || activeBtn.offsetHeight === 0) return;
-      const next = {
-        x: activeBtn.offsetLeft,
-        y: activeBtn.offsetTop,
-        w: activeBtn.offsetWidth,
-        h: activeBtn.offsetHeight,
-      };
-      if (last && last.x === next.x && last.y === next.y && last.w === next.w && last.h === next.h) return;
-      last = next;
-
-      if (!hasMeasured || !allowAnimate) {
-        indicator.dataset.segAnimate = "false";
-      } else {
-        indicator.dataset.segAnimate = "true";
-      }
-
-      indicator.style.setProperty("--seg-x", `${next.x}px`);
-      indicator.style.setProperty("--seg-y", `${next.y}px`);
-      indicator.style.setProperty("--seg-w", `${next.w}px`);
-      indicator.style.setProperty("--seg-h", `${next.h}px`);
-      track.dataset.segReady = "true";
-
-      if (!hasMeasured || !allowAnimate) {
-        hasMeasured = true;
-        requestAnimationFrame(() => {
-          indicator.dataset.segAnimate = "true";
-        });
-      } else if (track.scrollWidth > track.clientWidth) {
-        const pad = 4;
-        const left = activeBtn.offsetLeft - pad;
-        const right = activeBtn.offsetLeft + activeBtn.offsetWidth + pad;
-        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-        if (left < track.scrollLeft) {
-          track.scrollTo({ left: Math.max(0, left), behavior });
-        } else if (right > track.scrollLeft + track.clientWidth) {
-          track.scrollTo({ left: right - track.clientWidth, behavior });
-        }
-      }
-    };
-
-    if ("ResizeObserver" in window) {
-      const ro = new ResizeObserver(() => measure(false));
-      ro.observe(track);
-    }
-    window.addEventListener("resize", () => measure(false), { passive: true });
-    document.fonts?.ready?.then(() => measure(false));
-
-    return { track, buttons, measure };
-  });
-
-  const bindGroupKeyboard = (buttons, onSelect) => {
-    for (let i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener("keydown", (event) => {
-        const lastIdx = buttons.length - 1;
-        const nextIdx =
-          event.key === "ArrowRight" || event.key === "ArrowDown"
-            ? (i + 1) % buttons.length
-            : event.key === "ArrowLeft" || event.key === "ArrowUp"
-              ? (i - 1 + buttons.length) % buttons.length
-              : event.key === "Home"
-                ? 0
-                : event.key === "End"
-                  ? lastIdx
-                  : -1;
-        if (nextIdx < 0) return;
-        event.preventDefault();
-        onSelect(buttons[nextIdx]);
-        buttons[nextIdx].focus();
-      });
-    }
-  };
 
   const renderInstallChoice = (animate = true) => {
     const key = `${activeMedium}:${activeDb}`;
@@ -316,10 +317,51 @@ if (installPicker) {
 
   for (const btn of mediumButtons) btn.addEventListener("click", () => selectMedium(btn));
   for (const btn of dbButtons) btn.addEventListener("click", () => selectDb(btn));
-  bindGroupKeyboard(mediumButtons, selectMedium);
-  bindGroupKeyboard(dbButtons, selectDb);
+  bindSegKeyboard(mediumButtons, selectMedium);
+  bindSegKeyboard(dbButtons, selectDb);
 
   renderInstallChoice(false);
+}
+
+// Benchmark scale switcher: switches 100k / 10k / 1M telemetry ledgers and updates build provenance.
+const benchPicker = document.querySelector("[data-bench-picker]");
+if (benchPicker) {
+  const scaleButtons = [...benchPicker.querySelectorAll("[data-bench-scale]")];
+  const panels = [...benchPicker.querySelectorAll("[data-bench-panel]")];
+  const provenanceEl = benchPicker.querySelector("[data-bench-provenance]");
+  const trackControllers = [...benchPicker.querySelectorAll("[data-seg-track]")].map(createSegTrackController);
+
+  let activeScale =
+    scaleButtons.find((b) => b.getAttribute("aria-pressed") === "true")?.dataset.benchScale || "100k";
+
+  const scaleNames = { "100k": "100,000", "10k": "10,000", "1m": "1 million" };
+
+  const renderBenchScale = (animate = true, shouldAnnounce = false) => {
+    let activePanel = null;
+    for (const panel of panels) {
+      const match = panel.dataset.benchPanel === activeScale;
+      panel.hidden = !match;
+      if (match) activePanel = panel;
+    }
+    if (provenanceEl && activePanel?.dataset.benchProvenance) {
+      provenanceEl.textContent = activePanel.dataset.benchProvenance;
+    }
+    for (const ctrl of trackControllers) ctrl.measure(animate);
+    if (shouldAnnounce) {
+      announce(`Showing ${scaleNames[activeScale] || activeScale} play benchmark results`);
+    }
+  };
+
+  const selectScale = (btn) => {
+    activeScale = btn.dataset.benchScale || "100k";
+    for (const b of scaleButtons) b.setAttribute("aria-pressed", String(b === btn));
+    renderBenchScale(true, true);
+  };
+
+  for (const btn of scaleButtons) btn.addEventListener("click", () => selectScale(btn));
+  bindSegKeyboard(scaleButtons, selectScale);
+
+  renderBenchScale(false, false);
 }
 
 // Open a collapsible <details> section automatically when linked directly via URL hash.
