@@ -319,6 +319,22 @@ describe("discovery", () => {
     }
   });
 
+  test("miru.hononeko.app benchmarks expose 100k, 10k, and 1M ledgers with SQLite + PG 17 columns and trade-offs", () => {
+    const html = readFileSync("public/miru/index.html", "utf8");
+    expect(html).toContain("data-bench-picker");
+    expect(html).toContain('data-bench-scale="100k" aria-pressed="true"');
+    for (const scale of ["100k", "10k", "1m"]) {
+      expect(html, scale).toContain(`data-bench-scale="${scale}"`);
+      expect(html, scale).toContain(`aria-controls="bench-panel-${scale}"`);
+      expect(html, scale).toContain(`id="bench-panel-${scale}" data-bench-panel="${scale}"`);
+    }
+    const sqliteCols = [...html.matchAll(/class="bench-col-sqlite"/g)].length;
+    const pgCols = [...html.matchAll(/class="bench-col-pg"/g)].length;
+    expect(sqliteCols).toBeGreaterThanOrEqual(20);
+    expect(pgCols).toBe(sqliteCols);
+    expect(html).toContain('class="bench-caveats"');
+  });
+
   test("miru.hononeko.app/guide/ includes AI agent prompt, all 6 install panels, and collapsible importers", () => {
     const html = readFileSync("public/miru/guide/index.html", "utf8");
     expect(html).toContain('href="/prompt.md"');
