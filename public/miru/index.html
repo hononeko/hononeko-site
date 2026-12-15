@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=18">
+  <link rel="stylesheet" href="/_shared/theme.css?v=19">
   <script src="/_shared/site.js?v=11" defer></script>
   <script type="application/ld+json">
   {
@@ -625,7 +625,7 @@
           </article>
           <article class="card">
             <h3>CSP, encrypted secrets &amp; SSRF defense</h3>
-            <p>Global security headers with startup SHA-256 CSP script hashes, record-bound AES-256-GCM encrypted media-server tokens, Seerr API keys, S3 backup credentials, and webhook secrets (plus optional client-side <code>MIRUENC1</code> backup encryption), DNS-pinned HTTPS avatar and webhook fetches, redirect-blocked origin-pinned Seerr and Tracearr clients, XXE-disabled XML parsers, and read-only Tautulli SQLite imports (chunked up to 1 GiB).</p>
+            <p>SHA-256 CSP headers, record-bound AES-256-GCM secrets (server tokens, Seerr keys, S3 credentials, webhooks) plus client-side <code>MIRUENC1</code> backups, DNS-pinned avatar and webhook fetches, origin-pinned Seerr and Tracearr clients, XXE-disabled XML, and read-only Tautulli imports.</p>
           </article>
           <article class="card">
             <h3>Distroless &amp; supply-chain gates</h3>

@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=16">
-  <script src="/_shared/site.js?v=9" defer></script>
+  <link rel="stylesheet" href="/_shared/theme.css?v=19">
+  <script src="/_shared/site.js?v=11" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -108,7 +108,7 @@
       <div class="hero-docs-row">
         <div class="hero-body">
           <h1 class="app-name">miru <span class="app-sub">REST API</span></h1>
-          <p class="lede">OpenAPI 3.1 reference and integration guide focused on Miru's external API client edge: 51 endpoints covering capability discovery, live streams and SSE, external ID lookups, ranked stats, playback history, libraries and bundles, opt-in Seerr request analytics, and <code>/tautulli/{serverRef}/api/v2</code> compatibility (full 142-endpoint admin/UI contract in <code>openapi.yaml</code>).</p>
+          <p class="lede">OpenAPI 3.1 reference and integration guide for Miru's external API clients: 51 endpoints across live streams &amp; SSE, external ID lookups, ranked stats, history, libraries &amp; bundles, Seerr analytics, and opt-in <code>/tautulli/{serverRef}/api/v2</code>.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/hononeko/miru/blob/main/miru-api/src/main/resources/openapi/openapi.yaml">OpenAPI 3.1 YAML</a>
@@ -166,7 +166,7 @@
               <li><code>Authorization: Bearer miru_…</code> <span>Bearer token API key header</span></li>
               <li><code>miru_session</code> <span>HttpOnly, SameSite=Lax session cookie</span></li>
             </ol>
-            <p class="api-note">Verify an API key's identity and role with <code>GET /api/v1/auth/me</code> and probe enabled features with <code>GET /api/v1/system/capabilities</code>. Missing credentials return <code>401</code>; insufficient role or library scope returns <code>403</code>; disabled auth capabilities or opt-in features return <code>409</code>.</p>
+            <p class="api-note">Verify a key with <code>GET /api/v1/auth/me</code> and probe opt-in features via <code>GET /api/v1/system/capabilities</code>. Status codes: <code>401</code> auth, <code>403</code> role/scope, <code>409</code> disabled capability.</p>
           </div>
           <div class="api-guide-code">
             <div class="code-bar">
@@ -455,7 +455,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
 
           <div class="api-toolbar" role="search" aria-label="Filter API client endpoints">
             <label class="sr-only" for="api-search">Filter client endpoints by path, summary, or parameter</label>
-            <input id="api-search" class="api-search" type="search" placeholder="Filter 51 client endpoints by path, summary, or parameter…" autocomplete="off" spellcheck="false">
+            <input id="api-search" class="api-search" type="search" placeholder="Filter 51 endpoints by path or param…" autocomplete="off" spellcheck="false">
             <div class="api-pills" role="group" aria-label="Filter by HTTP method">
               <button type="button" class="api-pill" data-filter-method="ALL" aria-pressed="true">ALL</button>
               <button type="button" class="api-pill" data-filter-method="GET" aria-pressed="false">GET</button>
@@ -2510,7 +2510,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
             </div>
             <div class="conv-item">
               <dt>Admin &amp; web-UI domains in <code>openapi.yaml</code></dt>
-              <dd>Auth &amp; OIDC login flows, self-service profile and preferences, Plex PIN OAuth and Jellyfin Quick Connect onboarding wizards, server library exclusions, accounts &amp; API keys, Library Bundle CRUD, stream guardrails, outbound webhooks, Seerr integration settings, scheduled jobs, SQLite &amp; S3 database backups, and Tautulli/Tracearr history importers.</dd>
+              <dd>Auth &amp; OIDC flows, profile settings, Plex OAuth &amp; Jellyfin Quick Connect wizards, accounts &amp; API keys, Library Bundle CRUD, guardrails, webhooks, Seerr settings, scheduled jobs, SQLite/S3 backups, and history importers.</dd>
             </div>
           </dl>
         </section>
@@ -2574,7 +2574,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                 <tr><td><span class="status-code s-4xx">401</span></td><td><code>https://miru.hononeko.app/errors/unauthorized</code></td><td>Missing, expired, or invalid credentials.</td></tr>
                 <tr><td><span class="status-code s-4xx">403</span></td><td><code>https://miru.hononeko.app/errors/forbidden</code></td><td>Caller lacks <code>ADMIN</code> role or access to the requested user or library section.</td></tr>
                 <tr><td><span class="status-code s-4xx">404</span></td><td><code>https://miru.hononeko.app/errors/not-found</code></td><td>Resource does not exist or is hidden by RBAC scope.</td></tr>
-                <tr><td><span class="status-code s-4xx">409</span></td><td><code>https://miru.hononeko.app/errors/conflict</code></td><td>State conflict, duplicate name, disabled auth capability, or job already running.</td></tr>
+                <tr><td><span class="status-code s-4xx">409</span></td><td><code>https://miru.hononeko.app/errors/conflict</code></td><td>State conflict, duplicate name, disabled auth capability or opt-in feature, or job already running.</td></tr>
                 <tr><td><span class="status-code s-4xx">413</span></td><td><code>https://miru.hononeko.app/errors/payload-too-large</code></td><td>Request body or upload exceeds the endpoint size cap.</td></tr>
                 <tr><td><span class="status-code s-4xx">429</span></td><td><code>https://miru.hononeko.app/errors/too-many-requests</code></td><td>Rate limit exceeded (<code>Retry-After</code> header set).</td></tr>
                 <tr><td><span class="status-code s-5xx">500</span></td><td><code>https://miru.hononeko.app/errors/persistence</code></td><td>Database failure (logged server-side without exposing internals).</td></tr>
