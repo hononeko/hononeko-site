@@ -305,6 +305,9 @@ describe("discovery", () => {
       "Plex, Jellyfin, and Silo",
       "Library Bundles",
       "Stale Media",
+      "ENABLE_SEERR_INTEGRATION=true",
+      "Zombie Requests",
+      "Request-to-Play Funnel",
       "guardrails",
       "Tautulli",
       "Tracearr",
@@ -336,7 +339,7 @@ describe("discovery", () => {
   test("miru.hononeko.app/api/ surfaces the Integration Guide, recipes, cheat sheet, and accurate endpoint count", () => {
     const html = readFileSync("public/miru/api/index.html", "utf8");
     const endpointCount = [...html.matchAll(/<details class="api-ep"/g)].length;
-    expect(endpointCount).toBe(106);
+    expect(endpointCount).toBe(142);
     expect(html).toContain(`Showing <strong>${endpointCount}</strong> of ${endpointCount} endpoints`);
     expect(html).toContain('id="integrating"');
     expect(html).toContain('data-rail-sec="integrating"');
@@ -345,10 +348,18 @@ describe("discovery", () => {
       expect(html, id).toContain(`<details class="faq-item" id="${id}">`);
     }
     for (const path of [
+      "/api/v1/system/capabilities",
       "/api/v1/media/resolve",
       "/api/v1/media/{ratingKey}/children",
       "/api/v1/media/{ratingKey}/stats",
       "/api/v1/stats/top",
+      "/api/v1/libraries/zombie-requests",
+      "/api/v1/stats/request-funnel",
+      "/api/v1/stats/request-funnel/requesters",
+      "/api/v1/stats/request-funnel/me",
+      "/api/v1/admin/integrations/seerr",
+      "/api/v1/admin/backups",
+      "/api/v1/admin/library-bundles",
     ]) {
       expect(html, path).toContain(`<code class="ep-path">${path}</code>`);
     }

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>miru API · REST &amp; SSE Reference</title>
-  <meta name="description" content="OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference and integration guide for miru: authentication, recipes, RFC 7807 errors, and all 106 endpoints.">
+  <meta name="description" content="OpenAPI 3.1 REST and Server-Sent Events (SSE) API reference and integration guide for miru: authentication, recipes, RFC 7807 errors, and all 142 endpoints.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru API · REST &amp; SSE Reference">
-  <meta property="og:description" content="OpenAPI 3.1 REST and SSE reference and integration guide for miru: authentication, integration recipes, RFC 7807 errors, live stream events, and all 106 endpoints.">
+  <meta property="og:description" content="OpenAPI 3.1 REST and SSE reference and integration guide for miru: authentication, integration recipes, RFC 7807 errors, live stream events, and all 142 endpoints.">
   <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -32,7 +32,7 @@
         "@type": "TechArticle",
         "@id": "https://miru.hononeko.app/api/#article",
         "headline": "miru REST & SSE API Reference",
-        "description": "OpenAPI 3.1 REST and Server-Sent Events API reference and integration guide for miru, covering authentication, recipes, RFC 7807 Problem Details, and all 106 endpoints.",
+        "description": "OpenAPI 3.1 REST and Server-Sent Events API reference and integration guide for miru, covering authentication, recipes, RFC 7807 Problem Details, and all 142 endpoints.",
         "url": "https://miru.hononeko.app/api/",
         "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
         "isPartOf": {
@@ -108,7 +108,7 @@
       <div class="hero-docs-row">
         <div class="hero-body">
           <h1 class="app-name">miru <span class="app-sub">REST API</span></h1>
-          <p class="lede">OpenAPI 3.1 reference and integration guide for Miru: 106 endpoints covering live streams and SSE, external ID lookups, ranked stats, playback history, libraries, webhooks, and admin workflows, plus opt-in <code>/tautulli/{serverRef}/api/v2</code> compatibility.</p>
+          <p class="lede">OpenAPI 3.1 reference and integration guide for Miru: 142 endpoints covering live streams and SSE, external ID lookups, ranked stats, playback history, library bundles, Seerr request analytics, SQLite/S3 backups, webhooks, and admin workflows, plus opt-in <code>/tautulli/{serverRef}/api/v2</code> compatibility.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/hononeko/miru/blob/main/miru-api/src/main/resources/openapi/openapi.yaml">OpenAPI 3.1 YAML</a>
@@ -131,7 +131,7 @@
               <ul>
                 <li><a href="#authentication" class="is-active" data-rail-sec="authentication"><span>Authentication &amp; RBAC</span><span class="api-ct">3</span></a></li>
                 <li><a href="#integrating" data-rail-sec="integrating"><span>Integration Guide</span><span class="api-ct">5</span></a></li>
-                <li><a href="#endpoints" data-rail-sec="endpoints"><span>Endpoint Directory</span><span class="api-ct">106</span></a></li>
+                <li><a href="#endpoints" data-rail-sec="endpoints"><span>Endpoint Directory</span><span class="api-ct">142</span></a></li>
                 <li><a href="#conventions" data-rail-sec="conventions"><span>Conventions &amp; Limits</span></a></li>
                 <li><a href="#errors" data-rail-sec="errors"><span>RFC 7807 Errors</span><span class="api-ct">12</span></a></li>
                 <li><a href="#sse" data-rail-sec="sse"><span>SSE Live Events</span><span class="api-ct">6</span></a></li>
@@ -140,19 +140,22 @@
             <div class="rail-group">
               <h2 class="rail-heading">Domains</h2>
               <ul>
-          <li><a href="#sec-system" data-rail-sec="sec-system"><span>System &amp; Observability</span><span class="api-ct">5</span></a></li>
+          <li><a href="#sec-system" data-rail-sec="sec-system"><span>System &amp; Observability</span><span class="api-ct">6</span></a></li>
           <li><a href="#sec-auth" data-rail-sec="sec-auth"><span>Auth, OIDC &amp; Profile</span><span class="api-ct">14</span></a></li>
           <li><a href="#sec-streams" data-rail-sec="sec-streams"><span>Live Streams &amp; SSE</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-users" data-rail-sec="sec-users"><span>Users</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-history" data-rail-sec="sec-history"><span>Playback History</span><span class="api-ct">3</span></a></li>
-          <li><a href="#sec-stats" data-rail-sec="sec-stats"><span>Stats, Wrapped &amp; Highlights</span><span class="api-ct">8</span></a></li>
-          <li><a href="#sec-libraries" data-rail-sec="sec-libraries"><span>Libraries</span><span class="api-ct">10</span></a></li>
+          <li><a href="#sec-stats" data-rail-sec="sec-stats"><span>Stats, Wrapped &amp; Highlights</span><span class="api-ct">11</span></a></li>
+          <li><a href="#sec-libraries" data-rail-sec="sec-libraries"><span>Libraries &amp; Bundles</span><span class="api-ct">15</span></a></li>
           <li><a href="#sec-media-artwork" data-rail-sec="sec-media-artwork"><span>Media &amp; Artwork Proxy</span><span class="api-ct">7</span></a></li>
-          <li><a href="#sec-servers" data-rail-sec="sec-servers"><span>Servers &amp; Onboarding</span><span class="api-ct">12</span></a></li>
+          <li><a href="#sec-servers" data-rail-sec="sec-servers"><span>Servers &amp; Onboarding</span><span class="api-ct">19</span></a></li>
           <li><a href="#sec-admin-accounts" data-rail-sec="sec-admin-accounts"><span>Admin: Accounts &amp; API Keys</span><span class="api-ct">14</span></a></li>
+          <li><a href="#sec-admin-library-bundles" data-rail-sec="sec-admin-library-bundles"><span>Admin: Library Bundles</span><span class="api-ct">5</span></a></li>
           <li><a href="#sec-admin-guardrails" data-rail-sec="sec-admin-guardrails"><span>Admin: Stream Guardrails</span><span class="api-ct">3</span></a></li>
           <li><a href="#sec-admin-webhooks" data-rail-sec="sec-admin-webhooks"><span>Admin: Outbound Webhooks</span><span class="api-ct">7</span></a></li>
+          <li><a href="#sec-admin-integrations" data-rail-sec="sec-admin-integrations"><span>Admin: Integrations (Seerr)</span><span class="api-ct">4</span></a></li>
           <li><a href="#sec-admin-jobs" data-rail-sec="sec-admin-jobs"><span>Admin: Scheduled Jobs</span><span class="api-ct">4</span></a></li>
+          <li><a href="#sec-admin-backups" data-rail-sec="sec-admin-backups"><span>Admin: Database Backups</span><span class="api-ct">11</span></a></li>
           <li><a href="#sec-admin-imports" data-rail-sec="sec-admin-imports"><span>Admin: History Importers</span><span class="api-ct">11</span></a></li>
           <li><a href="#sec-tautulli-v2" data-rail-sec="sec-tautulli-v2"><span>Tautulli Compat (v2)</span><span class="api-ct">2</span></a></li>
               </ul>
@@ -171,7 +174,7 @@
               <li><code>Authorization: Bearer miru_…</code> <span>Bearer token API key header</span></li>
               <li><code>miru_session</code> <span>HttpOnly, SameSite=Lax session cookie</span></li>
             </ol>
-            <p class="api-note">Missing credentials return <code>401</code>; insufficient role or library scope returns <code>403</code>; disabled auth capabilities return <code>409</code>. Every running instance serves its contract at <code>GET /api/v1/openapi.yaml</code>.</p>
+            <p class="api-note">Missing credentials return <code>401</code>; insufficient role or library scope returns <code>403</code>; disabled auth capabilities or opt-in features (such as Seerr integration) return <code>409</code>. Every running instance serves its contract at <code>GET /api/v1/openapi.yaml</code>.</p>
           </div>
           <div class="api-guide-code">
             <div class="code-bar">
@@ -205,7 +208,7 @@
             </div>
             <div class="conv-item">
               <dt>Feature capability flags</dt>
-              <dd>Check <code>capabilities</code> on <code>GET /api/v1/servers</code> instead of branching on <code>serverType</code> so your integration works with future media servers.</dd>
+              <dd>Check <code>GET /api/v1/system/capabilities</code> for opt-in instance features (such as <code>seerrIntegration</code> and <code>tautulliCompat</code>) and per-server <code>capabilities</code> on <code>GET /api/v1/servers</code> instead of branching on <code>serverType</code>.</dd>
             </div>
             <div class="conv-item">
               <dt>External ID lookups</dt>
@@ -426,12 +429,12 @@ export function verifyMiruSignature(rawBody, header, secret) {
         <section id="endpoints" class="api-explorer" data-api-explorer>
           <div class="api-section-top">
             <h2>Endpoint Directory</h2>
-            <p class="api-count" id="api-count" aria-live="polite">Showing <strong>106</strong> of 106 endpoints</p>
+            <p class="api-count" id="api-count" aria-live="polite">Showing <strong>142</strong> of 142 endpoints</p>
           </div>
 
           <div class="api-toolbar" role="search" aria-label="Filter API endpoints">
             <label class="sr-only" for="api-search">Filter endpoints by path, summary, or parameter</label>
-            <input id="api-search" class="api-search" type="search" placeholder="Filter 106 endpoints by path, summary, or parameter…" autocomplete="off" spellcheck="false">
+            <input id="api-search" class="api-search" type="search" placeholder="Filter 142 endpoints by path, summary, or parameter…" autocomplete="off" spellcheck="false">
             <div class="api-pills" role="group" aria-label="Filter by HTTP method">
               <button type="button" class="api-pill" data-filter-method="ALL" aria-pressed="true">ALL</button>
               <button type="button" class="api-pill" data-filter-method="GET" aria-pressed="false">GET</button>
@@ -458,9 +461,9 @@ export function verifyMiruSignature(rawBody, header, secret) {
         <section class="api-group" id="sec-system" data-api-group>
           <div class="api-group-head">
             <h3>System &amp; Observability</h3>
-            <span class="api-group-ct" data-group-count>5</span>
+            <span class="api-group-ct" data-group-count>6</span>
           </div>
-          <p class="api-group-desc">Liveness and readiness probes, OpenAPI 3.1 contract, opt-in Prometheus metrics, and release update status.</p>
+          <p class="api-group-desc">Liveness and readiness probes, OpenAPI 3.1 contract, opt-in feature capability discovery, Prometheus metrics, and release update status.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="GET" data-auth="public" data-leader="0" data-search="get /healthz liveness probe system &amp; observability public ">
               <summary class="ep-head">
@@ -613,6 +616,37 @@ export function verifyMiruSignature(rawBody, header, secret) {
                 </div>
               </div>
             </details>
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/system/capabilities discover enabled optional features and integrations system &amp; observability auth">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/system/capabilities</code>
+                <span class="ep-sum">Discover enabled optional features and integrations</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-auth">Auth</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>SystemCapabilitiesResponse</code><span class="resp-desc">Enabled optional feature flags</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-109">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-109" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/system/capabilities&quot;</pre>
+                </div>
+              </div>
+            </details>
           </div>
         </section>
 
@@ -721,11 +755,11 @@ export function verifyMiruSignature(rawBody, header, secret) {
                 </div>
               </div>
             </details>
-            <details class="api-ep" data-method="GET" data-auth="public" data-leader="0" data-search="get /api/v1/auth/oidc/logout invalidate miru session and redirect to oidc rp-initiated logout endpoint if configured auth, oidc &amp; profile public ">
+            <details class="api-ep" data-method="POST" data-auth="public" data-leader="0" data-search="post /api/v1/auth/oidc/logout invalidate miru session and return oidc rp-initiated logout url if configured auth, oidc &amp; profile public">
               <summary class="ep-head">
-                <span class="method m-get">GET</span>
+                <span class="method m-post">POST</span>
                 <code class="ep-path">/api/v1/auth/oidc/logout</code>
-                <span class="ep-sum">Invalidate Miru session and redirect to OIDC RP-Initiated Logout endpoint if configured</span>
+                <span class="ep-sum">Invalidate Miru session and return OIDC RP-Initiated Logout URL if configured</span>
                 <span class="ep-badges">
                   <span class="auth-badge auth-public">Public</span>
                 </span>
@@ -737,7 +771,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="ep-block">
                   <h4>Responses</h4>
                   <ul class="resp-list">
-                    <li><span class="status-code s-3xx">302</span> <code>No content</code><span class="resp-desc">Redirect to OIDC end_session_endpoint or /login with private browser cache cleared</span></li>
+                    <li><span class="status-code s-2xx">200</span> <code>OidcLogoutResponse</code><span class="resp-desc">Session revoked, cookies cleared, and optional IdP end_session_endpoint URL returned</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Blocked by CSRF protection</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">OIDC authentication is not enabled</span></li>
                   </ul>
                 </div>
                 </div>
@@ -746,7 +780,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                     <span>cURL</span>
                     <button class="copy copy-sm" type="button" data-copy="#curl-ep-8">Copy</button>
                   </div>
-                  <pre class="term term-sm" id="curl-ep-8" tabindex="0">curl -fsS \
+                  <pre class="term term-sm" id="curl-ep-8" tabindex="0">curl -fsS -X POST \
   &quot;http://localhost:8080/api/v1/auth/oidc/logout&quot;</pre>
                 </div>
               </div>
@@ -1522,9 +1556,9 @@ export function verifyMiruSignature(rawBody, header, secret) {
         <section class="api-group" id="sec-stats" data-api-group>
           <div class="api-group-head">
             <h3>Stats, Wrapped &amp; Highlights</h3>
-            <span class="api-group-ct" data-group-count>8</span>
+            <span class="api-group-ct" data-group-count>11</span>
           </div>
-          <p class="api-group-desc">Overview KPIs, paginated top lists (<code>/stats/top</code>), local-time activity heatmaps, client and codec breakdowns, transcode causes, daily Timely Personal Highlights, and annual Wrapped.</p>
+          <p class="api-group-desc">Overview charts, hourly viewing heatmaps, ranked top lists, transcode causes, seasonal Year in Review, personal highlights, and opt-in Seerr Request-to-Play funnel analytics.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/stats/overview retrieve overview playback statistics across accessible users stats, wrapped &amp; highlights auth  serverid range metric tz">
               <summary class="ep-head">
@@ -1542,7 +1576,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">1d | 7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>tz</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">1d | 7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>tz</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>granularity</code></td><td>query</td><td class="mono-cell">auto | day | week | month</td><td><code>auto</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1815,7 +1849,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">1d | 7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>tz</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">1d | 7d | 30d | 90d | 365d | all</td><td><code>30d</code></td></tr><tr><td><code>metric</code></td><td>query</td><td class="mono-cell">plays | duration</td><td><code>plays</code></td></tr><tr><td><code>tz</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>granularity</code></td><td>query</td><td class="mono-cell">auto | day | week | month</td><td><code>auto</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1838,15 +1872,132 @@ export function verifyMiruSignature(rawBody, header, secret) {
                 </div>
               </div>
             </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/stats/request-funnel summarize seerr request-to-play funnel conversion stages and time-to-first-play distribution (admin only) stats, wrapped &amp; highlights admin  range serverid mediatype">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/stats/request-funnel</code>
+                <span class="ep-sum">Summarize Seerr Request-to-Play funnel conversion stages and time-to-first-play distribution (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>range</code></td><td>query</td><td class="mono-cell">30d | 90d | 365d | all</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | tv</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>RequestFunnelResponse</code><span class="resp-desc">Request-to-Play funnel summary and time-to-first-play distribution</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Seerr integration feature flag (`ENABLE_SEERR_INTEGRATION`) is disabled</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-110">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-110" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/stats/request-funnel&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/stats/request-funnel/requesters list per-requester seerr watch rates, time-to-first-play medians, and requested storage footprint (admin only) stats, wrapped &amp; highlights admin  range serverid mediatype sort limit offset">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/stats/request-funnel/requesters</code>
+                <span class="ep-sum">List per-requester Seerr watch rates, time-to-first-play medians, and requested storage footprint (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>range</code></td><td>query</td><td class="mono-cell">30d | 90d | 365d | all</td><td>—</td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | tv</td><td>—</td></tr><tr><td><code>sort</code></td><td>query</td><td class="mono-cell">requests_desc | requests_asc | requester_watch_rate_desc | requester_watch_rate_asc | overall_watch_rate_desc | overall_watch_rate_asc | median_time_asc | median_time_desc | size_desc | size_asc</td><td>—</td></tr><tr><td><code>limit</code></td><td>query</td><td class="mono-cell">integer (1..500)</td><td><code>50</code></td></tr><tr><td><code>offset</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>RequestFunnelRequestersResponse</code><span class="resp-desc">Paginated requester leaderboard for Seerr Request-to-Play funnel analytics</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Seerr integration feature flag (`ENABLE_SEERR_INTEGRATION`) is disabled</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-111">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-111" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/stats/request-funnel/requesters&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/stats/request-funnel/me summarize the authenticated viewer's personal seerr request follow-through and waiting-to-watch list stats, wrapped &amp; highlights auth  range">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/stats/request-funnel/me</code>
+                <span class="ep-sum">Summarize the authenticated viewer's personal Seerr request follow-through and waiting-to-watch list</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-auth">Auth</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>range</code></td><td>query</td><td class="mono-cell">30d | 90d | 365d | all</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>PersonalRequestFunnelResponse</code><span class="resp-desc">Strictly personal Seerr request follow-through summary</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Seerr integration feature flag (`ENABLE_SEERR_INTEGRATION`) is disabled</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-112">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-112" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/stats/request-funnel/me&quot;</pre>
+                </div>
+              </div>
+            </details>
           </div>
         </section>
 
         <section class="api-group" id="sec-libraries" data-api-group>
           <div class="api-group-head">
-            <h3>Libraries</h3>
-            <span class="api-group-ct" data-group-count>10</span>
+            <h3>Libraries &amp; Bundles</h3>
+            <span class="api-group-ct" data-group-count>15</span>
           </div>
-          <p class="api-group-desc">Library sections, growth snapshots, recently added items, storage ROI, stale-storage hygiene reports, and manual sync triggers.</p>
+          <p class="api-group-desc">Library sections, codec and resolution breakdowns, cross-server Library Bundles, recently added feeds, Stale Media &amp; Seerr Zombie Requests cleanup reports, Storage ROI, and manual sync.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/libraries list library sections accessible to the authenticated principal libraries auth  serverid includestats">
               <summary class="ep-head">
@@ -1903,7 +2054,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>limit</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>12</code></td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>limit</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>12</code></td></tr><tr><td><code>bundled</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1942,7 +2093,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>unwatchedDays</code></td><td>query</td><td class="mono-cell">integer (0..36500)</td><td><code>180</code></td></tr>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>unwatchedDays</code></td><td>query</td><td class="mono-cell">integer (0..36500)</td><td><code>180</code></td></tr><tr><td><code>bundled</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -1981,7 +2132,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <div class="api-table-wrap"><table class="api-table">
                     <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
                     <tbody>
-                      <tr><td><code>range</code></td><td>query</td><td class="mono-cell">30d | 90d | 365d | all</td><td><code>90d</code></td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr>
+                      <tr><td><code>range</code></td><td>query</td><td class="mono-cell">30d | 90d | 365d | all</td><td><code>90d</code></td></tr><tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>bundled</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
                     </tbody>
                   </table></div>
                 </div>
@@ -2236,6 +2387,201 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <pre class="term term-sm" id="curl-ep-94" tabindex="0">curl -fsS -X POST \
   -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
   &quot;http://localhost:8080/api/v1/libraries/sync&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/libraries/zombie-requests list seerr-requested items sitting unwatched past a configurable threshold (admin only) libraries &amp; bundles admin  serverid unwatcheddays scope requesterid mediatype sort limit offset">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/libraries/zombie-requests</code>
+                <span class="ep-sum">List Seerr-requested items sitting unwatched past a configurable threshold (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>serverId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>unwatchedDays</code></td><td>query</td><td class="mono-cell">integer (1..3650)</td><td><code>60</code></td></tr><tr><td><code>scope</code></td><td>query</td><td class="mono-cell">anyone | requester</td><td>—</td></tr><tr><td><code>requesterId</code></td><td>query</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>mediaType</code></td><td>query</td><td class="mono-cell">movie | tv</td><td>—</td></tr><tr><td><code>sort</code></td><td>query</td><td class="mono-cell">size_desc | size_asc | age_desc | age_asc</td><td>—</td></tr><tr><td><code>limit</code></td><td>query</td><td class="mono-cell">integer (1..500)</td><td><code>50</code></td></tr><tr><td><code>offset</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>ZombieRequestsResponse</code><span class="resp-desc">Zombie request hygiene report and per-requester breakdown</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Seerr integration feature flag (`ENABLE_SEERR_INTEGRATION`) is disabled</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-113">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-113" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/libraries/zombie-requests&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/libraries/bundles/{id} get deduplicated metadata and member sections for an active library bundle libraries &amp; bundles auth  id">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/libraries/bundles/{id}</code>
+                <span class="ep-sum">Get deduplicated metadata and member sections for an active library bundle</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-auth">Auth</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>LibraryBundleDetailResponse</code><span class="resp-desc">Active library bundle summary and member sections</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Bundle is not accessible to the caller</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Bundle not found or inactive</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-114">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-114" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/libraries/bundles/1&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="auth" data-leader="0" data-search="get /api/v1/libraries/bundles/{id}/recent list deduplicated recently added items across an active library bundle libraries &amp; bundles auth  id limit">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/libraries/bundles/{id}/recent</code>
+                <span class="ep-sum">List deduplicated recently added items across an active library bundle</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-auth">Auth</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>limit</code></td><td>query</td><td class="mono-cell">integer (1..100)</td><td><code>25</code></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BundleRecentListResponse</code><span class="resp-desc">Deduplicated recently added media items in the bundle</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Bundle is not accessible to the caller</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Bundle not found or inactive</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-115">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-115" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/libraries/bundles/1/recent&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/libraries/bundles/{id}/storage-roi get deduplicated storage roi and per-server watch contribution for a library bundle (admin only) libraries &amp; bundles admin  id range">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/libraries/bundles/{id}/storage-roi</code>
+                <span class="ep-sum">Get deduplicated Storage ROI and per-server watch contribution for a library bundle (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>range</code></td><td>query</td><td class="mono-cell">30d | 90d | 365d | all</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BundleStorageRoiResponse</code><span class="resp-desc">Deduplicated Storage ROI and watch contribution by server</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Bundle not found or inactive</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-116">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-116" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/libraries/bundles/1/storage-roi&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/libraries/bundles/{id}/stale get deduplicated stale media report across all member servers of a library bundle (admin only) libraries &amp; bundles admin  id unwatcheddays sort limit offset">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/libraries/bundles/{id}/stale</code>
+                <span class="ep-sum">Get deduplicated stale media report across all member servers of a library bundle (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>unwatchedDays</code></td><td>query</td><td class="mono-cell">integer (0..36500)</td><td><code>180</code></td></tr><tr><td><code>sort</code></td><td>query</td><td class="mono-cell">size_desc | size_asc | age_desc | age_asc</td><td><code>size_desc</code></td></tr><tr><td><code>limit</code></td><td>query</td><td class="mono-cell">integer (1..500)</td><td><code>100</code></td></tr><tr><td><code>offset</code></td><td>query</td><td class="mono-cell">integer (0..)</td><td><code>0</code></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BundleStaleMediaListResponse</code><span class="resp-desc">Deduplicated stale media report with multi-server attribution</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Bundle not found or inactive</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-117">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-117" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/libraries/bundles/1/stale&quot;</pre>
                 </div>
               </div>
             </details>
@@ -2528,9 +2874,9 @@ export function verifyMiruSignature(rawBody, header, secret) {
         <section class="api-group" id="sec-servers" data-api-group>
           <div class="api-group-head">
             <h3>Servers &amp; Onboarding</h3>
-            <span class="api-group-ct" data-group-count>12</span>
+            <span class="api-group-ct" data-group-count>19</span>
           </div>
-          <p class="api-group-desc">Multi-instance media server status, manual connect, settings &amp; slugs, disconnect/delete lifecycle, Plex PIN OAuth, and Jellyfin Quick Connect.</p>
+          <p class="api-group-desc">Multi-instance media server status, pre-save probing, manual connect, excluded library sections, settings &amp; slugs, disconnect/delete lifecycle, Plex PIN OAuth, and Jellyfin Quick Connect.</p>
           <div class="api-ledger">
             <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/plex/oauth/start start a plex pin oauth session servers &amp; onboarding admin leader">
               <summary class="ep-head">
@@ -2999,6 +3345,309 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <pre class="term term-sm" id="curl-ep-67" tabindex="0">curl -fsS -X DELETE \
   -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
   &quot;http://localhost:8080/api/v1/admin/servers/1&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/plex/oauth/libraries probe library sections and fast item counts for a selected plex server before saving servers &amp; onboarding admin leader">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/plex/oauth/libraries</code>
+                <span class="ep-sum">Probe library sections and fast item counts for a selected Plex server before saving</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>pinId</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">integer</td></tr><tr><td><code>machineId</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>connectionUri</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>PlexDiscoveredLibrariesResponse</code><span class="resp-desc">Discovered Plex libraries and any existing saved exclusions</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Validation error or missing MIRU_ENCRYPTION_KEY</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">OAuth session or Plex server not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">OAuth PIN session expired/unauthorized, env-managed server, server cap reached, or slug conflict</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Upstream Plex.tv or Plex server error</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-118">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-118" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;pinId&quot;:1,&quot;machineId&quot;:&quot;&lt;value&gt;&quot;,&quot;connectionUri&quot;:&quot;&lt;value&gt;&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/plex/oauth/libraries&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="DELETE" data-auth="admin" data-leader="1" data-search="delete /api/v1/admin/jellyfin/quick-connect/{attemptid} cancel a pending jellyfin quick connect session and revoke any unconfirmed api key best-effort servers &amp; onboarding admin leader attemptid">
+              <summary class="ep-head">
+                <span class="method m-delete">DELETE</span>
+                <code class="ep-path">/api/v1/admin/jellyfin/quick-connect/{attemptId}</code>
+                <span class="ep-sum">Cancel a pending Jellyfin Quick Connect session and revoke any unconfirmed API key best-effort</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>attemptId</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">Quick Connect session cancelled</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid Quick Connect attempt identifier</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-119">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-119" tabindex="0">curl -fsS -X DELETE \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/jellyfin/quick-connect/attempt-1&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/jellyfin/quick-connect/{attemptid}/libraries re-scan library sections and fast item counts for an approved, unsaved jellyfin quick connect session servers &amp; onboarding admin leader attemptid">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/jellyfin/quick-connect/{attemptId}/libraries</code>
+                <span class="ep-sum">Re-scan library sections and fast item counts for an approved, unsaved Jellyfin Quick Connect session</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>attemptId</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>JellyfinQuickConnectPollResponse</code><span class="resp-desc">Updated Quick Connect LIBRARIES_READY payload with discovered libraries</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid Quick Connect attempt identifier</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Quick Connect attempt not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Quick Connect session expired or not ready for library discovery</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-120">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-120" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/jellyfin/quick-connect/attempt-1/libraries&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/jellyfin/quick-connect/{attemptid}/complete persist encrypted jellyfin credentials and initial library exclusions for an approved quick connect session servers &amp; onboarding admin leader attemptid">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/jellyfin/quick-connect/{attemptId}/complete</code>
+                <span class="ep-sum">Persist encrypted Jellyfin credentials and initial library exclusions for an approved Quick Connect session</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>attemptId</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>excludedSectionKeys</code></td><td class="mono-cell">string[]</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>JellyfinQuickConnectPollResponse</code><span class="resp-desc">Jellyfin server persisted and activated</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid attempt identifier, invalid excluded section key, or missing MIRU_ENCRYPTION_KEY</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Quick Connect attempt not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Quick Connect session expired, not ready, env-managed, cap reached, or slug conflict</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-121">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-121" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;excludedSectionKeys&quot;:[&quot;&lt;value&gt;&quot;]}' \
+  &quot;http://localhost:8080/api/v1/admin/jellyfin/quick-connect/attempt-1/complete&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/servers/probe probe a media server's identity, library sections, and fast item counts before saving (admin only) servers &amp; onboarding admin leader">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/servers/probe</code>
+                <span class="ep-sum">Probe a media server's identity, library sections, and fast item counts before saving (admin only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>serverType</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">plex | jellyfin | silo</td></tr><tr><td><code>baseUrl</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>token</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>slug</code></td><td class="mono-cell">string</td></tr><tr><td><code>name</code></td><td class="mono-cell">string</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>ProbeMediaServerResponse</code><span class="resp-desc">Media server verified and libraries probed</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server type, URL, SSRF-blocked target, token, slug, name, or missing/invalid `MIRU_ENCRYPTION_KEY`</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Active server cap (MIRU_MAX_MEDIA_SERVERS) reached, server is env-managed, or requested slug is already in use</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Rate limit exceeded for admin outbound server probes</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Upstream server rejected the credentials or is unreachable</span></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-122">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-122" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;serverType&quot;:&quot;plex&quot;,&quot;baseUrl&quot;:&quot;https://example.internal&quot;,&quot;token&quot;:&quot;&lt;value&gt;&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/servers/probe&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/admin/servers/{id}/libraries list live and synced library sections for a media server along with monitoring exclusion status (admin only) servers &amp; onboarding admin  id">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/admin/servers/{id}/libraries</code>
+                <span class="ep-sum">List live and synced library sections for a media server along with monitoring exclusion status (admin only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>AdminServerLibrariesResponse</code><span class="resp-desc">Server libraries with monitoring exclusion and live stream counts</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server ID</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media server not found</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-123">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-123" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/servers/1/libraries&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="PUT" data-auth="admin" data-leader="1" data-search="put /api/v1/admin/servers/{id}/excluded-libraries replace excluded library sections for a media server (admin only, applies to both ui-managed and env-managed servers) servers &amp; onboarding admin leader id">
+              <summary class="ep-head">
+                <span class="method m-put">PUT</span>
+                <code class="ep-path">/api/v1/admin/servers/{id}/excluded-libraries</code>
+                <span class="ep-sum">Replace excluded library sections for a media server (admin only, applies to both UI-managed and env-managed servers)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>excludedSectionKeys</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string[]</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>UpdateExcludedLibrariesResponse</code><span class="resp-desc">Updated library exclusion state, discarded active stream count, and re-enabled section keys</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid server ID or excluded section keys</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Media server not found</span></li><li><span class="status-code s-4xx">413</span> <code>No content</code></li><li><span class="status-code s-5xx">503</span> <code>No content</code></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-124">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-124" tabindex="0">curl -fsS -X PUT \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;excludedSectionKeys&quot;:[&quot;&lt;value&gt;&quot;]}' \
+  &quot;http://localhost:8080/api/v1/admin/servers/1/excluded-libraries&quot;</pre>
                 </div>
               </div>
             </details>
@@ -3617,6 +4266,210 @@ export function verifyMiruSignature(rawBody, header, secret) {
           </div>
         </section>
 
+        <section class="api-group" id="sec-admin-library-bundles" data-api-group>
+          <div class="api-group-head">
+            <h3>Admin: Library Bundles</h3>
+            <span class="api-group-ct" data-group-count>5</span>
+          </div>
+          <p class="api-group-desc">Manage cross-server Library Bundles and automatic Canonical Media Graph overlap suggestions.</p>
+          <div class="api-ledger">
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/admin/library-bundles list configured cross-server library bundles (admin only) admin: library bundles admin">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/admin/library-bundles</code>
+                <span class="ep-sum">List configured cross-server library bundles (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>AdminLibraryBundlesResponse</code><span class="resp-desc">Configured library bundles with member statuses</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-125">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-125" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/library-bundles&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/library-bundles create a cross-server library bundle (admin only) admin: library bundles admin leader">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/library-bundles</code>
+                <span class="ep-sum">Create a cross-server library bundle (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>name</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>members</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">LibraryBundleMemberRequest[]</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">201</span> <code>AdminLibraryBundleDto</code><span class="resp-desc">Created library bundle</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Validation error</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Referenced server or library section not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Library already belongs to another bundle or is excluded</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Instance is standing by (follower)</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-126">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-126" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;name&quot;:&quot;&lt;value&gt;&quot;,&quot;members&quot;:[{&quot;serverId&quot;:&quot;plex-main&quot;,&quot;sectionKey&quot;:&quot;1&quot;},{&quot;serverId&quot;:&quot;jf-main&quot;,&quot;sectionKey&quot;:&quot;movies&quot;}]}' \
+  &quot;http://localhost:8080/api/v1/admin/library-bundles&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/admin/library-bundles/suggestions suggest cross-server library bundles based on canonical media graph overlap (admin only) admin: library bundles admin">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/admin/library-bundles/suggestions</code>
+                <span class="ep-sum">Suggest cross-server library bundles based on Canonical Media Graph overlap (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>AdminLibraryBundleSuggestionsResponse</code><span class="resp-desc">Suggested unbundled overlapping library groups</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-127">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-127" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/library-bundles/suggestions&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="PATCH" data-auth="admin" data-leader="1" data-search="patch /api/v1/admin/library-bundles/{id} update a cross-server library bundle (admin only) admin: library bundles admin leader id">
+              <summary class="ep-head">
+                <span class="method m-patch">PATCH</span>
+                <code class="ep-path">/api/v1/admin/library-bundles/{id}</code>
+                <span class="ep-sum">Update a cross-server library bundle (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>name</code></td><td class="mono-cell">string</td></tr><tr><td><code>members</code></td><td class="mono-cell">LibraryBundleMemberRequest[]</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>AdminLibraryBundleDto</code><span class="resp-desc">Updated library bundle</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Validation error</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Bundle, server, or section not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Library already belongs to another bundle or is excluded</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Instance is standing by (follower)</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-128">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-128" tabindex="0">curl -fsS -X PATCH \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;name&quot;:&quot;&lt;value&gt;&quot;,&quot;members&quot;:[{&quot;serverId&quot;:&quot;plex-main&quot;,&quot;sectionKey&quot;:&quot;1&quot;},{&quot;serverId&quot;:&quot;jf-main&quot;,&quot;sectionKey&quot;:&quot;movies&quot;}]}' \
+  &quot;http://localhost:8080/api/v1/admin/library-bundles/1&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="DELETE" data-auth="admin" data-leader="1" data-search="delete /api/v1/admin/library-bundles/{id} delete a cross-server library bundle (admin only) admin: library bundles admin leader id">
+              <summary class="ep-head">
+                <span class="method m-delete">DELETE</span>
+                <code class="ep-path">/api/v1/admin/library-bundles/{id}</code>
+                <span class="ep-sum">Delete a cross-server library bundle (ADMIN only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">Library bundle deleted</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Bundle not found</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Instance is standing by (follower)</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-129">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-129" tabindex="0">curl -fsS -X DELETE \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/library-bundles/1&quot;</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
         <section class="api-group" id="sec-admin-guardrails" data-api-group>
           <div class="api-group-head">
             <h3>Admin: Stream Guardrails</h3>
@@ -4035,6 +4888,171 @@ export function verifyMiruSignature(rawBody, header, secret) {
           </div>
         </section>
 
+        <section class="api-group" id="sec-admin-integrations" data-api-group>
+          <div class="api-group-head">
+            <h3>Admin: Integrations (Seerr)</h3>
+            <span class="api-group-ct" data-group-count>4</span>
+          </div>
+          <p class="api-group-desc">Configure and test opt-in external Seerr (Overseerr / Jellyseerr / Seerr) connections gated by <code>ENABLE_SEERR_INTEGRATION=true</code>.</p>
+          <div class="api-ledger">
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/admin/integrations/seerr get seerr external integration configuration status (admin only, requires enable_seerr_integration=true) admin: integrations (seerr) admin">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/admin/integrations/seerr</code>
+                <span class="ep-sum">Get Seerr external integration configuration status (admin only, requires ENABLE_SEERR_INTEGRATION=true)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>SeerrConfigResponse</code><span class="resp-desc">Non-secret Seerr integration configuration status and cached request count</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Seerr integration feature is disabled (`ENABLE_SEERR_INTEGRATION=false`)</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-130">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-130" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/integrations/seerr&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="PUT" data-auth="admin" data-leader="1" data-search="put /api/v1/admin/integrations/seerr create or update seerr external integration connection settings (admin only, leader only, requires enable_seerr_integration=true) admin: integrations (seerr) admin leader">
+              <summary class="ep-head">
+                <span class="method m-put">PUT</span>
+                <code class="ep-path">/api/v1/admin/integrations/seerr</code>
+                <span class="ep-sum">Create or update Seerr external integration connection settings (admin only, leader only, requires ENABLE_SEERR_INTEGRATION=true)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>baseUrl</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>apiKey</code></td><td class="mono-cell">string</td></tr><tr><td><code>enabled</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>externalUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>showExternalUrlToViewers</code></td><td class="mono-cell">boolean</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>SeerrConfigResponse</code><span class="resp-desc">Updated Seerr integration configuration status</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid base URL, missing API key, or missing MIRU_ENCRYPTION_KEY</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Seerr integration feature is disabled (`ENABLE_SEERR_INTEGRATION=false`)</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-131">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-131" tabindex="0">curl -fsS -X PUT \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;baseUrl&quot;:&quot;https://example.internal&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/integrations/seerr&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="DELETE" data-auth="admin" data-leader="1" data-search="delete /api/v1/admin/integrations/seerr remove seerr external integration configuration and optionally clear cached requests (admin only, leader only, requires enable_seerr_integration=true) admin: integrations (seerr) admin leader clearcache">
+              <summary class="ep-head">
+                <span class="method m-delete">DELETE</span>
+                <code class="ep-path">/api/v1/admin/integrations/seerr</code>
+                <span class="ep-sum">Remove Seerr external integration configuration and optionally clear cached requests (admin only, leader only, requires ENABLE_SEERR_INTEGRATION=true)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>clearCache</code></td><td>query</td><td class="mono-cell">boolean</td><td><code>true</code></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">Seerr integration configuration removed</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid query parameter</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Seerr integration feature is disabled (`ENABLE_SEERR_INTEGRATION=false`)</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-132">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-132" tabindex="0">curl -fsS -X DELETE \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/integrations/seerr&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/integrations/seerr/test test connectivity and api key against saved or draft seerr settings (admin only, leader only, rate-limited, requires enable_seerr_integration=true) admin: integrations (seerr) admin leader">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/integrations/seerr/test</code>
+                <span class="ep-sum">Test connectivity and API key against saved or draft Seerr settings (admin only, leader only, rate-limited, requires ENABLE_SEERR_INTEGRATION=true)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>baseUrl</code></td><td class="mono-cell">string</td></tr><tr><td><code>apiKey</code></td><td class="mono-cell">string</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>ExternalIntegrationTestResponse</code><span class="resp-desc">Seerr connectivity test succeeded</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid or incomplete Seerr test settings</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Seerr integration feature is disabled (`ENABLE_SEERR_INTEGRATION=false`)</span></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Too many Seerr connection test requests</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">Seerr rejected the API key or was unreachable</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-133">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-133" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;baseUrl&quot;:&quot;https://example.internal&quot;,&quot;apiKey&quot;:&quot;&lt;value&gt;&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/integrations/seerr/test&quot;</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
         <section class="api-group" id="sec-admin-jobs" data-api-group>
           <div class="api-group-head">
             <h3>Admin: Scheduled Jobs</h3>
@@ -4199,6 +5217,437 @@ export function verifyMiruSignature(rawBody, header, secret) {
                   <pre class="term term-sm" id="curl-ep-63" tabindex="0">curl -fsS \
   -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
   &quot;http://localhost:8080/api/v1/admin/jobs/1/runs&quot;</pre>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="api-group" id="sec-admin-backups" data-api-group>
+          <div class="api-group-head">
+            <h3>Admin: Database Backups</h3>
+            <span class="api-group-ct" data-group-count>11</span>
+          </div>
+          <p class="api-group-desc">Zero-downtime SQLite <code>VACUUM INTO</code> hot backups, integrity verification (<code>PRAGMA quick_check</code>), retention policy, and encrypted S3-compatible off-site uploads.</p>
+          <div class="api-ledger">
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/admin/backups list sqlite database backups and storage status (admin only) admin: database backups admin">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/admin/backups</code>
+                <span class="ep-sum">List SQLite database backups and storage status (admin only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BackupOverviewResponse</code><span class="resp-desc">Backup support status, storage metrics, and stored backups ordered newest first</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-134">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-134" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/backups&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/backups create and verify a manual sqlite database backup (admin only, leader only) admin: database backups admin leader">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/backups</code>
+                <span class="ep-sum">Create and verify a manual SQLite database backup (admin only, leader only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>note</code></td><td class="mono-cell">string</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">201</span> <code>BackupRecordDto</code><span class="resp-desc">Verified compressed SQLite backup created</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid backup request payload</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Backups unsupported on this database engine or a backup is already in progress</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance or insufficient free disk space</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-135">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-135" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;note&quot;:&quot;&lt;value&gt;&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/backups&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="PATCH" data-auth="admin" data-leader="1" data-search="patch /api/v1/admin/backups/policy update automatic sqlite backup schedule and retention policy (admin only, leader only) admin: database backups admin leader">
+              <summary class="ep-head">
+                <span class="method m-patch">PATCH</span>
+                <code class="ep-path">/api/v1/admin/backups/policy</code>
+                <span class="ep-sum">Update automatic SQLite backup schedule and retention policy (admin only, leader only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>enabled</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>cronExpression</code></td><td class="mono-cell">string</td></tr><tr><td><code>runOnStartup</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>retentionCount</code></td><td class="mono-cell">integer (0..365)</td></tr><tr><td><code>retentionDays</code></td><td class="mono-cell">integer (0..3650)</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BackupOverviewResponse</code><span class="resp-desc">Updated backup overview with effective schedule and retention policy</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid cron expression or retention bounds</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Backups unsupported on this database engine</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-136">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-136" tabindex="0">curl -fsS -X PATCH \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;enabled&quot;:true,&quot;cronExpression&quot;:&quot;&lt;value&gt;&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/backups/policy&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/admin/backups/s3 get s3-compatible off-site backup target configuration (admin only, credentials masked) admin: database backups admin">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/admin/backups/s3</code>
+                <span class="ep-sum">Get S3-compatible off-site backup target configuration (admin only, credentials masked)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BackupS3ConfigResponse</code><span class="resp-desc">Current S3 backup target configuration (secret access key is never returned)</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-137">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-137" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/backups/s3&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="PUT" data-auth="admin" data-leader="1" data-search="put /api/v1/admin/backups/s3 save or update s3-compatible off-site backup target configuration (admin only, leader only) admin: database backups admin leader">
+              <summary class="ep-head">
+                <span class="method m-put">PUT</span>
+                <code class="ep-path">/api/v1/admin/backups/s3</code>
+                <span class="ep-sum">Save or update S3-compatible off-site backup target configuration (admin only, leader only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>enabled</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>endpoint</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>region</code></td><td class="mono-cell">string</td></tr><tr><td><code>bucket</code> <span class="req" aria-label="required">*</span></td><td class="mono-cell">string</td></tr><tr><td><code>prefix</code></td><td class="mono-cell">string</td></tr><tr><td><code>accessKeyId</code></td><td class="mono-cell">string</td></tr><tr><td><code>secretAccessKey</code></td><td class="mono-cell">string</td></tr><tr><td><code>forcePathStyle</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>storageMode</code></td><td class="mono-cell">mirror | upload_only</td></tr><tr><td><code>clientEncryption</code></td><td class="mono-cell">boolean</td></tr><tr><td><code>retentionCount</code></td><td class="mono-cell">integer (0..365)</td></tr><tr><td><code>retentionDays</code></td><td class="mono-cell">integer (0..3650)</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BackupS3ConfigResponse</code><span class="resp-desc">Saved S3 backup target configuration</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid S3 endpoint, bucket, region, retention, or missing credentials</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Backups unsupported or S3 configuration is environment-managed</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-138">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-138" tabindex="0">curl -fsS -X PUT \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;endpoint&quot;:&quot;https://example.internal&quot;,&quot;bucket&quot;:&quot;&lt;value&gt;&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/backups/s3&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="DELETE" data-auth="admin" data-leader="1" data-search="delete /api/v1/admin/backups/s3 remove ui-managed s3 backup target configuration (admin only, leader only) admin: database backups admin leader">
+              <summary class="ep-head">
+                <span class="method m-delete">DELETE</span>
+                <code class="ep-path">/api/v1/admin/backups/s3</code>
+                <span class="ep-sum">Remove UI-managed S3 backup target configuration (admin only, leader only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">S3 backup configuration removed</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Backups unsupported or S3 configuration is environment-managed</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-139">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-139" tabindex="0">curl -fsS -X DELETE \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/backups/s3&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/backups/s3/test test connectivity and bucket permissions for saved or unsaved draft s3 backup settings (admin only, leader only) admin: database backups admin leader">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/backups/s3/test</code>
+                <span class="ep-sum">Test connectivity and bucket permissions for saved or unsaved draft S3 backup settings (admin only, leader only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  
+                  <div class="ep-block">
+                  <h4>Request Body <code>application/json</code></h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                          <thead><tr><th>Field</th><th>Type</th></tr></thead>
+                          <tbody>
+                            <tr><td><code>endpoint</code></td><td class="mono-cell">string</td></tr><tr><td><code>region</code></td><td class="mono-cell">string</td></tr><tr><td><code>bucket</code></td><td class="mono-cell">string</td></tr><tr><td><code>prefix</code></td><td class="mono-cell">string</td></tr><tr><td><code>accessKeyId</code></td><td class="mono-cell">string</td></tr><tr><td><code>secretAccessKey</code></td><td class="mono-cell">string</td></tr><tr><td><code>forcePathStyle</code></td><td class="mono-cell">boolean</td></tr>
+                          </tbody>
+                        </table></div>
+                </div>
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BackupS3TestResponse</code><span class="resp-desc">S3 connectivity test result and diagnostics</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid or incomplete S3 test settings</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">429</span> <code>ProblemDetails</code><span class="resp-desc">Too many S3 connection test requests</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-140">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-140" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;endpoint&quot;:&quot;https://example.internal&quot;,&quot;region&quot;:&quot;&lt;value&gt;&quot;}' \
+  &quot;http://localhost:8080/api/v1/admin/backups/s3/test&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="GET" data-auth="admin" data-leader="0" data-search="get /api/v1/admin/backups/{id}/download download a sqlite backup archive from local storage or s3 (admin only) admin: database backups admin  id location">
+              <summary class="ep-head">
+                <span class="method m-get">GET</span>
+                <code class="ep-path">/api/v1/admin/backups/{id}/download</code>
+                <span class="ep-sum">Download a SQLite backup archive from local storage or S3 (admin only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>location</code></td><td>query</td><td class="mono-cell">local | s3</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>application/gzip</code><span class="resp-desc">Gzip-compressed or MIRUENC1-encrypted SQLite backup stream</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid backup ID</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Backup not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Backups unsupported on this database engine</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-141">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-141" tabindex="0">curl -fsS \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/backups/1/download&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/backups/{id}/verify re-verify backup archive sha-256 checksum, gzip integrity, and sqlite pragma quick_check (admin only, leader only) admin: database backups admin leader id">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/backups/{id}/verify</code>
+                <span class="ep-sum">Re-verify backup archive SHA-256 checksum, gzip integrity, and SQLite PRAGMA quick_check (admin only, leader only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BackupVerificationResponse</code><span class="resp-desc">Verification outcome for the backup archive</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid backup ID or corrupt gzip archive</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Backup not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Backups unsupported on this database engine</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance or insufficient free disk space</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-142">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-142" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/backups/1/verify&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="POST" data-auth="admin" data-leader="1" data-search="post /api/v1/admin/backups/{id}/upload-s3 upload an existing local sqlite backup archive to the configured s3 target (admin only, leader only) admin: database backups admin leader id">
+              <summary class="ep-head">
+                <span class="method m-post">POST</span>
+                <code class="ep-path">/api/v1/admin/backups/{id}/upload-s3</code>
+                <span class="ep-sum">Upload an existing local SQLite backup archive to the configured S3 target (admin only, leader only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">200</span> <code>BackupRecordDto</code><span class="resp-desc">Updated backup metadata reflecting off-site S3 storage</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid backup ID</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Local backup not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">S3 target not enabled or another backup operation is in progress</span></li><li><span class="status-code s-5xx">502</span> <code>ProblemDetails</code><span class="resp-desc">S3 upload failed</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-143">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-143" tabindex="0">curl -fsS -X POST \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/backups/1/upload-s3&quot;</pre>
+                </div>
+              </div>
+            </details>
+            <details class="api-ep" data-method="DELETE" data-auth="admin" data-leader="1" data-search="delete /api/v1/admin/backups/{id} delete a stored sqlite backup archive from local storage, s3, or both (admin only, leader only) admin: database backups admin leader id location">
+              <summary class="ep-head">
+                <span class="method m-delete">DELETE</span>
+                <code class="ep-path">/api/v1/admin/backups/{id}</code>
+                <span class="ep-sum">Delete a stored SQLite backup archive from local storage, S3, or both (admin only, leader only)</span>
+                <span class="ep-badges">
+                  <span class="auth-badge auth-admin">Admin</span>
+                  <span class="auth-badge auth-leader">Leader</span>
+                </span>
+              </summary>
+              <div class="ep-body">
+                <div class="ep-spec">
+                  <div class="ep-block">
+                  <h4>Parameters</h4>
+                  <div class="api-table-wrap"><table class="api-table">
+                    <thead><tr><th>Name</th><th>In</th><th>Type / Values</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>id</code> <span class="req" aria-label="required">*</span></td><td>path</td><td class="mono-cell">string</td><td>—</td></tr><tr><td><code>location</code></td><td>query</td><td class="mono-cell">local | s3 | all</td><td>—</td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                  
+                  <div class="ep-block">
+                  <h4>Responses</h4>
+                  <ul class="resp-list">
+                    <li><span class="status-code s-2xx">204</span> <code>No content</code><span class="resp-desc">Backup deleted</span></li><li><span class="status-code s-4xx">400</span> <code>ProblemDetails</code><span class="resp-desc">Invalid backup ID</span></li><li><span class="status-code s-4xx">401</span> <code>ProblemDetails</code><span class="resp-desc">Authentication required</span></li><li><span class="status-code s-4xx">403</span> <code>ProblemDetails</code><span class="resp-desc">Administrator role required</span></li><li><span class="status-code s-4xx">404</span> <code>ProblemDetails</code><span class="resp-desc">Backup not found</span></li><li><span class="status-code s-4xx">409</span> <code>ProblemDetails</code><span class="resp-desc">Backups unsupported on this database engine</span></li><li><span class="status-code s-5xx">503</span> <code>ProblemDetails</code><span class="resp-desc">Standby follower instance</span></li>
+                  </ul>
+                </div>
+                </div>
+                <div class="ep-block ep-curl">
+                  <div class="code-bar">
+                    <span>cURL</span>
+                    <button class="copy copy-sm" type="button" data-copy="#curl-ep-144">Copy</button>
+                  </div>
+                  <pre class="term term-sm" id="curl-ep-144" tabindex="0">curl -fsS -X DELETE \
+  -H &quot;X-Api-Key: $MIRU_ADMIN_API_KEY&quot; \
+  &quot;http://localhost:8080/api/v1/admin/backups/1&quot;</pre>
                 </div>
               </div>
             </details>
@@ -4883,6 +6332,7 @@ export function verifyMiruSignature(rawBody, header, secret) {
         <a href="https://github.com/hononeko/miru">Source</a>
         <a href="https://github.com/hononeko/miru/blob/main/docs/integrating.md">Integration Guide</a>
         <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">Webhooks</a>
+        <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">Backups</a>
         <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md">Tautulli API</a>
         <a href="https://github.com/hononeko/miru/blob/main/LICENSE">Apache-2.0 License</a>
       </nav>

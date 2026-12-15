@@ -151,7 +151,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>1. Install</h2>
-          <p>Miru ships as a 79.5 MiB multi-arch (<code>amd64</code> / <code>arm64</code>) Distroless container and an official OCI Helm chart. Full reference docs live on GitHub: <a href="https://github.com/hononeko/miru#quick-deployment">Quick Deployment</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml"><code>docker-compose.yml</code></a>, <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md">Helm chart README</a>, and <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variables</a>.</p>
+          <p>Miru ships as a 79.5 MiB multi-arch (<code>amd64</code> / <code>arm64</code>) Distroless container and an official OCI Helm chart. Full reference docs live on GitHub: <a href="https://github.com/hononeko/miru#quick-deployment">Quick Deployment</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml"><code>docker-compose.yml</code></a>, <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md">Helm chart README</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">SQLite &amp; S3 backups</a>, and <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variables</a>.</p>
         </div>
 
         <div class="agent-setup agent-setup-surface">
@@ -243,7 +243,7 @@ volumes:
 <span class="p">$ </span>curl -fsS http://localhost:8080/healthz
 <span class="p">$ </span>curl -fsS http://localhost:8080/readyz</pre>
 
-            <p class="guide-note">Keep <code>MIRU_ENCRYPTION_KEY</code> stable across upgrades. The named volume <code>miru-data:/data</code> inherits UID/GID <code>10001</code> automatically; if using a host bind mount, run <code>chown 10001:10001 &lt;dir&gt;</code> first. Behind a reverse proxy, set <code>MIRU_TRUST_PROXY_HEADERS=true</code> and disable buffering on <code>/api/v1/streams/events</code>.</p>
+            <p class="guide-note">Keep <code>MIRU_ENCRYPTION_KEY</code> stable across upgrades. The named volume <code>miru-data:/data</code> inherits UID/GID <code>10001</code> automatically; if using a host bind mount, run <code>chown 10001:10001 &lt;dir&gt;</code> first. Behind a reverse proxy, set <code>MIRU_TRUST_PROXY_HEADERS=true</code> and disable buffering on <code>/api/v1/streams/events</code>. Optional flags: <code>ENABLE_SEERR_INTEGRATION=true</code> for native Seerr analytics, <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for Tautulli v2 clients, and <code>TELEMETRY_ENABLED=false</code> (or <code>DO_NOT_TRACK=1</code>) to opt out of anonymous daily version pings.</p>
           </div>
 
           <div class="install-panel" data-install-panel="compose:postgres" data-install-summary="Docker Compose + PostgreSQL 17 — recommended above ~200k plays (tested to 1M plays at 3.7 ms uncached all-time analytics)." hidden>

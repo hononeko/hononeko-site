@@ -49,7 +49,7 @@
           "Miru",
           "Miru Media Server Monitor"
         ],
-        "description": "Fast, security-hardened media server monitor and analytics service for Plex, Jellyfin, and Silo with sub-second SSE live stream telemetry, searchable playback history, Year in Review, library bundles and Storage ROI, automated stream guardrails, OIDC and library-section RBAC, Tautulli /api/v2 compatibility, Tautulli and Tracearr importers, OpenAPI 3.1 REST API, 30+ signed webhooks, Prometheus metrics, and zero-downtime SQLite and encrypted S3 backups.",
+        "description": "Fast, security-hardened media server monitor and analytics service for Plex, Jellyfin, and Silo with sub-second SSE live stream telemetry, searchable playback history, Year in Review, library bundles and Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, deep-links, and personal request follow-through), automated stream guardrails, OIDC and library-section RBAC, Tautulli /api/v2 compatibility, Tautulli and Tracearr importers, OpenAPI 3.1 REST API, 30+ signed webhooks, Prometheus metrics, and zero-downtime SQLite and encrypted S3 backups.",
         "url": "https://miru.hononeko.app/",
         "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
         "screenshot": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
@@ -57,7 +57,7 @@
         "applicationSubCategory": "Media Server Monitoring and Analytics",
         "operatingSystem": "Linux, Kubernetes, Docker",
         "softwareRequirements": "Plex Media Server, Jellyfin, or Silo",
-        "keywords": "Plex monitor, Jellyfin monitor, Silo monitor, Tautulli alternative, Tracearr alternative, media server analytics, stream guardrails, Year in Review, library analytics, SQLite backups, OpenAPI, Prometheus, self-hosted, Docker, Kubernetes",
+        "keywords": "Plex monitor, Jellyfin monitor, Silo monitor, Tautulli alternative, Tracearr alternative, media server analytics, stream guardrails, Year in Review, library analytics, Seerr integration, Overseerr, Jellyseerr, Zombie Requests, SQLite backups, OpenAPI, Prometheus, self-hosted, Docker, Kubernetes",
         "codeRepository": "https://github.com/hononeko/miru",
         "downloadUrl": "https://github.com/hononeko/miru/releases/latest",
         "softwareHelp": {
@@ -74,6 +74,7 @@
           "Daily activity charts, 7-day and 30-day hourly viewing heatmaps with drill-down, transcode root-cause breakdowns, and client/player/platform analytics",
           "All-server seasonal Year in Review (Wrapped) with hemisphere-aware viewing patterns and Timely Personal Highlights throughout the year",
           "Library codec and resolution analytics, growth snapshots, cross-server Library Bundles, excluded library controls, Stale Media cleanup reports (CSV export and digests), and Storage ROI",
+          "Opt-in Seerr integration (ENABLE_SEERR_INTEGRATION=true) for Overseerr, Jellyseerr, and Seerr with encrypted API keys, scheduled request sync, Zombie Requests hygiene with reclaimable storage and CSV export, Request-to-Play Funnel analytics with time-to-first-play distributions and requester leaderboards, browser deep-links and RBAC-scoped requester provenance in media details, and a personal Your Requests follow-through card on /profile",
           "Manual stream termination with custom viewer messages and automated stream guardrails (4K transcode, paused timeout, per-user concurrent stream limits) in dry-run Warn or Enforce mode with an audit log",
           "Local Argon2id accounts, native OIDC (PKCE S256 with group-to-role sync), SHA-256 API keys, and optional AUTH_MODE=none",
           "Unified cross-server viewer profiles linking Plex, Jellyfin, and Silo accounts with fail-closed per-user and library-section RBAC across history, stats, artwork, and live SSE",
@@ -124,7 +125,7 @@
             "name": "What are Miru's main features?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Miru monitors multiple Plex, Jellyfin, and Silo servers from a single 79.5 MiB container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review (Wrapped). For libraries and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails. For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE S256) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli /api/v2 compatibility, Tautulli and Tracearr history importers, a versioned OpenAPI 3.1 REST and SSE API, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads."
+              "text": "Miru monitors multiple Plex, Jellyfin, and Silo servers from a single 79.5 MiB container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review (Wrapped). For libraries, requests, and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, media details deep-links and provenance, and personal request follow-through), manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails. For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE S256) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli /api/v2 compatibility, Tautulli and Tracearr history importers, a versioned OpenAPI 3.1 REST and SSE API, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads."
             }
           },
           {
@@ -157,6 +158,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Enable ENABLE_TAUTULLI_COMPAT_API=true to expose an opt-in, read-only per-Plex-server /tautulli/<slug>/api/v2 endpoint for Kometa, Seerr (including deep-link redirects from /tautulli/<slug>/info), Maintainerr, Homepage, Homarr, and Home Assistant."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Miru integrate with Seerr (Overseerr / Jellyseerr)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Miru integrates with Seerr in both directions. Point Seerr at Miru via ENABLE_TAUTULLI_COMPAT_API=true (/tautulli/<slug>/api/v2) for watch history and Open in Tautulli deep-link redirects. Optionally enable Miru's native Seerr integration (ENABLE_SEERR_INTEGRATION=true) with an AES-256-GCM encrypted API key to sync requests on a schedule and unlock Zombie Requests hygiene (unwatched requested media, reclaimable storage, CSV export), Request-to-Play Funnel analytics (conversion stages, time-to-first-play distribution, requester leaderboard), browser deep-links (externalUrl with opt-in viewer visibility) and RBAC-scoped requester provenance in media details, and a personal Your Requests follow-through card on /profile."
             }
           },
           {
@@ -307,8 +316,8 @@
           <details class="feat-card" id="feat-libraries">
             <summary class="feat-head">
               <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg></span><span>Libraries, bundles &amp; Storage ROI</span></h3>
-              <span class="feat-summary">Audit codecs, bundle duplicate cross-server libraries, and find stale media to reclaim.</span>
-              <span class="feat-chips" aria-hidden="true"><span>Library Bundles</span><span>Stale Media CSV</span><span>Storage ROI</span></span>
+              <span class="feat-summary">Audit codecs, bundle cross-server libraries, and reclaim stale or zombie media.</span>
+              <span class="feat-chips" aria-hidden="true"><span>Library Bundles</span><span>Stale &amp; Zombies</span><span>Request Funnel</span></span>
               <span class="feat-chevron" aria-hidden="true"></span>
             </summary>
             <div class="feat-body">
@@ -316,6 +325,7 @@
                 <li><strong>Codec &amp; resolution breakdowns:</strong> Inspect Movies, TV, and Music library sections by resolution, video and audio codec, item counts, recently added media, and historical growth snapshots.</li>
                 <li><strong>Cross-server Library Bundles:</strong> Group matching sections across Plex, Jellyfin, and Silo into unified Library Bundles (with automatic suggestions) so duplicate libraries roll up cleanly in analytics.</li>
                 <li><strong>Stale Media &amp; Storage ROI:</strong> Find unwatched and never-played items with reclaimable disk totals, CSV export, scheduled hygiene digests, and Storage ROI breakdowns by quality tier.</li>
+                <li><strong>Seerr Zombie Requests &amp; Request Funnel:</strong> With opt-in <code>ENABLE_SEERR_INTEGRATION=true</code>, surface unwatched requested items with reclaimable storage and CSV export, and track Requested → Available → Started → Completed conversion, time-to-first-play distributions, and requester leaderboards.</li>
                 <li><strong>Excluded library controls:</strong> Hide specific library sections from history, analytics, and dashboards without disconnecting the underlying media server.</li>
               </ul>
             </div>
@@ -357,17 +367,17 @@
 
           <details class="feat-card" id="feat-migration">
             <summary class="feat-head">
-              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13m0 0-3.5-3.5M20 7l-3.5 3.5"/><path d="M17 17H4m0 0 3.5 3.5M4 17l3.5-3.5"/></svg></span><span>Tautulli compatibility &amp; history migration</span></h3>
-              <span class="feat-summary">Drop in for Tautulli API clients and import existing Tautulli or Tracearr history.</span>
-              <span class="feat-chips" aria-hidden="true"><span>Kometa &amp; Seerr</span><span>Tautulli SQLite</span><span>Tracearr API v2</span></span>
+              <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13m0 0-3.5-3.5M20 7l-3.5 3.5"/><path d="M17 17H4m0 0 3.5 3.5M4 17l3.5-3.5"/></svg></span><span>Seerr, Tautulli compat &amp; history migration</span></h3>
+              <span class="feat-summary">Connect Seerr natively, drop in for Tautulli clients, and import existing history.</span>
+              <span class="feat-chips" aria-hidden="true"><span>Native Seerr</span><span>Kometa &amp; Tautulli v2</span><span>Tautulli / Tracearr import</span></span>
               <span class="feat-chevron" aria-hidden="true"></span>
             </summary>
             <div class="feat-body">
               <ul class="feature-list">
+                <li><strong>Opt-in native Seerr integration:</strong> Enable <code>ENABLE_SEERR_INTEGRATION=true</code> to connect Overseerr, Jellyseerr, or Seerr with AES-256-GCM encrypted API keys for scheduled request sync, browser deep-links (<code>externalUrl</code> with opt-in viewer visibility) and RBAC-scoped requester provenance in media details, and a personal <strong>Your Requests</strong> follow-through card on <code>/profile</code>.</li>
                 <li><strong>Drop-in Tautulli API compatibility:</strong> Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoints supporting Kometa, Seerr (including <code>/tautulli/&lt;slug&gt;/info</code> deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant.</li>
                 <li><strong>Tautulli SQLite history importer:</strong> Import existing <code>tautulli.db</code> history via read-only CLI or browser-gzipped chunked Admin UI uploads up to 1 GiB by default.</li>
-                <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI.</li>
-                <li><strong>Dry-run previews &amp; idempotent re-runs:</strong> Verify matched users and plays before committing and safely re-run imports without duplicate history. See the <a href="/migrate/">migration &amp; compatibility guide</a>.</li>
+                <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI, with dry-run previews and idempotent re-runs. See the <a href="/migrate/">migration &amp; compatibility guide</a>.</li>
               </ul>
             </div>
           </details>
@@ -615,7 +625,7 @@
           </article>
           <article class="card">
             <h3>CSP, encrypted secrets &amp; SSRF defense</h3>
-            <p>Global security headers with startup SHA-256 CSP script hashes, AES-256-GCM encrypted media-server tokens and webhook secrets (HKDF subkeys + record-bound AAD), DNS-pinned HTTPS avatar and webhook fetches, XXE-disabled XML parsers, read-only Tautulli SQLite imports (chunked up to 1 GiB), and origin-pinned Tracearr Public API v2 imports.</p>
+            <p>Global security headers with startup SHA-256 CSP script hashes, record-bound AES-256-GCM encrypted media-server tokens, Seerr API keys, S3 backup credentials, and webhook secrets (plus optional client-side <code>MIRUENC1</code> backup encryption), DNS-pinned HTTPS avatar and webhook fetches, redirect-blocked origin-pinned Seerr and Tracearr clients, XXE-disabled XML parsers, and read-only Tautulli SQLite imports (chunked up to 1 GiB).</p>
           </article>
           <article class="card">
             <h3>Distroless &amp; supply-chain gates</h3>
@@ -653,7 +663,7 @@ EOF
             <summary class="faq-q">What are Miru's main features?</summary>
             <div class="faq-a">
               <p>Miru monitors multiple <strong>Plex</strong>, <strong>Jellyfin</strong>, and <strong>Silo</strong> servers from a single 79.5 MiB container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review ("Wrapped").</p>
-              <p>For libraries and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails.</p>
+              <p>For libraries, requests, and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, media details deep-links and requester provenance, and personal request follow-through), manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails.</p>
               <p>For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE <code>S256</code>) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli <code>/api/v2</code> compatibility, Tautulli and Tracearr history importers, a versioned <a href="/api/">OpenAPI 3.1 REST and SSE API</a>, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads.</p>
             </div>
           </details>
@@ -685,6 +695,14 @@ EOF
             <summary class="faq-q">Can Miru replace Tautulli for Kometa, Seerr, and Homepage?</summary>
             <div class="faq-a">
               <p>Yes. Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> to expose an opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoint for Kometa, Seerr (including deep-link redirects from <code>/tautulli/&lt;slug&gt;/info</code>), Maintainerr, Homepage, Homarr, and Home Assistant. See the <a href="/migrate/#tautulli-api">Tautulli compatibility setup guide</a> or <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md"><code>docs/tautulli-api.md</code></a> for full configuration snippets.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">How does Miru integrate with Seerr (Overseerr / Jellyseerr)?</summary>
+            <div class="faq-a">
+              <p>Miru integrates with Seerr in both directions. Point Seerr at Miru via <code>ENABLE_TAUTULLI_COMPAT_API=true</code> (<code>/tautulli/&lt;slug&gt;/api/v2</code>) for watch history and "Open in Tautulli" deep-link redirects.</p>
+              <p>Optionally enable Miru's native Seerr integration (<code>ENABLE_SEERR_INTEGRATION=true</code>) with an AES-256-GCM encrypted API key to sync requests on a schedule and unlock <strong>Zombie Requests</strong> hygiene (unwatched requested media, reclaimable storage, and CSV export), <strong>Request-to-Play Funnel</strong> analytics (conversion stages, time-to-first-play distribution, and requester leaderboard), browser deep-links (<code>externalUrl</code> with opt-in viewer visibility) and RBAC-scoped requester provenance in media details, and a personal <strong>Your Requests</strong> follow-through card on <code>/profile</code>.</p>
             </div>
           </details>
 
