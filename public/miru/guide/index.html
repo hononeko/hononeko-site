@@ -504,7 +504,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
   -v "$(pwd)/tautulli.db:/import/tautulli.db:ro" \
   miru import tautulli --file /import/tautulli.db</pre>
 
-              <p class="guide-note">Automating over HTTP? See the chunked upload and job endpoints in the <a href="/api/#sec-admin-imports">History Importers API reference</a>. After importing, use the <a href="/migrate/#tautulli-api">Tautulli API v2 migration guide</a> to repoint Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant.</p>
+              <p class="guide-note">Automating over HTTP? See the chunked upload and job endpoints in the full <a href="/api/#full-spec">OpenAPI 3.1 contract</a>. After importing, use the <a href="/migrate/#tautulli-api">Tautulli API v2 migration guide</a> to repoint Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant.</p>
             </div>
           </details>
 
@@ -535,7 +535,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
 <span class="p">$ </span>docker compose run --rm -e TRACEARR_API_TOKEN="&lt;tracearr-api-token&gt;" \
   miru import tracearr --url http://tracearr:3000 --auto-map</pre>
 
-              <p class="guide-note">You can also run inspection and async import jobs over HTTP with <code>POST /api/v1/admin/imports/tracearr/inspect</code> and <code>POST /api/v1/admin/imports/tracearr/jobs</code> in the <a href="/api/#sec-admin-imports">REST API reference</a>.</p>
+              <p class="guide-note">You can also run inspection and async import jobs over HTTP with <code>POST /api/v1/admin/imports/tracearr/inspect</code> and <code>POST /api/v1/admin/imports/tracearr/jobs</code> in the full <a href="/api/#full-spec">OpenAPI 3.1 contract</a>.</p>
             </div>
           </details>
         </div>

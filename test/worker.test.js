@@ -336,32 +336,52 @@ describe("discovery", () => {
     expect(html).toContain('<details class="faq-item" id="import-tracearr">');
   });
 
-  test("miru.hononeko.app/api/ surfaces the Integration Guide, recipes, cheat sheet, and accurate endpoint count", () => {
+  test("miru.hononeko.app/api/ focuses on the external API client edge, recipes, cheat sheet, and full OpenAPI link", () => {
     const html = readFileSync("public/miru/api/index.html", "utf8");
     const endpointCount = [...html.matchAll(/<details class="api-ep"/g)].length;
-    expect(endpointCount).toBe(142);
+    expect(endpointCount).toBe(51);
     expect(html).toContain(`Showing <strong>${endpointCount}</strong> of ${endpointCount} endpoints`);
     expect(html).toContain('id="integrating"');
     expect(html).toContain('data-rail-sec="integrating"');
+    expect(html).toContain('id="full-spec"');
+    expect(html).toContain('data-rail-sec="full-spec"');
     expect(html).toContain("https://github.com/hononeko/miru/blob/main/docs/integrating.md");
-    for (const id of ["recipe-hud", "recipe-ha", "recipe-seerr", "recipe-kometa", "recipe-tautulli-map"]) {
+    for (const id of [
+      "recipe-hud",
+      "recipe-ha",
+      "recipe-seerr",
+      "recipe-seerr-analytics",
+      "recipe-kometa",
+      "recipe-tautulli-map",
+    ]) {
       expect(html, id).toContain(`<details class="faq-item" id="${id}">`);
     }
     for (const path of [
       "/api/v1/system/capabilities",
+      "/api/v1/auth/me",
+      "/api/v1/servers",
+      "/api/v1/streams",
+      "/api/v1/streams/events",
       "/api/v1/media/resolve",
       "/api/v1/media/{ratingKey}/children",
       "/api/v1/media/{ratingKey}/stats",
       "/api/v1/stats/top",
       "/api/v1/libraries/zombie-requests",
+      "/api/v1/libraries/bundles/{id}",
       "/api/v1/stats/request-funnel",
       "/api/v1/stats/request-funnel/requesters",
       "/api/v1/stats/request-funnel/me",
-      "/api/v1/admin/integrations/seerr",
-      "/api/v1/admin/backups",
-      "/api/v1/admin/library-bundles",
     ]) {
       expect(html, path).toContain(`<code class="ep-path">${path}</code>`);
+    }
+    // Internal admin/UI management endpoints belong in openapi.yaml, not the client directory.
+    for (const adminPath of [
+      "/api/v1/admin/accounts",
+      "/api/v1/admin/backups",
+      "/api/v1/admin/integrations/seerr",
+      "/api/v1/admin/plex/oauth/start",
+    ]) {
+      expect(html, adminPath).not.toContain(`<code class="ep-path">${adminPath}</code>`);
     }
   });
 
