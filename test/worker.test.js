@@ -325,7 +325,8 @@ describe("discovery", () => {
     expect(html).toContain('data-bench-scale="100k" aria-pressed="true"');
     for (const scale of ["100k", "10k", "1m"]) {
       expect(html, scale).toContain(`data-bench-scale="${scale}"`);
-      expect(html, scale).toContain(`data-bench-panel="${scale}"`);
+      expect(html, scale).toContain(`aria-controls="bench-panel-${scale}"`);
+      expect(html, scale).toContain(`id="bench-panel-${scale}" data-bench-panel="${scale}"`);
     }
     const sqliteCols = [...html.matchAll(/class="bench-col-sqlite"/g)].length;
     const pgCols = [...html.matchAll(/class="bench-col-pg"/g)].length;

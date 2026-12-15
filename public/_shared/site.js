@@ -353,7 +353,9 @@ if (benchPicker) {
   };
 
   const selectScale = (btn) => {
-    activeScale = btn.dataset.benchScale || "100k";
+    const nextScale = btn.dataset.benchScale || "100k";
+    if (nextScale === activeScale) return;
+    activeScale = nextScale;
     for (const b of scaleButtons) b.setAttribute("aria-pressed", String(b === btn));
     renderBenchScale(true, true);
   };
