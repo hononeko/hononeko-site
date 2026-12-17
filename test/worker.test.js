@@ -29,49 +29,86 @@ describe("siteFor", () => {
     ["miru.hononeko.app", "miru"],
     ["sshx.localhost", "sshx"],
     ["localhost", "hub"],
+    ["miru", "hub"],
     ["unknown.hononeko.app", "hub"],
   ])("%s → %s", (host, site) => expect(siteFor(host)).toBe(site));
 });
 
 describe("fetch", () => {
-  test("serves a tool's folder at the root of its host", async () => {
-    const assets = fakeAssets({ "/sshx/": { body: "sshx page" } });
-    const res = await get("https://sshx.hononeko.app/", assets);
-    expect(res.status).toBe(200);
-    expect(await res.text()).toBe("sshx page");
-  });
-
-  test("serves a tool's agent setup prompt at /prompt.md", async () => {
-    const assets = fakeAssets({ "/sshx/prompt.md": { body: "# sshx" } });
-    const res = await get("https://sshx.hononeko.app/prompt.md", assets);
-    expect(res.status).toBe(200);
-    expect(await res.text()).toBe("# sshx");
-  });
-
   test("serves the hub on the apex", async () => {
     const assets = fakeAssets({ "/hub/": { body: "hub page" } });
-    expect(await (await get("https://hononeko.app/", assets)).text()).toBe("hub page");
-  });
-
-  test("serves the hub sitemap index on the apex", async () => {
-    const assets = fakeAssets({ "/hub/sitemap-index.xml": { body: "<sitemapindex/>" } });
-    const res = await get("https://hononeko.app/sitemap-index.xml", assets);
+    const res = await get("https://hononeko.app/", assets);
     expect(res.status).toBe(200);
-    expect(await res.text()).toBe("<sitemapindex/>");
-    expect(assets.seen[0]).toBe("/hub/sitemap-index.xml");
+    expect(await res.text()).toBe("hub page");
+    expect(assets.seen[0]).toBe("/hub/");
   });
 
-  test("serves shared files unprefixed on every host", async () => {
+  test("serves each tool under /<tool>/ on the apex", async () => {
+    const assets = fakeAssets({
+      "/sshx/": { body: "sshx page" },
+      "/miru/guide/": { body: "miru guide" },
+      "/miru/prompt.md": { body: "# miru" },
+    });
+    expect(await (await get("https://hononeko.app/sshx/", assets)).text()).toBe("sshx page");
+    expect(await (await get("https://hononeko.app/miru/guide/", assets)).text()).toBe("miru guide");
+    expect(await (await get("https://hononeko.app/miru/prompt.md", assets)).text()).toBe("# miru");
+    expect(assets.seen).toEqual(["/sshx/", "/miru/guide/", "/miru/prompt.md"]);
+  });
+
+  test("serves the apex sitemap and sitemap-index from /hub/", async () => {
+    const assets = fakeAssets({
+      "/hub/sitemap.xml": { body: "<urlset/>" },
+      "/hub/sitemap-index.xml": { body: "<sitemapindex/>" },
+    });
+    expect(await (await get("https://hononeko.app/sitemap.xml", assets)).text()).toBe("<urlset/>");
+    expect(await (await get("https://hononeko.app/sitemap-index.xml", assets)).text()).toBe("<sitemapindex/>");
+    expect(assets.seen).toEqual(["/hub/sitemap.xml", "/hub/sitemap-index.xml"]);
+  });
+
+  test("permanently redirects legacy tool subdomains to https://hononeko.app/<tool>/...", async () => {
+    const assets = fakeAssets({});
+    for (const site of SITES) {
+      const rootRes = await get(`https://${site}.hononeko.app/`, assets);
+      expect(rootRes.status).toBe(301);
+      expect(rootRes.headers.get("Location")).toBe(`https://hononeko.app/${site}/`);
+      expect(rootRes.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    }
+
+    const subRes = await get("https://miru.hononeko.app/guide/?ref=gh", assets);
+    expect(subRes.status).toBe(301);
+    expect(subRes.headers.get("Location")).toBe("https://hononeko.app/miru/guide/?ref=gh");
+
+    const promptRes = await get("https://miru.hononeko.app/prompt.md", assets);
+    expect(promptRes.status).toBe(301);
+    expect(promptRes.headers.get("Location")).toBe("https://hononeko.app/miru/prompt.md");
+
+    const indexRes = await get("https://sshx.hononeko.app/index.html", assets);
+    expect(indexRes.status).toBe(301);
+    expect(indexRes.headers.get("Location")).toBe("https://hononeko.app/sshx/");
+
+    const robotsRes = await get("https://miru.hononeko.app/robots.txt", assets);
+    expect(robotsRes.status).toBe(301);
+    expect(robotsRes.headers.get("Location")).toBe("https://hononeko.app/robots.txt");
+
+    const sitemapRes = await get("https://miru.hononeko.app/sitemap.xml", assets);
+    expect(sitemapRes.status).toBe(301);
+    expect(sitemapRes.headers.get("Location")).toBe("https://hononeko.app/sitemap.xml");
+
+    // Redirects never touch env.ASSETS.
+    expect(assets.seen).toEqual([]);
+  });
+
+  test("serves shared files unprefixed on apex and legacy subdomains", async () => {
     const assets = fakeAssets({ "/_shared/theme.css": { body: "css" } });
-    for (const host of ["hononeko.app", "sshx.hononeko.app", "doppel.hononeko.app"]) {
+    for (const host of ["hononeko.app", "sshx.hononeko.app", "miru.hononeko.app"]) {
       expect((await get(`https://${host}/_shared/theme.css`, assets)).status).toBe(200);
     }
   });
 
-  test("keeps another site's folder out of reach", async () => {
-    const assets = fakeAssets({ "/doppel/": { body: "doppel page" }, "/_shared/404": { body: "not found" } });
-    const res = await get("https://sshx.hononeko.app/doppel/", assets);
-    expect(assets.seen[0]).toBe("/sshx/doppel/");
+  test("keeps the internal /hub/ folder out of reach", async () => {
+    const assets = fakeAssets({ "/hub/": { body: "hub page" }, "/_shared/404": { body: "not found" } });
+    const res = await get("https://hononeko.app/hub/", assets);
+    expect(assets.seen[0]).toBe("/hub/hub/");
     expect(res.status).toBe(404);
   });
 
@@ -79,25 +116,30 @@ describe("fetch", () => {
     // Like the real binding, which applies public/_headers to /_shared/ files.
     const sharedCache = { "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800" };
     const assets = fakeAssets({ "/_shared/404": { body: "lost in the woods", headers: sharedCache } });
-    const res = await get("https://doppel.hononeko.app/nope", assets);
+    const res = await get("https://hononeko.app/nope", assets);
     expect(res.status).toBe(404);
     expect(await res.text()).toBe("lost in the woods");
     // A 404 must not be cached for a day like the shared file it's built from.
     expect(res.headers.get("Cache-Control")).toBe("public, max-age=0, must-revalidate");
   });
 
-  test("maps asset redirects back to the host's own paths as 301 permanent redirects", async () => {
+  test("promotes static asset 307 canonical redirects to 301 and strips /hub/ prefix", async () => {
     const assets = fakeAssets({
-      "/sshx/index.html": { redirect: "/sshx/" },
+      "/hub/index.html": { redirect: "/hub/" },
+      "/miru": { redirect: "/miru/" },
       "/miru/guide": { redirect: "/miru/guide/" },
     });
-    const indexRes = await get("https://sshx.hononeko.app/index.html?x=1", assets);
+    const indexRes = await get("https://hononeko.app/index.html?x=1", assets);
     expect(indexRes.status).toBe(301);
     expect(indexRes.headers.get("Location")).toBe("/");
 
-    const guideRes = await get("https://miru.hononeko.app/guide", assets);
+    const miruRes = await get("https://hononeko.app/miru", assets);
+    expect(miruRes.status).toBe(301);
+    expect(miruRes.headers.get("Location")).toBe("/miru/");
+
+    const guideRes = await get("https://hononeko.app/miru/guide", assets);
     expect(guideRes.status).toBe(301);
-    expect(guideRes.headers.get("Location")).toBe("/guide/");
+    expect(guideRes.headers.get("Location")).toBe("/miru/guide/");
   });
 
   test("sets security headers", async () => {
@@ -126,8 +168,10 @@ describe("site layout", () => {
     for (const site of SITES) {
       expect(existsSync(`public/${site}/prompt.md`), site).toBe(true);
       const html = readFileSync(`public/${site}/index.html`, "utf8");
-      expect(html, site).toContain(`data-copy-text="Fetch and follow the setup instructions for ${site} from https://${site}.hononeko.app/prompt.md"`);
-      expect(html, site).toContain('href="/prompt.md"');
+      expect(html, site).toContain(
+        `data-copy-text="Fetch and follow the setup instructions for ${site} from https://hononeko.app/${site}/prompt.md"`,
+      );
+      expect(html, site).toContain(`href="/${site}/prompt.md"`);
     }
   });
 
@@ -215,7 +259,7 @@ describe("site layout", () => {
 });
 
 describe("discovery", () => {
-  const hostOf = (site) => (site === "hub" ? "hononeko.app" : `${site}.hononeko.app`);
+  const urlOf = (site) => (site === "hub" ? "https://hononeko.app/" : `https://hononeko.app/${site}/`);
   const parseJsonLd = (html) => {
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
     expect(blocks.length).toBe(1);
@@ -225,60 +269,62 @@ describe("discovery", () => {
     return { data, graph };
   };
 
+  test("hononeko.app has a single robots.txt and sitemap.xml covering all pages with lastmod", () => {
+    const robots = readFileSync("public/hub/robots.txt", "utf8");
+    expect(robots).toContain("Sitemap: https://hononeko.app/sitemap.xml");
+    expect(robots).not.toMatch(/^Disallow:\s*\/\s*$/m);
+
+    const sitemap = readFileSync("public/hub/sitemap.xml", "utf8");
+    const expectedUrls = [
+      "https://hononeko.app/",
+      ...[...SITES].map((s) => `https://hononeko.app/${s}/`),
+      "https://hononeko.app/miru/guide/",
+      "https://hononeko.app/miru/migrate/",
+      "https://hononeko.app/miru/api/",
+    ];
+    for (const expectedUrl of expectedUrls) {
+      expect(sitemap).toContain(`<loc>${expectedUrl}</loc>`);
+    }
+    expect(sitemap).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+
+    const index = readFileSync("public/hub/sitemap-index.xml", "utf8");
+    expect(index).toContain("<loc>https://hononeko.app/sitemap.xml</loc>");
+  });
+
   for (const site of [...SITES, "hub"]) {
-    const host = hostOf(site);
+    const expectedUrl = urlOf(site);
 
-    test(`${host} has a robots.txt pointing at its sitemap, which lists the page with lastmod`, () => {
-      const robots = readFileSync(`public/${site}/robots.txt`, "utf8");
-      expect(robots).toContain(`Sitemap: https://${host}/sitemap.xml`);
-      expect(robots).not.toMatch(/^Disallow:\s*\/\s*$/m);
-      const sitemap = readFileSync(`public/${site}/sitemap.xml`, "utf8");
-      expect(sitemap).toContain(`<loc>https://${host}/</loc>`);
-      expect(sitemap).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
-    });
-
-    test(`${host} declares its canonical URL, a preview image and valid JSON-LD`, () => {
+    test(`${expectedUrl} declares its canonical URL, a preview image and valid JSON-LD`, () => {
       const html = readFileSync(`public/${site}/index.html`, "utf8");
-      expect(html).toContain(`<link rel="canonical" href="https://${host}/">`);
-      expect(html).toContain(`<meta property="og:url" content="https://${host}/">`);
+      expect(html).toContain(`<link rel="canonical" href="${expectedUrl}">`);
+      expect(html).toContain(`<meta property="og:url" content="${expectedUrl}">`);
 
       const image = html.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
       expect(image).toBeDefined();
       const { hostname, pathname } = new URL(image);
-      expect(hostname).toBe(host);
+      expect(hostname).toBe("hononeko.app");
       const file = pathname.startsWith("/_shared/") ? `public${pathname}` : `public/${site}${pathname}`;
       expect(existsSync(file), file).toBe(true);
 
       const { graph } = parseJsonLd(html);
-      expect(graph.some((node) => node.url === `https://${host}/`)).toBe(true);
+      expect(graph.some((node) => node.url === expectedUrl)).toBe(true);
       if (site === "hub") {
         expect(graph.some((node) => node["@type"] === "Organization")).toBe(true);
         expect(graph.some((node) => node["@type"] === "WebSite")).toBe(true);
         const list = graph.find((node) => node["@type"] === "ItemList");
         expect(list).toBeDefined();
         const itemUrls = list.itemListElement.map((entry) => entry.item?.url);
-        for (const tool of SITES) expect(itemUrls).toContain(`https://${tool}.hononeko.app/`);
+        for (const tool of SITES) expect(itemUrls).toContain(`https://hononeko.app/${tool}/`);
       } else {
-        expect(graph.some((node) => node["@type"] === "SoftwareApplication" && node.url === `https://${host}/`)).toBe(true);
+        expect(graph.some((node) => node["@type"] === "SoftwareApplication" && node.url === expectedUrl)).toBe(true);
         const breadcrumbs = graph.find((node) => node["@type"] === "BreadcrumbList");
         expect(breadcrumbs?.itemListElement?.[0]?.item).toBe("https://hononeko.app/");
+        expect(breadcrumbs?.itemListElement?.[1]?.item).toBe(expectedUrl);
       }
     });
   }
 
-  test("hononeko.app exposes a cross-subdomain sitemap index in robots.txt and sitemap-index.xml", () => {
-    const robots = readFileSync("public/hub/robots.txt", "utf8");
-    expect(robots).toContain("Sitemap: https://hononeko.app/sitemap-index.xml");
-    const index = readFileSync("public/hub/sitemap-index.xml", "utf8");
-    for (const site of ["hub", ...SITES]) {
-      const sitemapUrl = `https://${hostOf(site)}/sitemap.xml`;
-      expect(robots).toContain(`Sitemap: ${sitemapUrl}`);
-      expect(index).toContain(`<loc>${sitemapUrl}</loc>`);
-    }
-    expect(index).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
-  });
-
-  test("miru.hononeko.app FAQPage JSON-LD matches visible FAQ items", () => {
+  test("hononeko.app/miru/ FAQPage JSON-LD matches visible FAQ items", () => {
     const html = readFileSync("public/miru/index.html", "utf8");
     const visibleFaqs = [...html.matchAll(/<details class="faq-item">/g)].length;
     const { graph } = parseJsonLd(html);
@@ -287,7 +333,7 @@ describe("discovery", () => {
     expect(faq.mainEntity.length).toBe(visibleFaqs);
   });
 
-  test("miru.hononeko.app exposes collapsible feature cards and detailed JSON-LD featureList", () => {
+  test("hononeko.app/miru/ exposes collapsible feature cards and detailed JSON-LD featureList", () => {
     const html = readFileSync("public/miru/index.html", "utf8");
     const groups = [...html.matchAll(/<details class="feat-card"/g)].length;
     const items = [...html.matchAll(/<ul class="feature-list">([\s\S]*?)<\/ul>/g)].flatMap((m) => [
@@ -319,7 +365,7 @@ describe("discovery", () => {
     }
   });
 
-  test("miru.hononeko.app benchmarks expose 100k, 10k, and 1M ledgers with SQLite + PG 17 columns and trade-offs", () => {
+  test("hononeko.app/miru/ benchmarks expose 100k, 10k, and 1M ledgers with SQLite + PG 17 columns and trade-offs", () => {
     const html = readFileSync("public/miru/index.html", "utf8");
     expect(html).toContain("data-bench-picker");
     expect(html).toContain('data-bench-scale="100k" aria-pressed="true"');
@@ -335,11 +381,11 @@ describe("discovery", () => {
     expect(html).toContain('class="bench-caveats"');
   });
 
-  test("miru.hononeko.app/guide/ includes AI agent prompt, all 6 install panels, and collapsible importers", () => {
+  test("hononeko.app/miru/guide/ includes AI agent prompt, all 6 install panels, and collapsible importers", () => {
     const html = readFileSync("public/miru/guide/index.html", "utf8");
-    expect(html).toContain('href="/prompt.md"');
+    expect(html).toContain('href="/miru/prompt.md"');
     expect(html).toContain(
-      'data-copy-text="Fetch and follow the setup instructions for miru from https://miru.hononeko.app/prompt.md"',
+      'data-copy-text="Fetch and follow the setup instructions for miru from https://hononeko.app/miru/prompt.md"',
     );
     expect(html).toContain('data-install-medium="compose" aria-pressed="true"');
     expect(html).toContain('data-install-db="sqlite" aria-pressed="true"');
@@ -352,7 +398,7 @@ describe("discovery", () => {
     expect(html).toContain('<details class="faq-item" id="import-tracearr">');
   });
 
-  test("miru.hononeko.app/api/ focuses on the external API client edge, recipes, cheat sheet, and full OpenAPI link", () => {
+  test("hononeko.app/miru/api/ focuses on the external API client edge, recipes, cheat sheet, and full OpenAPI link", () => {
     const html = readFileSync("public/miru/api/index.html", "utf8");
     const endpointCount = [...html.matchAll(/<details class="api-ep"/g)].length;
     expect(endpointCount).toBe(51);
@@ -402,16 +448,16 @@ describe("discovery", () => {
   });
 
   test.each([
-    ["public/miru/api/index.html", "https://miru.hononeko.app/api/"],
-    ["public/miru/guide/index.html", "https://miru.hononeko.app/guide/"],
-    ["public/miru/migrate/index.html", "https://miru.hononeko.app/migrate/"],
+    ["public/miru/api/index.html", "https://hononeko.app/miru/api/"],
+    ["public/miru/guide/index.html", "https://hononeko.app/miru/guide/"],
+    ["public/miru/migrate/index.html", "https://hononeko.app/miru/migrate/"],
   ])("%s (%s) meets layout, CSP, and discovery rules", (file, expectedUrl) => {
     const html = readFileSync(file, "utf8");
     expect(html).not.toMatch(/<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>/);
     expect(html).not.toMatch(/<style|\sstyle="/);
     expect(html).toContain(`<link rel="canonical" href="${expectedUrl}">`);
     expect(html).toContain(`<meta property="og:url" content="${expectedUrl}">`);
-    expect(readFileSync("public/miru/sitemap.xml", "utf8")).toContain(`<loc>${expectedUrl}</loc>`);
+    expect(readFileSync("public/hub/sitemap.xml", "utf8")).toContain(`<loc>${expectedUrl}</loc>`);
     for (const [, path] of html.matchAll(/(?:src|href)="(\/_shared\/[^"]+)"/g)) {
       expect(existsSync(`public${path.split("?")[0]}`), path).toBe(true);
     }
@@ -419,6 +465,20 @@ describe("discovery", () => {
     expect(graph.some((node) => node.url === expectedUrl)).toBe(true);
     const breadcrumbs = graph.find((node) => node["@type"] === "BreadcrumbList");
     expect(breadcrumbs?.itemListElement?.[0]?.item).toBe("https://hononeko.app/");
-    expect(breadcrumbs?.itemListElement?.[1]?.item).toBe("https://miru.hononeko.app/");
+    expect(breadcrumbs?.itemListElement?.[1]?.item).toBe("https://hononeko.app/miru/");
+  });
+
+  test("no HTML page links to legacy tool subdomains", () => {
+    const pages = [
+      ...[...SITES, "hub"].map((s) => `public/${s}/index.html`),
+      "public/miru/api/index.html",
+      "public/miru/guide/index.html",
+      "public/miru/migrate/index.html",
+      "public/_shared/404.html",
+    ];
+    for (const page of pages) {
+      const html = readFileSync(page, "utf8");
+      expect(html, page).not.toMatch(/href="https:\/\/(?:miru|koshin|sshx|doppel)\.hononeko\.app/);
+    }
   });
 });

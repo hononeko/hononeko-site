@@ -87,6 +87,6 @@ Ask the user whether they want to:
 
 ## References
 
-- Homepage: https://doppel.hononeko.app/
+- Homepage: https://hononeko.app/doppel/
 - Repository & README: https://github.com/hononeko/doppel
 - Releases: https://github.com/hononeko/doppel/releases/latest

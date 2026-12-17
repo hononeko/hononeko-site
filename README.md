@@ -2,17 +2,17 @@
 
 Landing pages for hononeko tools, served by one Cloudflare Worker:
 
-| Host | Page |
+| URL | Page |
 | :--- | :--- |
-| [hononeko.app](https://hononeko.app) | The hub, listing every tool |
-| [sshx.hononeko.app](https://sshx.hononeko.app) | [sshx](https://github.com/hononeko/sshx) |
-| [doppel.hononeko.app](https://doppel.hononeko.app) | [doppel](https://github.com/hononeko/doppel) |
-| [koshin.hononeko.app](https://koshin.hononeko.app) | [koshin](https://github.com/hononeko/koshin) |
-| [miru.hononeko.app](https://miru.hononeko.app) | [miru](https://github.com/hononeko/miru) |
+| [hononeko.app](https://hononeko.app/) | The hub, listing every tool |
+| [hononeko.app/sshx/](https://hononeko.app/sshx/) | [sshx](https://github.com/hononeko/sshx) |
+| [hononeko.app/doppel/](https://hononeko.app/doppel/) | [doppel](https://github.com/hononeko/doppel) |
+| [hononeko.app/koshin/](https://hononeko.app/koshin/) | [koshin](https://github.com/hononeko/koshin) |
+| [hononeko.app/miru/](https://hononeko.app/miru/) | [miru](https://github.com/hononeko/miru) |
 
 ## How it works
 
-`public/` holds one folder per site plus `_shared/`, the theme every site uses. The Worker (`src/worker.js`) picks the folder from the first label of the hostname, so `sshx.hononeko.app/` serves `public/sshx/index.html`, and serves `/_shared/` on every host. The custom domains in `wrangler.jsonc` are proxied by Cloudflare, which creates their DNS records and certificates on deploy.
+`public/` holds `hub/` (the apex root, `robots.txt`, and `sitemap.xml`), one folder per tool (`sshx/`, `doppel/`, `koshin/`, `miru/`), and `_shared/`, the theme every page uses. The Worker (`src/worker.js`) serves `public/hub/` at `hononeko.app/`, serves `public/<tool>/` directly at `hononeko.app/<tool>/`, and permanently redirects (`301`) legacy `<tool>.hononeko.app/*` subdomains to `https://hononeko.app/<tool>/*`. Custom domains in `wrangler.jsonc` are proxied by Cloudflare, which keeps DNS records and certificates active for both the apex and the permanent subdomain redirects.
 
 ## The theme
 
@@ -32,12 +32,12 @@ A new page should reuse the hero, `.card`, `.grid`, `.install` and `pre.term` bl
 
 ## Adding a tool
 
-1. Add `public/<tool>/index.html`, starting from `public/sshx/index.html`, and put its images in `public/_shared/` (screenshots in `screenshots/<tool>.png`). Copy `robots.txt` and `sitemap.xml` from `public/sshx/` and change the host in each; update the page's canonical URL, Open Graph tags and JSON-LD the same way.
+1. Add `public/<tool>/index.html` and `public/<tool>/prompt.md`, starting from `public/sshx/index.html`, and put its images in `public/_shared/` (screenshots in `screenshots/<tool>.png`). Set the canonical URL, Open Graph tags, and JSON-LD to `https://hononeko.app/<tool>/`.
 2. Add the tool to `SITES` in `src/worker.js`.
-3. Add `<tool>.hononeko.app` to `routes` in `wrangler.jsonc`.
-4. Add a card (and JSON-LD `ItemList` entry) to `public/hub/index.html`, register the tool's sitemap in `public/hub/sitemap-index.xml` and `public/hub/robots.txt`, and add a link in the other pages' footers.
+3. Add `<tool>.hononeko.app` to `routes` in `wrangler.jsonc` (for permanent `301` redirect support).
+4. Add a card (and JSON-LD `ItemList` entry) to `public/hub/index.html`, add `https://hononeko.app/<tool>/` to `public/hub/sitemap.xml`, and add a link in the other pages' footers.
 
-The tests check that every site has a page and a custom domain.
+The tests check that every site has a page, prompt, sitemap entry, and custom domain.
 
 ## Development
 
@@ -45,16 +45,12 @@ The tests check that every site has a page and a custom domain.
 git config core.hooksPath .githooks
 bun install
 
-bun run dev           # hub at http://localhost:8787
-bun run dev:sshx      # the sshx page
-bun run dev:doppel    # the doppel page
-bun run dev:koshin    # the koshin page
-bun run dev:miru      # the miru page
+bun run dev           # entire site at http://localhost:8787 (/, /miru/, /koshin/, /sshx/, /doppel/)
 bun run test          # or test:coverage
 bun run check         # builds the deploy bundle without uploading it
 ```
 
-`wrangler dev` sends every request with the host of the first route, so pick the site with `--host` (the `dev:*` scripts). Run one `wrangler dev` at a time: they share local state.
+Run one `wrangler dev` at a time: they share local state. To test a legacy subdomain `301` redirect locally, pass `--host <tool>.hononeko.app` (e.g. `bun run dev:miru`).
 
 ## Deploying
 

@@ -9,15 +9,15 @@
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru API · REST &amp; SSE Reference">
   <meta property="og:description" content="OpenAPI 3.1 REST and SSE reference and integration guide for miru API clients: authentication, integration recipes, RFC 7807 errors, live stream events, and 51 consumer endpoints.">
-  <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
+  <meta property="og:image" content="https://hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="hononeko">
-  <meta property="og:url" content="https://miru.hononeko.app/api/">
+  <meta property="og:url" content="https://hononeko.app/miru/api/">
   <meta property="og:image:alt" content="The miru Live Activity desktop dashboard showing active Plex and Jellyfin streams, bandwidth, and playback history.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://miru.hononeko.app/api/">
+  <link rel="canonical" href="https://hononeko.app/miru/api/">
   <link rel="icon" href="/_shared/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,22 +30,22 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "@id": "https://miru.hononeko.app/api/#article",
+        "@id": "https://hononeko.app/miru/api/#article",
         "headline": "miru REST & SSE API Reference",
         "description": "OpenAPI 3.1 REST and Server-Sent Events API reference and integration guide for Miru API clients, covering authentication, recipes, RFC 7807 Problem Details, and 51 external client endpoints (with the full 142-endpoint schema in openapi.yaml).",
-        "url": "https://miru.hononeko.app/api/",
-        "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
+        "url": "https://hononeko.app/miru/api/",
+        "image": "https://hononeko.app/_shared/screenshots/miru-web.png",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://miru.hononeko.app/#website",
-          "name": "miru",
-          "url": "https://miru.hononeko.app/"
+          "@id": "https://hononeko.app/#website",
+          "name": "hononeko",
+          "url": "https://hononeko.app/"
         },
         "about": {
           "@type": "SoftwareApplication",
-          "@id": "https://miru.hononeko.app/#software",
+          "@id": "https://hononeko.app/miru/#software",
           "name": "miru",
-          "url": "https://miru.hononeko.app/"
+          "url": "https://hononeko.app/miru/"
         },
         "author": {
           "@type": "Organization",
@@ -74,13 +74,13 @@
             "@type": "ListItem",
             "position": 2,
             "name": "miru",
-            "item": "https://miru.hononeko.app/"
+            "item": "https://hononeko.app/miru/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "REST API",
-            "item": "https://miru.hononeko.app/api/"
+            "item": "https://hononeko.app/miru/api/"
           }
         ]
       }
@@ -94,13 +94,13 @@
   <header class="hero hero-docs">
     <div class="wrap wrap-wide">
       <nav class="nav" aria-label="Main">
-        <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
+        <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
         <ul>
-          <li><a href="/">miru</a></li>
-          <li><a href="/guide/">Guide</a></li>
-          <li><a href="/migrate/">Migrate</a></li>
-          <li><a href="/api/" aria-current="page">API</a></li>
-          <li><a href="/#benchmarks">Benchmarks</a></li>
+          <li><a href="/miru/">miru</a></li>
+          <li><a href="/miru/guide/">Guide</a></li>
+          <li><a href="/miru/migrate/">Migrate</a></li>
+          <li><a href="/miru/api/" aria-current="page">API</a></li>
+          <li><a href="/miru/#benchmarks">Benchmarks</a></li>
           <li><a href="https://github.com/hononeko/miru">GitHub</a></li>
         </ul>
       </nav>
@@ -191,7 +191,7 @@
             <h2>Developer Integration Guide</h2>
             <a class="api-section-link" href="https://github.com/hononeko/miru/blob/main/docs/integrating.md">Full guide on GitHub <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="api-group-desc">Build external API clients against Miru's versioned <code>/api/v1</code> consumer edge to work uniformly across Plex, Jellyfin, Silo, and future media servers. Legacy Tautulli-only tools can continue using opt-in <a href="/migrate/"><code>/tautulli/{serverRef}/api/v2</code></a>.</p>
+          <p class="api-group-desc">Build external API clients against Miru's versioned <code>/api/v1</code> consumer edge to work uniformly across Plex, Jellyfin, Silo, and future media servers. Legacy Tautulli-only tools can continue using opt-in <a href="/miru/migrate/"><code>/tautulli/{serverRef}/api/v2</code></a>.</p>
 
           <dl class="conv-list api-primitives">
             <div class="conv-item">
@@ -2620,14 +2620,14 @@ export function verifyMiruSignature(rawBody, header, secret) {
 
   <footer class="foot">
     <div class="wrap wrap-wide">
-      <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
+      <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
       <nav aria-label="Footer">
-        <a href="/">miru</a>
-        <a href="/guide/">Setup Guide</a>
-        <a href="/migrate/">Migration Guide</a>
-        <a href="https://sshx.hononeko.app/">sshx</a>
-        <a href="https://doppel.hononeko.app/">doppel</a>
-        <a href="https://koshin.hononeko.app/">koshin</a>
+        <a href="/miru/">miru</a>
+        <a href="/miru/guide/">Setup Guide</a>
+        <a href="/miru/migrate/">Migration Guide</a>
+        <a href="/sshx/">sshx</a>
+        <a href="/doppel/">doppel</a>
+        <a href="/koshin/">koshin</a>
         <a href="https://github.com/hononeko/miru">Source</a>
         <a href="https://github.com/hononeko/miru/blob/main/docs/integrating.md">Integration Guide</a>
         <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">Webhooks</a>

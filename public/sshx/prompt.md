@@ -83,6 +83,6 @@ sshx ls
 
 ## References
 
-- Homepage: https://sshx.hononeko.app/
+- Homepage: https://hononeko.app/sshx/
 - Repository & README: https://github.com/hononeko/sshx
 - Releases: https://github.com/hononeko/sshx/releases/latest
