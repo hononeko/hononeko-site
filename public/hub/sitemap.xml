@@ -2,6 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hononeko.app/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://hononeko.app/miru/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://hononeko.app/miru/guide/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://hononeko.app/miru/migrate/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://hononeko.app/miru/api/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://hononeko.app/koshin/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://hononeko.app/sshx/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://hononeko.app/doppel/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

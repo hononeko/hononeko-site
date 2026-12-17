@@ -110,7 +110,7 @@ Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPR
 
 ## References
 
-- Homepage: https://miru.hononeko.app/
+- Homepage: https://hononeko.app/miru/
 - Repository & README: https://github.com/hononeko/miru
 - Docker Compose template (SQLite, PostgreSQL, OIDC): https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml
 - Helm chart README: https://github.com/hononeko/miru/blob/main/charts/miru/README.md

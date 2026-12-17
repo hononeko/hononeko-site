@@ -102,7 +102,7 @@ Remind the user to point their GitHub/GitLab repository or App webhook at `/webh
 
 ## References
 
-- Homepage: https://koshin.hononeko.app/
+- Homepage: https://hononeko.app/koshin/
 - Repository & README: https://github.com/hononeko/koshin
 - Helm chart README (profiles, values, sizing, backups): https://github.com/hononeko/koshin/blob/main/charts/koshin/README.md
 - Deployment guide (Helm, Kustomize, Valkey, HTTP/2 & HTTP/3): https://github.com/hononeko/koshin/blob/main/docs/deployment.md

@@ -14,8 +14,8 @@ Developers and self-hosters (homelab operators) who land on a tool's subdomain o
 
 `hononeko-site` is the public web home and open-source project showcase for `hononeko`. It serves:
 
-- **Hub (`hononeko.app`):** an index of hononeko's open-source homelab and everyday developer tools, linking each tool to its dedicated subdomain.
-- **Tool landing pages (`<tool>.hononeko.app`):** focused pages for individual projects — currently `sshx` (SSH host manager TUI/CLI), `doppel` (per-folder Git account manager), `koshin` (scale-to-zero Kubernetes Renovate orchestrator), and `miru` (media server telemetry, live stream monitor, and library analytics).
+- **Hub (`hononeko.app/`):** an index of hononeko's open-source homelab and everyday developer tools, linking each tool to its path under `hononeko.app/<tool>/`.
+- **Tool landing pages (`hononeko.app/<tool>/`):** focused pages for individual projects — currently `sshx` (SSH host manager TUI/CLI), `doppel` (per-folder Git account manager), `koshin` (scale-to-zero Kubernetes Renovate orchestrator), and `miru` (media server telemetry, live stream monitor, and library analytics). Legacy `<tool>.hononeko.app` subdomains permanently `301` redirect to `https://hononeko.app/<tool>/`.
 
 Success means a first-time visitor immediately understands what a project does, sees accurate technical facts and quick-start install paths, and can move straight to installing it or reading the source/docs without friction.
 
@@ -26,8 +26,8 @@ A personal/organization showcase of open-source homelab and everyday developer p
 ## Operating Context
 
 - Visitors are technical users accustomed to evaluating open-source software via GitHub READMEs, CLI snippets, Docker/Helm commands, and release pages.
-- Sites are hosted independently per subdomain (`hononeko.app`, `sshx.hononeko.app`, `doppel.hononeko.app`, `koshin.hononeko.app`, `miru.hononeko.app`) from a single Cloudflare Worker (`src/worker.js`) backed by static assets in `public/`.
-- Each tool page links to other tools and the hub by full `https://<host>/` URLs; there is no cross-site SPA routing.
+- All pages are served under the apex domain (`hononeko.app/`, `/miru/`, `/koshin/`, `/sshx/`, `/doppel/`) from a single Cloudflare Worker (`src/worker.js`) backed by static assets in `public/`, with permanent `301` redirects from legacy `<tool>.hononeko.app` subdomains.
+- Pages link across the hub and tools via root-relative paths (`/`, `/miru/`, `/miru/guide/`, etc.).
 - Every push to `main` deploys directly to production via GitHub Actions; quality gates (`oxlint`, `bun run test:coverage` with 80% diff coverage, `bun run check`) must pass before commit.
 
 ## Capabilities and Constraints
@@ -35,9 +35,9 @@ A personal/organization showcase of open-source homelab and everyday developer p
 - **Static assets via one Cloudflare Worker:** `public/<site>/` per host, with shared assets in `public/_shared/` bypassing the Worker (`run_worker_first: ["/*", "!/_shared/*"]`) to stay within Cloudflare's Free plan limits and cache for one day.
 - **Strict Content-Security-Policy:** `default-src 'self'`, no inline scripts or inline styles (except `application/ld+json` structured data). All scripts live in `public/_shared/site.js` and shared styles in `public/_shared/theme.css`.
 - **No third-party requests:** all fonts, scripts, and images are self-hosted. The sole exception is cookieless Cloudflare Web Analytics (`static.cloudflareinsights.com` and `cloudflareinsights.com`).
-- **Discoverability:** every site maintains its own `robots.txt` and `sitemap.xml`, canonical URL, Open Graph tags with an image, and JSON-LD metadata.
+- **Discoverability:** `hononeko.app` maintains one unified `robots.txt` and `sitemap.xml` (`public/hub/`), and every page declares its canonical URL, Open Graph tags with an image, and JSON-LD metadata.
 - **Accurate, README-synced copy:** claims, install commands, requirements, and feature descriptions on each tool page must match that tool's upstream README and documentation.
-- **Local dev:** `bun run dev` (hub) and `bun run dev:<tool>` (`wrangler dev --host <tool>.hononeko.app`, one instance at a time).
+- **Local dev:** `bun run dev` serves the entire site at `http://localhost:8787` (`/`, `/miru/`, `/koshin/`, `/sshx/`, `/doppel/`).
 
 ## Brand Commitments
 
@@ -57,7 +57,7 @@ A personal/organization showcase of open-source homelab and everyday developer p
 1. **Clarity in 30 seconds:** Lead every tool page with what it does, who/what environment it runs in, and a copyable install or quick-start command.
 2. **README-truth over marketing:** Every feature claim, requirement, and benchmark must trace directly to the tool's actual repository and documentation; never invent testimonials, metrics, or capabilities.
 3. **Zero bloat, zero third-party baggage:** Stay static, self-hosted, and CSP-strict so pages load fast and respect visitor privacy.
-4. **One family, separate homes:** Keep each tool self-contained on its own subdomain while preserving the shared `hononeko` identity across the suite.
+4. **One family, one home:** Keep all tools unified under `hononeko.app/<tool>/` with shared navigation and identity while preserving permanent `301` redirects from legacy subdomains.
 
 ## Accessibility & Inclusion
 

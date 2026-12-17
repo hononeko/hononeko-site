@@ -1,5 +1,0 @@
-# Cloudflare adds its managed AI crawler rules on top of this file.
-User-agent: *
-Allow: /
-
-Sitemap: https://sshx.hononeko.app/sitemap.xml

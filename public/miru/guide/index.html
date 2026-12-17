@@ -9,15 +9,15 @@
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru Setup Guide · Install &amp; History Import">
   <meta property="og:description" content="Choose Docker Compose, Docker CLI, or Kubernetes Helm with SQLite or PostgreSQL, connect media servers via UI or env vars, and import history from Tautulli or Tracearr.">
-  <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
+  <meta property="og:image" content="https://hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="hononeko">
-  <meta property="og:url" content="https://miru.hononeko.app/guide/">
+  <meta property="og:url" content="https://hononeko.app/miru/guide/">
   <meta property="og:image:alt" content="The miru Live Activity desktop dashboard showing active Plex and Jellyfin streams, bandwidth, and playback history.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://miru.hononeko.app/guide/">
+  <link rel="canonical" href="https://hononeko.app/miru/guide/">
   <link rel="icon" href="/_shared/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,22 +30,22 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "@id": "https://miru.hononeko.app/guide/#article",
+        "@id": "https://hononeko.app/miru/guide/#article",
         "headline": "miru Install & History Import Guide (Docker Compose, Docker CLI, Kubernetes Helm)",
         "description": "Interactive setup guide to deploying miru with Docker Compose, Docker CLI, or Kubernetes Helm using SQLite or PostgreSQL, connecting Plex, Jellyfin, and Silo servers, and importing Tautulli or Tracearr watch history.",
-        "url": "https://miru.hononeko.app/guide/",
-        "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
+        "url": "https://hononeko.app/miru/guide/",
+        "image": "https://hononeko.app/_shared/screenshots/miru-web.png",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://miru.hononeko.app/#website",
-          "name": "miru",
-          "url": "https://miru.hononeko.app/"
+          "@id": "https://hononeko.app/#website",
+          "name": "hononeko",
+          "url": "https://hononeko.app/"
         },
         "about": {
           "@type": "SoftwareApplication",
-          "@id": "https://miru.hononeko.app/#software",
+          "@id": "https://hononeko.app/miru/#software",
           "name": "miru",
-          "url": "https://miru.hononeko.app/"
+          "url": "https://hononeko.app/miru/"
         },
         "author": {
           "@type": "Organization",
@@ -63,7 +63,7 @@
       },
       {
         "@type": "HowTo",
-        "@id": "https://miru.hononeko.app/guide/#howto",
+        "@id": "https://hononeko.app/miru/guide/#howto",
         "name": "How to install miru and import history from Tautulli or Tracearr",
         "description": "Deploy miru with Docker Compose, Docker CLI, or Kubernetes Helm (SQLite or PostgreSQL), connect Plex, Jellyfin, or Silo via the Admin UI or environment variables, and optionally import existing history.",
         "step": [
@@ -102,13 +102,13 @@
             "@type": "ListItem",
             "position": 2,
             "name": "miru",
-            "item": "https://miru.hononeko.app/"
+            "item": "https://hononeko.app/miru/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Setup Guide",
-            "item": "https://miru.hononeko.app/guide/"
+            "item": "https://hononeko.app/miru/guide/"
           }
         ]
       }
@@ -122,12 +122,12 @@
   <header class="hero hero-docs">
     <div class="wrap">
       <nav class="nav" aria-label="Main">
-        <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
+        <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
         <ul>
-          <li><a href="/">miru</a></li>
-          <li><a href="/guide/" aria-current="page">Guide</a></li>
-          <li><a href="/migrate/">Migrate</a></li>
-          <li><a href="/api/">API</a></li>
+          <li><a href="/miru/">miru</a></li>
+          <li><a href="/miru/guide/" aria-current="page">Guide</a></li>
+          <li><a href="/miru/migrate/">Migrate</a></li>
+          <li><a href="/miru/api/">API</a></li>
           <li><a href="https://github.com/hononeko/miru">GitHub</a></li>
         </ul>
       </nav>
@@ -157,9 +157,9 @@
         <div class="agent-setup agent-setup-surface">
           <div class="agent-meta">
             <span class="agent-label">Using an AI agent?</span>
-            <a class="agent-link" href="/prompt.md">prompt.md</a>
+            <a class="agent-link" href="/miru/prompt.md">prompt.md</a>
           </div>
-          <button class="copy btn-agent" type="button" data-copy-text="Fetch and follow the setup instructions for miru from https://miru.hononeko.app/prompt.md">Copy prompt</button>
+          <button class="copy btn-agent" type="button" data-copy-text="Fetch and follow the setup instructions for miru from https://hononeko.app/miru/prompt.md">Copy prompt</button>
         </div>
 
         <div class="install-picker" data-install-picker>
@@ -484,7 +484,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
           <details class="faq-item" id="import-tautulli">
             <summary class="faq-q">Import watch history from Tautulli (SQLite)</summary>
             <div class="faq-a">
-              <p>Miru reads your <code>tautulli.db</code> file in read-only mode, previews matched users and plays before writing, and uses <code>WATCHED_THRESHOLD_PERCENT</code> (default <code>85</code>). In <a href="/#benchmarks">benchmarks</a>, 100,000 plays import in 13.5 s on SQLite and 21.2 s on PostgreSQL.</p>
+              <p>Miru reads your <code>tautulli.db</code> file in read-only mode, previews matched users and plays before writing, and uses <code>WATCHED_THRESHOLD_PERCENT</code> (default <code>85</code>). In <a href="/miru/#benchmarks">benchmarks</a>, 100,000 plays import in 13.5 s on SQLite and 21.2 s on PostgreSQL.</p>
 
               <h3>Option A · Admin UI (recommended)</h3>
               <p>Open <strong>Admin → History Importers → Tautulli</strong> and select <code>tautulli.db</code>. The browser gzips and uploads 8 MiB chunks up to <code>1 GiB</code> uncompressed by default (configurable up to <code>4 GiB</code> via <code>TAUTULLI_MAX_IMPORT_BYTES</code>), bypassing reverse-proxy upload caps. Run <strong>Dry run</strong> to verify counts, then start the async import.</p>
@@ -506,7 +506,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
   -v "$(pwd)/tautulli.db:/import/tautulli.db:ro" \
   miru import tautulli --file /import/tautulli.db</pre>
 
-              <p class="guide-note">Automating over HTTP? See the chunked upload and job endpoints in the full <a href="/api/#full-spec">OpenAPI 3.1 contract</a>. After importing, use the <a href="/migrate/#tautulli-api">Tautulli API v2 migration guide</a> to repoint Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant.</p>
+              <p class="guide-note">Automating over HTTP? See the chunked upload and job endpoints in the full <a href="/miru/api/#full-spec">OpenAPI 3.1 contract</a>. After importing, use the <a href="/miru/migrate/#tautulli-api">Tautulli API v2 migration guide</a> to repoint Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant.</p>
             </div>
           </details>
 
@@ -537,7 +537,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
 <span class="p">$ </span>docker compose run --rm -e TRACEARR_API_TOKEN="&lt;tracearr-api-token&gt;" \
   miru import tracearr --url http://tracearr:3000 --auto-map</pre>
 
-              <p class="guide-note">You can also run inspection and async import jobs over HTTP with <code>POST /api/v1/admin/imports/tracearr/inspect</code> and <code>POST /api/v1/admin/imports/tracearr/jobs</code> in the full <a href="/api/#full-spec">OpenAPI 3.1 contract</a>.</p>
+              <p class="guide-note">You can also run inspection and async import jobs over HTTP with <code>POST /api/v1/admin/imports/tracearr/inspect</code> and <code>POST /api/v1/admin/imports/tracearr/jobs</code> in the full <a href="/miru/api/#full-spec">OpenAPI 3.1 contract</a>.</p>
             </div>
           </details>
         </div>
@@ -547,14 +547,14 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
 
   <footer class="foot">
     <div class="wrap">
-      <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
+      <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
       <nav aria-label="Footer">
-        <a href="/">miru</a>
-        <a href="/migrate/">Migration Guide</a>
-        <a href="/api/">API Docs</a>
-        <a href="https://sshx.hononeko.app/">sshx</a>
-        <a href="https://doppel.hononeko.app/">doppel</a>
-        <a href="https://koshin.hononeko.app/">koshin</a>
+        <a href="/miru/">miru</a>
+        <a href="/miru/migrate/">Migration Guide</a>
+        <a href="/miru/api/">API Docs</a>
+        <a href="/sshx/">sshx</a>
+        <a href="/doppel/">doppel</a>
+        <a href="/koshin/">koshin</a>
         <a href="https://github.com/hononeko/miru">Source</a>
         <a href="https://github.com/hononeko/miru/blob/main/LICENSE">Apache-2.0 License</a>
       </nav>

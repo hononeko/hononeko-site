@@ -9,15 +9,15 @@
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru — Plex, Jellyfin &amp; Silo Monitor &amp; Analytics">
   <meta property="og:description" content="Fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics for Plex, Jellyfin, and Silo.">
-  <meta property="og:image" content="https://miru.hononeko.app/_shared/screenshots/miru-web.png">
+  <meta property="og:image" content="https://hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="hononeko">
-  <meta property="og:url" content="https://miru.hononeko.app/">
+  <meta property="og:url" content="https://hononeko.app/miru/">
   <meta property="og:image:alt" content="The miru Live Activity desktop dashboard showing active Plex and Jellyfin streams, LAN and WAN bandwidth, live stream delivery breakdown, and recently watched plays.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://miru.hononeko.app/">
+  <link rel="canonical" href="https://hononeko.app/miru/">
   <link rel="icon" href="/_shared/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,9 +30,9 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://miru.hononeko.app/#website",
-        "name": "miru",
-        "url": "https://miru.hononeko.app/",
+        "@id": "https://hononeko.app/#website",
+        "name": "hononeko",
+        "url": "https://hononeko.app/",
         "publisher": {
           "@type": "Organization",
           "@id": "https://hononeko.app/#organization",
@@ -43,16 +43,16 @@
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://miru.hononeko.app/#software",
+        "@id": "https://hononeko.app/miru/#software",
         "name": "miru",
         "alternateName": [
           "Miru",
           "Miru Media Server Monitor"
         ],
         "description": "Fast, security-hardened media server monitor and analytics service for Plex, Jellyfin, and Silo with sub-second SSE live stream telemetry, searchable playback history, Year in Review, library bundles and Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, deep-links, and personal request follow-through), automated stream guardrails, OIDC and library-section RBAC, Tautulli /api/v2 compatibility, Tautulli and Tracearr importers, OpenAPI 3.1 REST API, 30+ signed webhooks, Prometheus metrics, and zero-downtime SQLite and encrypted S3 backups.",
-        "url": "https://miru.hononeko.app/",
-        "image": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
-        "screenshot": "https://miru.hononeko.app/_shared/screenshots/miru-web.png",
+        "url": "https://hononeko.app/miru/",
+        "image": "https://hononeko.app/_shared/screenshots/miru-web.png",
+        "screenshot": "https://hononeko.app/_shared/screenshots/miru-web.png",
         "applicationCategory": "MultimediaApplication",
         "applicationSubCategory": "Media Server Monitoring and Analytics",
         "operatingSystem": "Linux, Kubernetes, Docker",
@@ -63,7 +63,7 @@
         "softwareHelp": {
           "@type": "WebPage",
           "name": "miru REST & SSE API Reference",
-          "url": "https://miru.hononeko.app/api/"
+          "url": "https://hononeko.app/miru/api/"
         },
         "featureList": [
           "Multi-server monitoring for Plex, Jellyfin, and Silo in one instance (default 10 servers, up to 50) with no Jellyfin or Silo server plugin required",
@@ -113,7 +113,7 @@
             "@type": "ListItem",
             "position": 2,
             "name": "miru",
-            "item": "https://miru.hononeko.app/"
+            "item": "https://hononeko.app/miru/"
           }
         ]
       },
@@ -204,14 +204,14 @@
   <header class="hero">
     <div class="wrap">
       <nav class="nav" aria-label="Main">
-        <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
+        <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
         <ul>
           <li><a href="#features">Features</a></li>
           <li><a href="#compare">Compare</a></li>
           <li><a href="#benchmarks">Benchmarks</a></li>
-          <li><a href="/guide/">Guide</a></li>
-          <li><a href="/migrate/">Migrate</a></li>
-          <li><a href="/api/">API</a></li>
+          <li><a href="/miru/guide/">Guide</a></li>
+          <li><a href="/miru/migrate/">Migrate</a></li>
+          <li><a href="/miru/api/">API</a></li>
           <li><a href="https://github.com/hononeko/miru">GitHub</a></li>
         </ul>
       </nav>
@@ -228,13 +228,13 @@
         <div class="agent-setup">
           <div class="agent-meta">
             <span class="agent-label">Using an AI agent?</span>
-            <a class="agent-link" href="/prompt.md">prompt.md</a>
+            <a class="agent-link" href="/miru/prompt.md">prompt.md</a>
           </div>
-          <button class="copy btn-agent" type="button" data-copy-text="Fetch and follow the setup instructions for miru from https://miru.hononeko.app/prompt.md">Copy prompt</button>
+          <button class="copy btn-agent" type="button" data-copy-text="Fetch and follow the setup instructions for miru from https://hononeko.app/miru/prompt.md">Copy prompt</button>
         </div>
 
         <div class="actions">
-          <a class="btn btn-primary" href="/guide/">Install &amp; Import Guide</a>
+          <a class="btn btn-primary" href="/miru/guide/">Install &amp; Import Guide</a>
           <a class="btn btn-ghost" href="https://github.com/hononeko/miru">View on GitHub</a>
         </div>
       </div>
@@ -377,7 +377,7 @@
                 <li><strong>Opt-in native Seerr integration:</strong> Enable <code>ENABLE_SEERR_INTEGRATION=true</code> to connect Overseerr, Jellyseerr, or Seerr with AES-256-GCM encrypted API keys for scheduled request sync, browser deep-links (<code>externalUrl</code> with opt-in viewer visibility) and RBAC-scoped requester provenance in media details, and a personal <strong>Your Requests</strong> follow-through card on <code>/profile</code>.</li>
                 <li><strong>Drop-in Tautulli API compatibility:</strong> Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoints supporting Kometa, Seerr (including <code>/tautulli/&lt;slug&gt;/info</code> deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant.</li>
                 <li><strong>Tautulli SQLite history importer:</strong> Import existing <code>tautulli.db</code> history via read-only CLI or browser-gzipped chunked Admin UI uploads up to 1 GiB by default.</li>
-                <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI, with dry-run previews and idempotent re-runs. See the <a href="/migrate/">migration &amp; compatibility guide</a>.</li>
+                <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI, with dry-run previews and idempotent re-runs. See the <a href="/miru/migrate/">migration &amp; compatibility guide</a>.</li>
               </ul>
             </div>
           </details>
@@ -391,7 +391,7 @@
             </summary>
             <div class="feat-body">
               <ul class="feature-list">
-                <li><strong>Versioned OpenAPI 3.1 REST &amp; SSE API:</strong> One unified <code>/api/v1</code> contract across Plex, Jellyfin, and Silo (served at <code>/api/v1/openapi.yaml</code>) with SemVer stability guarantees and capability discovery. Browse the <a href="/api/">REST &amp; SSE API reference</a>.</li>
+                <li><strong>Versioned OpenAPI 3.1 REST &amp; SSE API:</strong> One unified <code>/api/v1</code> contract across Plex, Jellyfin, and Silo (served at <code>/api/v1/openapi.yaml</code>) with SemVer stability guarantees and capability discovery. Browse the <a href="/miru/api/">REST &amp; SSE API reference</a>.</li>
                 <li><strong>Canonical cross-server GUID lookup:</strong> Resolve items across connected servers by TMDB, TVDB, IMDb, or MusicBrainz ID via <code>GET /api/v1/media/resolve</code>, alongside ranked <code>/api/v1/stats/top</code> queries.</li>
                 <li><strong>30+ HMAC-SHA256 signed webhooks:</strong> Subscribe to playback, transcode, buffering, bandwidth, guardrail, server health, library, user, auth, import, and backup events with server scoping, cooldowns, retries, and a 1,000-entry delivery log. See the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</li>
                 <li><strong>Prometheus metrics &amp; task scheduler:</strong> Export opt-in Prometheus <code>GET /metrics</code> with a bundled Grafana dashboard and manage scheduled background jobs and run history in Admin → Tasks.</li>
@@ -981,7 +981,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Quick start with Docker Compose &amp; Kubernetes</h2>
-          <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex, Jellyfin, or Silo from Admin. See the full <a href="/guide/">Docker Compose, Kubernetes &amp; History Import Guide</a> (covering PostgreSQL, UID <code>10001</code> bind mounts, OIDC, and Tautulli/Tracearr imports) or the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
+          <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex, Jellyfin, or Silo from Admin. See the full <a href="/miru/guide/">Docker Compose, Kubernetes &amp; History Import Guide</a> (covering PostgreSQL, UID <code>10001</code> bind mounts, OIDC, and Tautulli/Tracearr imports) or the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
         </div>
 <pre class="term" tabindex="0"><span class="p">$ </span>mkdir miru &amp;&amp; cd miru
 <span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/hononeko/miru/main/docs/docker-compose.yml
@@ -1006,7 +1006,7 @@ EOF
             <div class="faq-a">
               <p>Miru monitors multiple <strong>Plex</strong>, <strong>Jellyfin</strong>, and <strong>Silo</strong> servers from a single Distroless container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review ("Wrapped").</p>
               <p>For libraries, requests, and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, media details deep-links and requester provenance, and personal request follow-through), manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails.</p>
-              <p>For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE <code>S256</code>) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli <code>/api/v2</code> compatibility, Tautulli and Tracearr history importers, a versioned <a href="/api/">OpenAPI 3.1 REST and SSE API</a>, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads.</p>
+              <p>For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE <code>S256</code>) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli <code>/api/v2</code> compatibility, Tautulli and Tracearr history importers, a versioned <a href="/miru/api/">OpenAPI 3.1 REST and SSE API</a>, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads.</p>
             </div>
           </details>
 
@@ -1036,7 +1036,7 @@ EOF
           <details class="faq-item">
             <summary class="faq-q">Can Miru replace Tautulli for Kometa, Seerr, and Homepage?</summary>
             <div class="faq-a">
-              <p>Yes. Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> to expose an opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoint for Kometa, Seerr (including deep-link redirects from <code>/tautulli/&lt;slug&gt;/info</code>), Maintainerr, Homepage, Homarr, and Home Assistant. See the <a href="/migrate/#tautulli-api">Tautulli compatibility setup guide</a> or <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md"><code>docs/tautulli-api.md</code></a> for full configuration snippets.</p>
+              <p>Yes. Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> to expose an opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoint for Kometa, Seerr (including deep-link redirects from <code>/tautulli/&lt;slug&gt;/info</code>), Maintainerr, Homepage, Homarr, and Home Assistant. See the <a href="/miru/migrate/#tautulli-api">Tautulli compatibility setup guide</a> or <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md"><code>docs/tautulli-api.md</code></a> for full configuration snippets.</p>
             </div>
           </details>
 
@@ -1051,7 +1051,7 @@ EOF
           <details class="faq-item">
             <summary class="faq-q">Can I migrate existing watch history from Tautulli or Tracearr?</summary>
             <div class="faq-a">
-              <p>Yes. Miru includes idempotent importers for both <strong>Tautulli</strong> (read-only SQLite import via browser-gzipped chunked UI uploads up to 1 GiB or CLI) and <strong>Tracearr</strong> (Public API v2 multi-server inspection and async import for Plex and Jellyfin servers, via UI or CLI). Both support dry-run previews and safe re-runs without duplicating plays — follow the <a href="/guide/#import-tautulli">Tautulli</a> and <a href="/guide/#import-tracearr">Tracearr import walkthroughs</a>.</p>
+              <p>Yes. Miru includes idempotent importers for both <strong>Tautulli</strong> (read-only SQLite import via browser-gzipped chunked UI uploads up to 1 GiB or CLI) and <strong>Tracearr</strong> (Public API v2 multi-server inspection and async import for Plex and Jellyfin servers, via UI or CLI). Both support dry-run previews and safe re-runs without duplicating plays — follow the <a href="/miru/guide/#import-tautulli">Tautulli</a> and <a href="/miru/guide/#import-tracearr">Tracearr import walkthroughs</a>.</p>
             </div>
           </details>
 
@@ -1075,14 +1075,14 @@ EOF
 
   <footer class="foot">
     <div class="wrap">
-      <a class="brand" href="https://hononeko.app/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
+      <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
       <nav aria-label="Footer">
-        <a href="/guide/">Setup Guide</a>
-        <a href="/migrate/">Migration Guide</a>
-        <a href="/api/">API Docs</a>
-        <a href="https://sshx.hononeko.app/">sshx</a>
-        <a href="https://doppel.hononeko.app/">doppel</a>
-        <a href="https://koshin.hononeko.app/">koshin</a>
+        <a href="/miru/guide/">Setup Guide</a>
+        <a href="/miru/migrate/">Migration Guide</a>
+        <a href="/miru/api/">API Docs</a>
+        <a href="/sshx/">sshx</a>
+        <a href="/doppel/">doppel</a>
+        <a href="/koshin/">koshin</a>
         <a href="https://github.com/hononeko/miru">Source</a>
         <a href="https://github.com/hononeko/miru/blob/main/LICENSE">Apache-2.0 License</a>
       </nav>

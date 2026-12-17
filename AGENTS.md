@@ -1,6 +1,6 @@
 # Agent & Contributor Guidelines (`AGENTS.md`)
 
-Landing pages for hononeko tools on `hononeko.app` and its subdomains, served as static assets by one Cloudflare Worker.
+Landing pages for hononeko tools on `hononeko.app` (with permanent `301` redirects from legacy `<tool>.hononeko.app` subdomains), served as static assets by one Cloudflare Worker.
 
 All automated agents and human contributors must follow the rules in this document.
 
@@ -22,10 +22,10 @@ CI (`validate.yml`) also lints the workflows with actionlint and zizmor (`honone
 * **Fonts:** Josefin Sans (`--font-brand`) for the brand name and the app name in a hero (`<h1 class="app-name">`), Montserrat (`--font-display`) for every other heading, the system font for text. Fonts are self-hosted in `public/_shared/fonts/`, each with its license.
 * **Tabby and pine:** orange (`--tabby`) is the accent, pine green (`--pine`) the structure. Keep the logo, the dusk sky and the spruce ridges on every page.
 * **No inline scripts or styles:** the Worker's Content-Security-Policy only allows files from the site itself. Scripts go in `public/_shared/site.js`, styles in `theme.css`. The one exception is a page's JSON-LD block (`application/ld+json`), which is data that browsers never run.
-* **Discoverable:** each site has its own `robots.txt` and `sitemap.xml`, and each page a canonical URL, Open Graph tags with an image, and JSON-LD.
+* **Discoverable:** `hononeko.app` serves one unified `robots.txt` and `sitemap.xml` (`public/hub/`) listing every page, and each page declares its canonical URL (`https://hononeko.app/...`), Open Graph tags with an image, and JSON-LD.
 * **No third-party requests:** no external fonts, scripts, analytics or images. The one exception is Cloudflare Web Analytics, which Cloudflare injects (cookieless) and the CSP allows: `static.cloudflareinsights.com` for the beacon script, `cloudflareinsights.com` for its reports.
 * **Images in `/_shared/`:** pages reference images from `public/_shared/` only. Those requests skip the Worker (free, and not counted towards the Free plan's daily limit) and browsers cache them for a day.
-* **Sites stay separate:** a page only links to another site by its full `https://<tool>.hononeko.app/` URL. Shared files live in `public/_shared/`, the only path served on every host.
+* **Subdirectory routing + 301 subdomains:** tools live under `https://hononeko.app/<tool>/` and link internally via root-relative paths (`/`, `/miru/`, `/miru/guide/`, etc.). Legacy `<tool>.hononeko.app` subdomains permanently `301` redirect to `https://hononeko.app/<tool>/...`; shared files live in `public/_shared/`.
 * **Accurate copy:** what a page says about a tool must match that tool's README. Check it when the tool changes.
 * **Accessible:** real headings, alt text on images, visible focus, and it works at 320px wide and with reduced motion.
 * **No secrets in code or logs:** the Cloudflare token comes from repository secrets.
@@ -44,12 +44,12 @@ CI (`validate.yml`) also lints the workflows with actionlint and zizmor (`honone
 ├── public/
 │   ├── _headers          # browser caching for /_shared/
 │   ├── _shared/          # theme.css, fonts/, logo.webp (hero) + logo-mark.webp (nav, footer), icons, ridge-*.svg, screenshots/, site.js, 404.html
-│   ├── hub/              # hononeko.app
-│   ├── sshx/             # sshx.hononeko.app
-│   ├── doppel/           # doppel.hononeko.app
-│   ├── koshin/           # koshin.hononeko.app
-│   └── miru/             # miru.hononeko.app
-├── src/worker.js         # hostname → site folder, security headers
+│   ├── hub/              # hononeko.app/ (+ robots.txt, sitemap.xml)
+│   ├── sshx/             # hononeko.app/sshx/
+│   ├── doppel/           # hononeko.app/doppel/
+│   ├── koshin/           # hononeko.app/koshin/
+│   └── miru/             # hononeko.app/miru/
+├── src/worker.js         # apex path routing, 301 subdomain redirects, security headers
 ├── test/                 # routing and layout tests
 └── wrangler.jsonc        # Worker, assets and custom domains
 ```

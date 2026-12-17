@@ -1,12 +1,14 @@
-// Serves every hononeko.app site from one set of static assets.
-// The first label of the hostname picks the site's folder in public/ (sshx.hononeko.app → public/sshx/);
-// the apex and any unknown host get the hub. /_shared/ (theme, logo, scripts) is the same on every host, and is
-// normally served without the Worker (run_worker_first in wrangler.jsonc); it's passed through here too, so the
-// Worker stays correct if that changes.
+// Serves every hononeko.app page from one set of static assets under the apex domain:
+//   - hononeko.app/            → public/hub/
+//   - hononeko.app/<site>/...  → public/<site>/... (sshx, doppel, koshin, miru)
+//   - hononeko.app/_shared/... → public/_shared/... (normally served without the Worker via run_worker_first)
+// Legacy tool subdomains (<site>.hononeko.app/...) permanently redirect (301) to hononeko.app/<site>/... so existing
+// external links and search engines consolidate onto the apex host.
 
 export const SITES = new Set(["sshx", "doppel", "koshin", "miru"]);
 const HUB = "hub";
 const SHARED = "/_shared/";
+const APEX_META_PATHS = new Set(["/robots.txt", "/sitemap.xml"]);
 
 // Cloudflare Web Analytics injects its beacon from static.cloudflareinsights.com; with automatic setup it reports to
 // this host's /cdn-cgi/rum, and cloudflareinsights.com covers a manually installed beacon.
@@ -23,8 +25,24 @@ const SECURITY_HEADERS = {
 };
 
 export function siteFor(hostname) {
-  const label = hostname.split(".")[0];
+  const dot = hostname.indexOf(".");
+  if (dot < 0) return HUB;
+  const label = hostname.slice(0, dot);
   return SITES.has(label) ? label : HUB;
+}
+
+function redirectFromSubdomain(url, site) {
+  const target = new URL(url);
+  target.hostname = url.hostname.slice(site.length + 1);
+  if (APEX_META_PATHS.has(url.pathname)) {
+    target.pathname = url.pathname;
+  } else if (url.pathname === "/index.html") {
+    target.pathname = `/${site}/`;
+  } else {
+    target.pathname = `/${site}${url.pathname}`;
+  }
+  const headers = new Headers({ Location: target.toString(), ...SECURITY_HEADERS });
+  return new Response(null, { status: 301, headers });
 }
 
 export default {
@@ -34,13 +52,21 @@ export default {
     }
 
     const url = new URL(request.url);
-    const site = siteFor(url.hostname);
-    const prefix = `/${site}`;
-
-    // Other sites' folders aren't reachable through this host's paths.
+    const subdomainSite = siteFor(url.hostname);
     const shared = url.pathname.startsWith(SHARED);
+
+    // Permanently redirect legacy tool subdomains (<tool>.hononeko.app/* → hononeko.app/<tool>/*).
+    // /_shared/* remains served directly so cached social/OG images on old subdomain URLs never break.
+    if (subdomainSite !== HUB && !shared) {
+      return redirectFromSubdomain(url, subdomainSite);
+    }
+
+    const firstSegment = url.pathname.split("/")[1];
+    const isToolPath = SITES.has(firstSegment);
+    const prefix = `/${HUB}`;
+
     const assetURL = new URL(url);
-    if (!shared) assetURL.pathname = prefix + url.pathname;
+    if (!shared && !isToolPath) assetURL.pathname = prefix + url.pathname;
 
     let response = await env.ASSETS.fetch(new Request(assetURL, request));
 
@@ -52,14 +78,14 @@ export default {
       // page added at this URL later would stay hidden.
       response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
     } else {
-      // Promote Cloudflare Assets' temporary 307 canonicalization redirects (/guide → /guide/, /index.html → /) to 301.
+      // Promote Cloudflare Assets' temporary 307 canonicalization redirects (/miru → /miru/, /index.html → /) to 301.
       const status = response.status === 307 && response.headers.has("Location") ? 301 : response.status;
       response = new Response(response.body, { status, headers: response.headers });
     }
 
-    // Asset redirects (e.g. /index.html → /) point at the folder path; map them back to this host's paths.
+    // Hub asset redirects (e.g. /hub/index.html → /hub/) point at the folder path; map them back to apex root paths.
     const location = response.headers.get("Location");
-    if (location && !shared) {
+    if (location && !shared && !isToolPath) {
       const target = new URL(location, assetURL);
       if (target.pathname.startsWith(prefix + "/")) {
         response.headers.set("Location", target.pathname.slice(prefix.length) + target.search);
