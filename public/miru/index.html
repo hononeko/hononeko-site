@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=20">
+  <link rel="stylesheet" href="/_shared/theme.css?v=21">
   <script src="/_shared/site.js?v=12" defer></script>
   <script type="application/ld+json">
   {
@@ -173,7 +173,15 @@
             "name": "Can I migrate existing watch history from Tautulli or Tracearr?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Miru includes idempotent importers for both Tautulli (read-only SQLite import via browser-gzipped chunked UI uploads up to 1 GiB or CLI) and Tracearr (Public API v2 multi-server inspection and async import for Plex and Jellyfin servers, via UI or CLI). Both support dry-run previews and safe re-runs without duplicating plays."
+              "text": "Yes. Miru includes idempotent importers for both Tautulli (read-only SQLite import via browser-gzipped chunked UI uploads up to 1 GiB or CLI) and Tracearr (Public API v2 multi-server inspection and async import for Plex and Jellyfin servers, via UI or CLI). Both support dry-run previews and safe re-runs without duplicating plays. Connecting Plex, Jellyfin, or Silo directly syncs libraries and users immediately, while playback history starts recording forward from when Miru connects unless imported from Tautulli or Tracearr."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Miru send telemetry or phone home?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Miru includes a minimal, opt-out daily anonymous version heartbeat (enabled by default) so maintainers can see active installation counts and version adoption. Once per day on a deterministic per-install UTC schedule (never on startup, and skipped on dev builds and in-memory SQLite), Miru sends a single HTTPS POST to https://telemetry.miru.hononeko.app/v1/ping containing only two JSON fields: a randomly generated UUIDv4 installationId and the running Miru version. No IP addresses, HTTP headers, geolocation, media server URLs or types, usernames, library sizes, playback history, or tokens are collected or stored; the open-source receiver discards request headers, disables invocation logging, and prunes IDs unseen for 90 days. Disable it at any time with DO_NOT_TRACK=1 or TELEMETRY_ENABLED=false, Helm --set telemetry.enabled=false, or in Admin -> Tasks (separate from GitHub release checks via UPDATE_CHECK_ENABLED). When disabled via environment variable, no installationId is generated or stored, the scheduled job is omitted, and the telemetry HTTP client is never initialized."
             }
           },
           {
@@ -218,12 +226,13 @@
 
       <div class="hero-body">
         <h1 class="app-name">miru</h1>
-        <p class="lede">Monitor Plex, Jellyfin, and Silo servers from one compact Distroless container with sub-second live stream SSE, searchable playback history, automated stream guardrails, library analytics, and drop-in Tautulli API compatibility.</p>
+        <p class="lede">Monitor Plex, Jellyfin, and Silo servers from one compact Distroless container with sub-second live stream SSE, searchable playback history, automated stream guardrails, library analytics, and opt-in Tautulli API v2 compatibility.</p>
 
         <div class="install">
-          <code id="install-cmd" tabindex="0">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:latest</code>
+          <code id="install-cmd" tabindex="0">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:2</code>
           <button class="copy" type="button" data-copy="#install-cmd">Copy</button>
         </div>
+        <p class="install-note">Save <code>MIRU_ENCRYPTION_KEY</code> (or use <a href="#quick-start">Docker Compose</a>) so recreating the container keeps stored server credentials readable. Disable anonymous daily version pings with <code>-e DO_NOT_TRACK=1</code> (<a href="#faq-telemetry">what's sent</a>).</p>
 
         <div class="agent-setup">
           <div class="agent-meta">
@@ -368,14 +377,14 @@
           <details class="feat-card" id="feat-migration">
             <summary class="feat-head">
               <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13m0 0-3.5-3.5M20 7l-3.5 3.5"/><path d="M17 17H4m0 0 3.5 3.5M4 17l3.5-3.5"/></svg></span><span>Seerr, Tautulli compat &amp; history migration</span></h3>
-              <span class="feat-summary">Connect Seerr natively, drop in for Tautulli clients, and import existing history.</span>
+              <span class="feat-summary">Connect Seerr natively, serve Tautulli v2 clients, and import existing history.</span>
               <span class="feat-chips" aria-hidden="true"><span>Native Seerr</span><span>Kometa &amp; Tautulli v2</span><span>Tautulli / Tracearr import</span></span>
               <span class="feat-chevron" aria-hidden="true"></span>
             </summary>
             <div class="feat-body">
               <ul class="feature-list">
                 <li><strong>Opt-in native Seerr integration:</strong> Enable <code>ENABLE_SEERR_INTEGRATION=true</code> to connect Overseerr, Jellyseerr, or Seerr with AES-256-GCM encrypted API keys for scheduled request sync, browser deep-links (<code>externalUrl</code> with opt-in viewer visibility) and RBAC-scoped requester provenance in media details, and a personal <strong>Your Requests</strong> follow-through card on <code>/profile</code>.</li>
-                <li><strong>Drop-in Tautulli API compatibility:</strong> Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoints supporting Kometa, Seerr (including <code>/tautulli/&lt;slug&gt;/info</code> deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant.</li>
+                <li><strong>Tautulli API v2 compatible subset:</strong> Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoints supporting Kometa, Seerr (including <code>/tautulli/&lt;slug&gt;/info</code> deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant. See the <a href="/miru/migrate/#commands">supported commands table</a>.</li>
                 <li><strong>Tautulli SQLite history importer:</strong> Import existing <code>tautulli.db</code> history via read-only CLI or browser-gzipped chunked Admin UI uploads up to 1 GiB by default.</li>
                 <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI, with dry-run previews and idempotent re-runs. See the <a href="/miru/migrate/">migration &amp; compatibility guide</a>.</li>
               </ul>
@@ -486,7 +495,7 @@
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
               </tr>
               <tr>
-                <th scope="row">Tautulli <code>/api/v2</code> drop-in compat<span class="cmp-feat-sub">Kometa, Seerr, Maintainerr, Homepage, Home Assistant</span></th>
+                <th scope="row">Tautulli <code>/api/v2</code> compatible subset<span class="cmp-feat-sub">Kometa, Seerr, Maintainerr, Homepage, Homarr, Home Assistant</span></th>
                 <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Read-only · per slug</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Native</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Own REST + Seerr</span></span></td>
@@ -990,6 +999,7 @@ AUTH_SESSION_SECRET=$(openssl rand -base64 48)
 MIRU_ENCRYPTION_KEY=$(openssl rand -base64 48)
 EOF
 <span class="p">$ </span>docker compose up -d   <span class="c"># SQLite on a named volume; see the file for PostgreSQL</span></pre>
+        <p class="guide-note">Keep <code>.env</code> (especially <code>MIRU_ENCRYPTION_KEY</code>) stable across upgrades so encrypted media server credentials stay readable. Add <code>DO_NOT_TRACK=1</code> or <code>TELEMETRY_ENABLED=false</code> to opt out of the daily anonymous version ping (<a href="#faq-telemetry">details</a>).</p>
       </div>
     </section>
 
@@ -1052,6 +1062,16 @@ EOF
             <summary class="faq-q">Can I migrate existing watch history from Tautulli or Tracearr?</summary>
             <div class="faq-a">
               <p>Yes. Miru includes idempotent importers for both <strong>Tautulli</strong> (read-only SQLite import via browser-gzipped chunked UI uploads up to 1 GiB or CLI) and <strong>Tracearr</strong> (Public API v2 multi-server inspection and async import for Plex and Jellyfin servers, via UI or CLI). Both support dry-run previews and safe re-runs without duplicating plays — follow the <a href="/miru/guide/#import-tautulli">Tautulli</a> and <a href="/miru/guide/#import-tracearr">Tracearr import walkthroughs</a>.</p>
+              <p>Connecting Plex, Jellyfin, or Silo directly syncs libraries and users immediately, while playback history starts recording forward from when Miru connects unless imported from Tautulli or Tracearr.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-telemetry">
+            <summary class="faq-q">Does Miru send telemetry or phone home?</summary>
+            <div class="faq-a">
+              <p>Miru includes a minimal, opt-out daily anonymous version heartbeat (enabled by default) so maintainers can see active installation counts and version adoption. Once per day on a deterministic per-install UTC schedule (never on startup, and skipped on <code>dev</code> builds and in-memory SQLite), Miru sends a single HTTPS <code>POST</code> to <code>https://telemetry.miru.hononeko.app/v1/ping</code> containing <strong>only</strong> two JSON fields: a randomly generated UUIDv4 <code>installationId</code> and the running Miru <code>version</code>.</p>
+              <p>No IP addresses, HTTP headers, geolocation, media server URLs or types, usernames, library sizes, playback history, or tokens are collected or stored; the receiver discards all request headers, disables Workers invocation logging, and automatically prunes IDs unseen for 90 days. Both the <a href="https://github.com/hononeko/miru/blob/main/miru-app/src/main/kotlin/app/hononeko/miru/service/KtorTelemetrySender.kt">client sender</a> and <a href="https://github.com/hononeko/miru/blob/main/telemetry-worker/src/index.ts">receiver backend</a> live in the repository for auditing.</p>
+              <p><strong>How to disable:</strong> set <code>DO_NOT_TRACK=1</code> or <code>TELEMETRY_ENABLED=false</code>, pass <code>--set telemetry.enabled=false</code> in Helm, or toggle <strong>Anonymous Version Telemetry</strong> off in <strong>Admin → Tasks</strong> (kept separate from GitHub release checks via <code>UPDATE_CHECK_ENABLED</code>). When disabled via environment variable, no <code>installationId</code> is generated or stored, the scheduled job is omitted, and the telemetry HTTP client is never initialized.</p>
             </div>
           </details>
 

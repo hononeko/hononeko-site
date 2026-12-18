@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=20">
+  <link rel="stylesheet" href="/_shared/theme.css?v=21">
   <script src="/_shared/site.js?v=12" defer></script>
   <script type="application/ld+json">
   {
@@ -434,7 +434,7 @@ strategy:
           </div>
         </div>
 
-        <p class="guide-note">Optional feature flags (all install methods): set <code>ENABLE_SEERR_INTEGRATION=true</code> for native Seerr analytics, <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for Tautulli v2 clients, and <code>TELEMETRY_ENABLED=false</code> (or <code>DO_NOT_TRACK=1</code>) to disable anonymous daily version pings.</p>
+        <p class="guide-note">Optional feature flags (all install methods): set <code>ENABLE_SEERR_INTEGRATION=true</code> for native Seerr analytics, <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for Tautulli v2 clients, and <code>TELEMETRY_ENABLED=false</code> (or <code>DO_NOT_TRACK=1</code>) to disable <a href="/miru/#faq-telemetry">anonymous daily version pings</a>.</p>
 
         <div class="install-subsection" id="connect">
           <div class="install-subsection-head">
@@ -478,6 +478,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
         <div class="section-head">
           <h2>2. Import</h2>
           <p>Moving from Tautulli or Tracearr? Connect your media servers above first, then expand your source below. Both importers support dry-run previews and idempotent re-runs so you can run your old monitor alongside Miru without duplicating plays.</p>
+          <p>Connecting <strong>Plex</strong>, <strong>Jellyfin</strong>, or <strong>Silo</strong> syncs libraries and users automatically, while playback history starts recording forward from when Miru connects. Miru does not backfill past watch history directly from a media server, so fresh Jellyfin, Silo, or Plex installs without a Tautulli or Tracearr import start with an empty playback log (heatmaps and Year in Review populate as new plays are recorded).</p>
         </div>
 
         <div class="faq-list import-list">
