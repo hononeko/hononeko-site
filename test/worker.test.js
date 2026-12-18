@@ -326,11 +326,15 @@ describe("discovery", () => {
 
   test("hononeko.app/miru/ FAQPage JSON-LD matches visible FAQ items", () => {
     const html = readFileSync("public/miru/index.html", "utf8");
-    const visibleFaqs = [...html.matchAll(/<details class="faq-item">/g)].length;
+    const visibleFaqs = [...html.matchAll(/<details class="faq-item"[\s>]/g)].length;
     const { graph } = parseJsonLd(html);
     const faq = graph.find((node) => node["@type"] === "FAQPage");
     expect(faq).toBeDefined();
     expect(faq.mainEntity.length).toBe(visibleFaqs);
+    expect(html).toContain('id="faq-telemetry"');
+    expect(html).toContain("DO_NOT_TRACK=1");
+    expect(html).toContain("ghcr.io/hononeko/miru:2");
+    expect(html).not.toContain("ghcr.io/hononeko/miru:latest");
   });
 
   test("hononeko.app/miru/ exposes collapsible feature cards and detailed JSON-LD featureList", () => {
@@ -396,6 +400,32 @@ describe("discovery", () => {
     }
     expect(html).toContain('<details class="faq-item" id="import-tautulli">');
     expect(html).toContain('<details class="faq-item" id="import-tracearr">');
+    expect(html).toContain("does not backfill past watch history directly from a media server");
+  });
+
+  test("hononeko.app/miru/migrate/ documents all 16 supported Tautulli API v2 commands", () => {
+    const html = readFileSync("public/miru/migrate/index.html", "utf8");
+    expect(html).toContain('<section id="commands">');
+    for (const cmd of [
+      "get_activity",
+      "get_users",
+      "get_server_info",
+      "get_home_stats",
+      "get_history",
+      "get_libraries",
+      "get_library_names",
+      "get_libraries_table",
+      "get_metadata",
+      "get_children_metadata",
+      "get_item_watch_time_stats",
+      "get_item_user_stats",
+      "get_user_watch_time_stats",
+      "get_tautulli_info",
+      "status",
+      "arnold",
+    ]) {
+      expect(html, cmd).toContain(`<td><code>${cmd}</code></td>`);
+    }
   });
 
   test("hononeko.app/miru/api/ focuses on the external API client edge, recipes, cheat sheet, and full OpenAPI link", () => {

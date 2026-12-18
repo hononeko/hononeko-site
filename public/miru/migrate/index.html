@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=19">
+  <link rel="stylesheet" href="/_shared/theme.css?v=21">
   <script src="/_shared/site.js?v=11" defer></script>
   <script type="application/ld+json">
   {
@@ -163,13 +163,15 @@
             <p>Need to deploy Miru first? Follow the <a href="/miru/guide/#install">Docker &amp; Kubernetes install guide →</a> for interactive Compose, Docker CLI, and Helm manifests with SQLite or PostgreSQL.</p>
           </article>
         </div>
+
+        <p class="guide-note">Not migrating from Tautulli or Tracearr? Connecting Plex, Jellyfin, or Silo syncs libraries and users immediately, while playback history starts recording forward from when Miru connects rather than backfilling past plays from the media server.</p>
       </div>
     </section>
 
     <section id="tautulli-api">
       <div class="wrap">
         <div class="section-head">
-          <h2>Drop-in Tautulli API v2 compatibility</h2>
+          <h2>Tautulli API v2 compatible subset</h2>
           <p>Miru implements the read-only subset of Tautulli's <code>/api/v2</code> contract used by <strong>Kometa</strong>, <strong>Seerr</strong>, <strong>Maintainerr</strong>, <strong>Homepage</strong>, <strong>Homarr</strong>, and <strong>Home Assistant</strong>. It is disabled by default.</p>
         </div>
 
@@ -254,6 +256,112 @@
             <p><strong>Homarr:</strong> Add a Custom Widget (<code>homarr-custom-widget-v2</code>) targeting <code>/tautulli/plex-main/api/v2?cmd=get_activity</code> or <code>cmd=get_libraries_table</code> with header <code>X-Api-Key: miru_...</code> (full JSON template in <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md#homarr"><code>docs/tautulli-api.md</code></a>).</p>
             <p><strong>Home Assistant:</strong> Add the built-in Tautulli integration (<code>pytautulli</code>) with <code>http://miru:8080/tautulli/plex-main</code> and an <code>ADMIN</code> API key for activity, home stats, and per-user sensors.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Supported commands</h2>
+          <p><code>GET /tautulli/{serverRef}/api/v2?apikey=&lt;key&gt;&amp;cmd=&lt;command&gt;</code> (also accepts <code>X-Api-Key</code>), where <code>{serverRef}</code> is a Plex server's persistent <code>slug</code> or immutable UUID. Answers use Tautulli's <code>{"response": {"result": "success", "message": null, "data": …}}</code> envelope.</p>
+        </div>
+
+        <div class="card">
+          <div class="api-table-wrap">
+            <table class="api-table">
+              <thead>
+                <tr>
+                  <th scope="col">Command</th>
+                  <th scope="col">Parameters</th>
+                  <th scope="col">Used by</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>get_activity</code></td>
+                  <td><code>session_key</code>, <code>session_id</code></td>
+                  <td>Homepage, Homarr, Home Assistant</td>
+                </tr>
+                <tr>
+                  <td><code>get_users</code></td>
+                  <td>—</td>
+                  <td>Home Assistant, Maintainerr</td>
+                </tr>
+                <tr>
+                  <td><code>get_server_info</code></td>
+                  <td>—</td>
+                  <td>Home Assistant</td>
+                </tr>
+                <tr>
+                  <td><code>get_home_stats</code></td>
+                  <td><code>time_range</code> (days, default 30), <code>stats_count</code> (default 10, max 10,000), <code>stats_start</code>, <code>stats_type</code> (<code>plays</code> or <code>duration</code>), <code>stat_id</code>, <code>section_id</code>, <code>user_id</code></td>
+                  <td>Kometa, Home Assistant</td>
+                </tr>
+                <tr>
+                  <td><code>get_history</code></td>
+                  <td><code>section_id</code>, <code>user_id</code>, <code>rating_key</code>, <code>parent_rating_key</code>, <code>grandparent_rating_key</code>, <code>media_type</code>, <code>after</code>, <code>before</code>, <code>order_column</code> (<code>date</code>, <code>started</code>, <code>stopped</code>, <code>duration</code>, or <code>full_title</code>), <code>order_dir</code>, <code>start</code>, <code>length</code> (default 25, max 1,000), <code>draw</code></td>
+                  <td>Kometa, Seerr, Maintainerr</td>
+                </tr>
+                <tr>
+                  <td><code>get_libraries</code></td>
+                  <td>—</td>
+                  <td>Homarr, dashboards</td>
+                </tr>
+                <tr>
+                  <td><code>get_library_names</code></td>
+                  <td>—</td>
+                  <td>Homarr, dashboards</td>
+                </tr>
+                <tr>
+                  <td><code>get_libraries_table</code></td>
+                  <td><code>draw</code>, <code>start</code>, <code>length</code> (default 25, max 1,000), <code>order_column</code> (<code>section_name</code>, <code>section_type</code>, <code>count</code>, <code>parent_count</code>, <code>child_count</code>, <code>last_accessed</code>, <code>last_played</code>, <code>plays</code>, or <code>duration</code>), <code>order_dir</code> (<code>asc</code> or <code>desc</code>), <code>search</code></td>
+                  <td>Homarr, dashboards</td>
+                </tr>
+                <tr>
+                  <td><code>get_metadata</code></td>
+                  <td><code>rating_key</code> (required)</td>
+                  <td>Maintainerr</td>
+                </tr>
+                <tr>
+                  <td><code>get_children_metadata</code></td>
+                  <td><code>rating_key</code> (required)</td>
+                  <td>Maintainerr</td>
+                </tr>
+                <tr>
+                  <td><code>get_item_watch_time_stats</code></td>
+                  <td><code>rating_key</code> (required), <code>query_days</code></td>
+                  <td>Seerr</td>
+                </tr>
+                <tr>
+                  <td><code>get_item_user_stats</code></td>
+                  <td><code>rating_key</code> (required)</td>
+                  <td>Seerr</td>
+                </tr>
+                <tr>
+                  <td><code>get_user_watch_time_stats</code></td>
+                  <td><code>user_id</code> (required), <code>query_days</code></td>
+                  <td>Seerr</td>
+                </tr>
+                <tr>
+                  <td><code>get_tautulli_info</code></td>
+                  <td>—</td>
+                  <td>Kometa, Seerr</td>
+                </tr>
+                <tr>
+                  <td><code>status</code></td>
+                  <td>—</td>
+                  <td>Health checks</td>
+                </tr>
+                <tr>
+                  <td><code>arnold</code></td>
+                  <td>—</td>
+                  <td>Diagnostics</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="guide-note"><code>stat_id</code> supports <code>top_movies</code>, <code>popular_movies</code>, <code>top_tv</code>, <code>popular_tv</code>, <code>top_music</code>, <code>popular_music</code>, and <code>top_users</code> (omitting it returns all seven). <code>query_days</code> accepts up to 50 comma-separated windows (default <code>1,7,30,0</code> where <code>0</code> is all time). Multi-value filters accept up to 100 comma-separated IDs (50 for <code>parent_rating_key</code> and <code>grandparent_rating_key</code>). Unsupported commands or filters return HTTP <code>400</code>; see field-level notes in <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md"><code>docs/tautulli-api.md</code></a>.</p>
         </div>
       </div>
     </section>
