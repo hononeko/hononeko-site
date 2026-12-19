@@ -14,7 +14,7 @@
     "test:coverage": "bun test --coverage --coverage-reporter=lcov --coverage-reporter=text"
   },
   "devDependencies": {
-    "wrangler": "4.174.0"
+    "wrangler": "4.175.0"
   },
   "packageManager": "bun@1.5.0"
 }
