@@ -358,7 +358,46 @@ if (benchPicker) {
 
   const scaleNames = { "100k": "100,000", "10k": "10,000", "1m": "1 million" };
 
+  const measureBenchFills = (panel) => {
+    if (!panel || panel.hidden) return [];
+    return [...panel.querySelectorAll(".bench-bars")].map((bars) =>
+      [...bars.querySelectorAll(".bench-fill")].map((fill) => {
+        const trackWidth = fill.parentElement?.getBoundingClientRect().width || 0;
+        const fillWidth = fill.getBoundingClientRect().width;
+        if (trackWidth <= 0 || fillWidth <= 0) return null;
+        return `${Math.min(100, (fillWidth / trackWidth) * 100).toFixed(2)}%`;
+      }),
+    );
+  };
+
+  const applyBenchFillResize = (panel, prevWidths) => {
+    const groups = [...panel.querySelectorAll(".bench-bars")];
+    for (let g = 0; g < groups.length; g++) {
+      const fills = [...groups[g].querySelectorAll(".bench-fill")];
+      for (let i = 0; i < fills.length; i++) {
+        const fromWidth = prevWidths[g]?.[i];
+        if (fromWidth) {
+          fills[i].style.setProperty("--bench-from-w", fromWidth);
+          fills[i].dataset.barResize = "true";
+        } else {
+          fills[i].style.removeProperty("--bench-from-w");
+          delete fills[i].dataset.barResize;
+        }
+      }
+    }
+  };
+
+  const clearBenchFillResize = (panel) => {
+    for (const fill of panel.querySelectorAll(".bench-fill")) {
+      fill.style.removeProperty("--bench-from-w");
+      delete fill.dataset.barResize;
+    }
+  };
+
   const renderBenchScale = (animate = true, shouldAnnounce = false) => {
+    const prevPanel = animate ? panels.find((panel) => !panel.hidden) : null;
+    const prevWidths = prevPanel ? measureBenchFills(prevPanel) : [];
+
     let activePanel = null;
     for (const panel of panels) {
       const match = panel.dataset.benchPanel === activeScale;
@@ -366,11 +405,14 @@ if (benchPicker) {
       if (match) {
         activePanel = panel;
         if (animate) {
+          applyBenchFillResize(panel, prevWidths);
           panel.dataset.panelEnter = "true";
         } else {
+          clearBenchFillResize(panel);
           delete panel.dataset.panelEnter;
         }
       } else {
+        clearBenchFillResize(panel);
         delete panel.dataset.panelEnter;
       }
     }
