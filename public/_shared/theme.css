@@ -1266,10 +1266,13 @@ main section {
 .bench-w-2 { width: 2%; }
 .bench-w-3 { width: 3%; }
 .bench-w-7 { width: 7%; }
+.bench-w-10 { width: 10%; }
+.bench-w-12 { width: 12%; }
 .bench-w-13 { width: 13%; }
 .bench-w-15 { width: 15%; }
 .bench-w-19 { width: 19%; }
 .bench-w-24 { width: 24%; }
+.bench-w-26 { width: 26%; }
 .bench-w-32 { width: 32%; }
 .bench-w-39 { width: 39%; }
 .bench-w-44 { width: 44%; }
