@@ -193,7 +193,7 @@ describe("site layout", () => {
     ];
     for (const page of pages) {
       const html = readFileSync(page, "utf8");
-      for (const [, path] of html.matchAll(/(?:src|href|data-animated-src)="(\/_shared\/[^"]+)"/g)) {
+      for (const [, path] of html.matchAll(/(?:src|href|data-animated-src|data-palette-[a-z-]+)="(\/_shared\/[^"]+)"/g)) {
         expect(existsSync(`public${path.split("?")[0]}`), `${page} → ${path}`).toBe(true);
       }
     }
@@ -367,6 +367,35 @@ describe("discovery", () => {
     ]) {
       expect(joined).toContain(term);
     }
+  });
+
+  test("hononeko.app/miru/ screenshots showcase exposes 6 slides, Dark/Light morph switch, and 4 palette previews", () => {
+    const html = readFileSync("public/miru/index.html", "utf8");
+    expect(html).toContain('id="screenshots"');
+    expect(html).toContain("data-showcase");
+    expect(html).toContain('data-showcase-theme-btn="dark" aria-pressed="true"');
+    expect(html).toContain('data-showcase-theme-btn="light" aria-pressed="false"');
+    for (let i = 0; i < 6; i++) {
+      expect(html, `slide ${i}`).toContain(`data-showcase-slide="${i}"`);
+      expect(html, `panel ${i}`).toContain(`data-showcase-panel="${i}"`);
+    }
+    for (const palette of ["hononeko", "kintsugi", "oled-cobalt", "monochrome"]) {
+      expect(html, palette).toContain(`data-showcase-palette="${palette}"`);
+      expect(html, `${palette} dark`).toContain(`miru-settings-${palette}-dark.webp`);
+      expect(html, `${palette} light`).toContain(`miru-settings-${palette}-light.webp`);
+    }
+  });
+
+  test("hononeko.app/miru/ comparison includes 3-way decision cards, grouped matrix, and matching FAQ", () => {
+    const html = readFileSync("public/miru/index.html", "utf8");
+    expect(html).toContain('class="cmp-picks"');
+    expect(html).toContain("<h3>Choose Miru</h3>");
+    expect(html).toContain("<h3>Choose Tautulli</h3>");
+    expect(html).toContain("<h3>Choose Tracearr</h3>");
+    expect(html).toContain('class="cmp-group"');
+    expect(html).toContain("Stack footprint at 100k plays");
+    expect(html).toContain("Seerr Zombie Requests &amp; Request Funnel");
+    expect(html).toContain('id="faq-why-miru"');
   });
 
   test("hononeko.app/miru/ benchmarks expose 100k, 10k, and 1M ledgers with SQLite + PG 17 columns and trade-offs", () => {

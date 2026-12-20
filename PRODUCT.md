@@ -48,7 +48,7 @@ A personal/organization showcase of open-source homelab and everyday developer p
 ## Evidence on Hand
 
 - **Brand assets:** `public/_shared/logo.webp`, `public/_shared/logo-mark.webp`, `public/_shared/og-hub.png`, `public/_shared/favicon-32.png`, `public/_shared/apple-touch-icon.png`, `public/_shared/ridge-far.svg`, `public/_shared/ridge-near.svg`, `public/_shared/ridge-front.svg`.
-- **Product screenshots:** `public/_shared/screenshots/sshx.webp` (`.png` for OG), `public/_shared/screenshots/doppel.webp` (`.png` for OG), `public/_shared/screenshots/miru-web.webp` (`.png` for OG), `public/_shared/screenshots/miru-mobile-dark.webp`, `public/_shared/screenshots/miru-mobile-light.webp`.
+- **Product screenshots:** `public/_shared/screenshots/sshx.webp` (`.png` for OG), `public/_shared/screenshots/doppel.webp` (`.png` for OG), `public/_shared/screenshots/miru-web.webp` (`.png` for OG), plus pixel-aligned dark/light showcase pairs in `public/_shared/screenshots/` (`miru-{live,history,libraries,wrapped}-{dark,light}.webp`, `miru-settings-{hononeko,kintsugi,oled-cobalt,monochrome}-{dark,light}.webp`, `miru-mobile-{live,libraries}-{dark,light}.webp`).
 - **Verified product documentation & data:** upstream GitHub repositories under `https://github.com/hononeko/`, including `miru`'s source-verified `docs/benchmarks.md` and `docs/security.md`.
 - **Known absences (do not fabricate):** `koshin` has no UI screenshot (currently uses `og-hub.png` for its Open Graph preview); there are no user testimonials, customer logos, or usage counts.
 
