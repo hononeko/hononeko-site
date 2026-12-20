@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=21">
-  <script src="/_shared/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="/_shared/theme.css?v=23">
+  <script src="/_shared/site.js?v=13" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -120,6 +120,14 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why would I use Miru instead of Tautulli or Tracearr?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose Miru for one 84 MiB Distroless container (~194 MiB RAM on SQLite, no Jellyfin plugin, no TimescaleDB or Redis) covering Plex, Jellyfin, and Silo, with 11x-30x faster uncached history and 40x-441x faster all-time stats at 100k plays plus a one-flag switch to PostgreSQL 17 for 200k-1M+ plays. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via /tautulli/<slug>/api/v2 while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops. Choose Tautulli if you run Plex only and want built-in chat notification agents, HTML email newsletters, JBOPS Python scripts, or full read/write API v2 parity. Choose Tracearr if you need account-sharing enforcement (impossible travel, simultaneous locations, Trust Scores, live GeoIP world map), Emby or tofa support, built-in Discord/ntfy alerts, or the Cupola native mobile app."
+            }
+          },
           {
             "@type": "Question",
             "name": "What are Miru's main features?",
@@ -258,21 +266,215 @@
       </figure>
     </div>
 
-    <section id="mobile">
+    <section id="screenshots">
       <div class="wrap">
         <div class="section-head">
-          <h2>Mobile &amp; desktop PWA, dark and light</h2>
-          <p>Live sessions, history, user scoping, and library insights adapt cleanly to mobile screens in both dark and light themes.</p>
+          <h2>Every screen, dark and light</h2>
+          <p>Browse Miru's desktop and mobile views, flip any screen between dark and light mode, and preview built-in palettes.</p>
         </div>
-        <div class="shots-mobile">
-          <figure class="shot-card">
-            <img src="/_shared/screenshots/miru-mobile-dark.webp?v=7" width="390" height="904" loading="lazy" decoding="async" alt="Miru mobile PWA dark theme showing Live Activity summary cards and active Plex, Jellyfin, and Silo stream cards.">
-            <figcaption>Mobile PWA · Dark theme</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <img src="/_shared/screenshots/miru-mobile-light.webp?v=7" width="390" height="904" loading="lazy" decoding="async" alt="Miru mobile PWA light theme showing Live Activity summary cards and active Plex, Jellyfin, and Silo stream cards.">
-            <figcaption>Mobile PWA · Light theme</figcaption>
-          </figure>
+
+        <div class="showcase" data-showcase>
+          <div class="showcase-controls">
+            <div class="seg-track showcase-tabs" data-seg-track role="group" aria-label="Miru views">
+              <span class="seg-indicator" data-seg-indicator aria-hidden="true"></span>
+              <button class="seg-btn" type="button" data-showcase-slide="0" aria-pressed="true" aria-controls="showcase-panel-0">Live Activity</button>
+              <button class="seg-btn" type="button" data-showcase-slide="1" aria-pressed="false" aria-controls="showcase-panel-1">History</button>
+              <button class="seg-btn" type="button" data-showcase-slide="2" aria-pressed="false" aria-controls="showcase-panel-2">Libraries</button>
+              <button class="seg-btn" type="button" data-showcase-slide="3" aria-pressed="false" aria-controls="showcase-panel-3">Year in Review</button>
+              <button class="seg-btn" type="button" data-showcase-slide="4" aria-pressed="false" aria-controls="showcase-panel-4">Themes</button>
+              <button class="seg-btn" type="button" data-showcase-slide="5" aria-pressed="false" aria-controls="showcase-panel-5">Mobile PWA</button>
+            </div>
+
+            <div class="seg-track showcase-theme-switch" data-seg-track role="group" aria-label="Screenshot theme">
+              <span class="seg-indicator" data-seg-indicator aria-hidden="true"></span>
+              <button class="seg-btn" type="button" data-showcase-theme-btn="dark" aria-pressed="true">
+                <svg class="showcase-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                <span>Dark</span>
+              </button>
+              <button class="seg-btn" type="button" data-showcase-theme-btn="light" aria-pressed="false">
+                <svg class="showcase-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <span>Light</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-stage" data-showcase-stage data-showcase-theme="dark" data-morphing="false">
+            <figure
+              class="showcase-slide"
+              id="showcase-panel-0"
+              data-showcase-panel="0"
+              data-slide-title="Live Activity"
+              data-slide-caption="Live streams across Plex, Jellyfin, and Silo updating in ~0.5 s over SSE, with LAN/WAN bandwidth, transcode decisions, and buffer telemetry."
+            >
+              <div class="morph-frame">
+                <img class="morph-layer morph-layer-dark" src="/_shared/screenshots/miru-live-dark.webp" width="1440" height="900" decoding="async" alt="Miru Live Activity dashboard in dark theme showing active Plex, Jellyfin, and Silo streams, 48.2 Mbps LAN/WAN bandwidth, and delivery breakdown.">
+                <img class="morph-layer morph-layer-light" src="/_shared/screenshots/miru-live-light.webp" width="1440" height="900" decoding="async" alt="Miru Live Activity dashboard in light theme showing the same active Plex, Jellyfin, and Silo streams, bandwidth, and delivery breakdown.">
+                <span class="morph-seam-track" aria-hidden="true"><span class="morph-seam"></span></span>
+              </div>
+            </figure>
+
+            <figure
+              class="showcase-slide"
+              id="showcase-panel-1"
+              data-showcase-panel="1"
+              data-slide-title="History &amp; Analytics"
+              data-slide-caption="30-day Activity Overview with daily play charts, Top Watched rankings, player and platform splits, and video/audio codec breakdowns."
+              hidden
+            >
+              <div class="morph-frame">
+                <img class="morph-layer morph-layer-dark" src="/_shared/screenshots/miru-history-dark.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Miru Playback History and Analytics in dark theme showing 30-day Direct Play percentage, daily plays bar chart, Top Watched shows, and codec breakdowns.">
+                <img class="morph-layer morph-layer-light" src="/_shared/screenshots/miru-history-light.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Miru Playback History and Analytics in light theme showing the same 30-day charts, Top Watched rankings, and codec breakdowns.">
+                <span class="morph-seam-track" aria-hidden="true"><span class="morph-seam"></span></span>
+              </div>
+            </figure>
+
+            <figure
+              class="showcase-slide"
+              id="showcase-panel-2"
+              data-showcase-panel="2"
+              data-slide-title="Libraries &amp; Storage ROI"
+              data-slide-caption="Unified catalog totals across servers with storage footprint breakdowns, stale media cleanup reports, and Storage ROI."
+              hidden
+            >
+              <div class="morph-frame">
+                <img class="morph-layer morph-layer-dark" src="/_shared/screenshots/miru-libraries-dark.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Miru Libraries page in dark theme showing 46.1 TB total storage, catalog counts across Plex, Jellyfin, and Silo, storage footprint bar, and library section cards.">
+                <img class="morph-layer morph-layer-light" src="/_shared/screenshots/miru-libraries-light.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Miru Libraries page in light theme showing the same storage totals, catalog counts, footprint bar, and library section cards.">
+                <span class="morph-seam-track" aria-hidden="true"><span class="morph-seam"></span></span>
+              </div>
+            </figure>
+
+            <figure
+              class="showcase-slide"
+              id="showcase-panel-3"
+              data-showcase-panel="3"
+              data-slide-title="Year in Review"
+              data-slide-caption="All-server seasonal Wrapped with total play time, binge streaks, monthly watch cadence, top movies and shows, and most rewatched titles."
+              hidden
+            >
+              <div class="morph-frame">
+                <img class="morph-layer morph-layer-dark" src="/_shared/screenshots/miru-wrapped-dark.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Miru Year in Review in dark theme showing 2026 play time, 19-day streak, monthly plays bar chart, Top Movies, Top Shows, and Most Rewatched.">
+                <img class="morph-layer morph-layer-light" src="/_shared/screenshots/miru-wrapped-light.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Miru Year in Review in light theme showing the same 2026 playback highlights, monthly cadence, and top titles.">
+                <span class="morph-seam-track" aria-hidden="true"><span class="morph-seam"></span></span>
+              </div>
+            </figure>
+
+            <figure
+              class="showcase-slide"
+              id="showcase-panel-4"
+              data-showcase-panel="4"
+              data-slide-title="Settings &amp; Curated Themes"
+              data-slide-caption="8 curated palettes across Miru Originals and Community presets. Every palette works in dark and light mode while keeping stream status colors consistent and accessible."
+              hidden
+            >
+              <div class="morph-frame morph-frame-themes" data-palette-frame>
+                <img
+                  class="morph-layer morph-layer-prev"
+                  data-palette-prev
+                  src="/_shared/screenshots/miru-settings-hononeko-dark.webp"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                  aria-hidden="true"
+                >
+                <img
+                  class="morph-layer morph-layer-dark"
+                  data-palette-dark
+                  src="/_shared/screenshots/miru-settings-hononeko-dark.webp"
+                  data-palette-hononeko="/_shared/screenshots/miru-settings-hononeko-dark.webp"
+                  data-palette-kintsugi="/_shared/screenshots/miru-settings-kintsugi-dark.webp"
+                  data-palette-oled-cobalt="/_shared/screenshots/miru-settings-oled-cobalt-dark.webp"
+                  data-palette-monochrome="/_shared/screenshots/miru-settings-monochrome-dark.webp"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Miru Settings palette switcher in dark theme showing Miru Originals and Community presets with inline telemetry preview."
+                >
+                <img
+                  class="morph-layer morph-layer-light"
+                  data-palette-light
+                  src="/_shared/screenshots/miru-settings-hononeko-light.webp"
+                  data-palette-hononeko="/_shared/screenshots/miru-settings-hononeko-light.webp"
+                  data-palette-kintsugi="/_shared/screenshots/miru-settings-kintsugi-light.webp"
+                  data-palette-oled-cobalt="/_shared/screenshots/miru-settings-oled-cobalt-light.webp"
+                  data-palette-monochrome="/_shared/screenshots/miru-settings-monochrome-light.webp"
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Miru Settings palette switcher in light theme showing the same Miru Originals and Community presets with inline telemetry preview."
+                >
+                <span class="morph-seam-track" aria-hidden="true"><span class="morph-seam"></span></span>
+              </div>
+            </figure>
+
+            <figure
+              class="showcase-slide"
+              id="showcase-panel-5"
+              data-showcase-panel="5"
+              data-slide-title="Installable Mobile PWA"
+              data-slide-caption="Live Activity, libraries, history, and settings adapt cleanly to phone screens with bottom navigation and thumb-friendly controls."
+              hidden
+            >
+              <div class="morph-frame-mobile">
+                <div class="phone-bezel">
+                  <div class="morph-frame morph-frame-phone">
+                    <img class="morph-layer morph-layer-dark" src="/_shared/screenshots/miru-mobile-live-dark.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Miru mobile PWA Live Activity in dark theme showing active stream counts, bandwidth, and Dune: Part Two playback card.">
+                    <img class="morph-layer morph-layer-light" src="/_shared/screenshots/miru-mobile-live-light.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Miru mobile PWA Live Activity in light theme showing the same active streams and Dune: Part Two playback card.">
+                    <span class="morph-seam-track" aria-hidden="true"><span class="morph-seam"></span></span>
+                  </div>
+                </div>
+                <div class="phone-bezel phone-bezel-secondary">
+                  <div class="morph-frame morph-frame-phone">
+                    <img class="morph-layer morph-layer-dark" src="/_shared/screenshots/miru-mobile-libraries-dark.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Miru mobile PWA Libraries in dark theme showing 46.1 TB total storage, catalog totals, and storage footprint bar.">
+                    <img class="morph-layer morph-layer-light" src="/_shared/screenshots/miru-mobile-libraries-light.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Miru mobile PWA Libraries in light theme showing the same storage totals and catalog breakdown.">
+                    <span class="morph-seam-track" aria-hidden="true"><span class="morph-seam"></span></span>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="showcase-foot">
+            <div class="showcase-meta">
+              <p class="showcase-title" data-showcase-title>Live Activity</p>
+              <p class="showcase-caption" data-showcase-caption>Live streams across Plex, Jellyfin, and Silo updating in ~0.5 s over SSE, with LAN/WAN bandwidth, transcode decisions, and buffer telemetry.</p>
+            </div>
+            <div class="showcase-nav">
+              <button class="showcase-step" type="button" data-showcase-prev aria-label="Previous screenshot">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <span class="showcase-counter" data-showcase-counter aria-live="off">01 / 06</span>
+              <button class="showcase-step" type="button" data-showcase-next aria-label="Next screenshot">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-palettes" data-showcase-palettes hidden>
+            <span class="showcase-palettes-label">Preview Miru Originals</span>
+            <div class="seg-track showcase-palette-track" data-seg-track role="group" aria-label="Preview palette">
+              <span class="seg-indicator" data-seg-indicator aria-hidden="true"></span>
+              <button class="seg-btn" type="button" data-showcase-palette="hononeko" aria-pressed="true">
+                <span class="palette-swatch palette-swatch-hononeko" aria-hidden="true"></span>
+                <span>Hononeko</span>
+              </button>
+              <button class="seg-btn" type="button" data-showcase-palette="kintsugi" aria-pressed="false">
+                <span class="palette-swatch palette-swatch-kintsugi" aria-hidden="true"></span>
+                <span>Kintsugi</span>
+              </button>
+              <button class="seg-btn" type="button" data-showcase-palette="oled-cobalt" aria-pressed="false">
+                <span class="palette-swatch palette-swatch-oled" aria-hidden="true"></span>
+                <span>OLED Cobalt</span>
+              </button>
+              <button class="seg-btn" type="button" data-showcase-palette="monochrome" aria-pressed="false">
+                <span class="palette-swatch palette-swatch-mono" aria-hidden="true"></span>
+                <span>Monochrome</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -432,7 +634,46 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Miru vs. Tautulli &amp; Tracearr</h2>
-          <p>Key capabilities side by side against Tautulli and Tracearr, including where each tool takes a different approach.</p>
+          <p>Why pick one over the others — a candid breakdown of what each tool optimizes for, followed by a side-by-side capability matrix.</p>
+        </div>
+
+        <div class="cmp-picks" aria-label="When to choose Miru, Tautulli, or Tracearr">
+          <article class="cmp-pick cmp-pick-miru">
+            <div class="cmp-pick-head">
+              <h3>Choose Miru</h3>
+              <span class="cmp-pick-tag">Light footprint, speed &amp; ops</span>
+            </div>
+            <ul class="feature-list">
+              <li><strong>One 84 MiB container (~194 MiB RAM on SQLite)</strong> for Plex, Jellyfin, and Silo — no Jellyfin plugin and no TimescaleDB + Redis stack.</li>
+              <li><strong>11&times;&ndash;30&times; faster</strong> uncached history and <strong>40&times;&ndash;441&times; faster</strong> all-time stats at 100k plays, with a one-flag switch to PostgreSQL 17 for 1M+ plays (<a href="#benchmarks">100k-play benchmarks</a>).</li>
+              <li><strong>Drop-in Plex ecosystem + hygiene:</strong> <code>/tautulli/&lt;slug&gt;/api/v2</code> for Kometa, Seerr, Maintainerr, and Homepage, plus Seerr Zombie Requests, Request-to-Play Funnel, Library Bundles, and Year in Review.</li>
+              <li><strong>Ops &amp; backup ready:</strong> zero-downtime SQLite hot backups with encrypted S3/R2/B2, declarative env/Helm setup, native Prometheus <code>/metrics</code>, OpenAPI 3.1, and signed webhooks.</li>
+            </ul>
+          </article>
+
+          <article class="cmp-pick">
+            <div class="cmp-pick-head">
+              <h3>Choose Tautulli</h3>
+              <span class="cmp-pick-tag">Plex-only &amp; built-in alerts</span>
+            </div>
+            <ul class="feature-list">
+              <li><strong>Plex-only with built-in alerts:</strong> mature Discord, Telegram, Slack, and Pushover agents plus scheduled HTML email newsletters out of the box.</li>
+              <li><strong>Custom Python triggers:</strong> direct support for <strong>JBOPS</strong> and custom notification scripts triggered on playback events inside Tautulli.</li>
+              <li><strong>Full legacy API v2 parity:</strong> read/write Tautulli API v2 endpoints beyond Miru's read-only 16-command subset, plus the dedicated Tautulli Remote mobile app.</li>
+            </ul>
+          </article>
+
+          <article class="cmp-pick">
+            <div class="cmp-pick-head">
+              <h3>Choose Tracearr</h3>
+              <span class="cmp-pick-tag">Account-sharing &amp; Emby</span>
+            </div>
+            <ul class="feature-list">
+              <li><strong>Account-sharing enforcement:</strong> built-in impossible-travel and simultaneous-location rules, device velocity checks, <strong>Trust Scores</strong>, and a live <strong>GeoIP world map</strong>.</li>
+              <li><strong>Emby / tofa &amp; built-in alerts:</strong> monitors Emby and tofa alongside Plex or Jellyfin, with built-in Discord/ntfy notifications and newsletters.</li>
+              <li><strong>Native mobile companion:</strong> pairs with the <strong>Cupola</strong> iOS/Android app if you are comfortable running a <strong>TimescaleDB + Redis</strong> stack (~1 GiB RAM).</li>
+            </ul>
+          </article>
         </div>
 
         <div class="cmp-wrap" tabindex="0" role="region" aria-label="Feature comparison between Miru, Tautulli, and Tracearr">
@@ -446,6 +687,7 @@
               </tr>
             </thead>
             <tbody>
+              <tr class="cmp-group"><th colspan="4" scope="colgroup">Servers &amp; Footprint</th></tr>
               <tr>
                 <th scope="row">Supported media servers</th>
                 <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Plex, Jellyfin &amp; Silo</span></span></td>
@@ -465,10 +707,36 @@
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Plugin for Jellyfin</span></span></td>
               </tr>
               <tr>
+                <th scope="row">Stack footprint at 100k plays<span class="cmp-feat-sub">Compressed image &amp; idle full-stack RAM (<a href="#benchmarks">100k-play benchmarks</a>)</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Compact footprint:</span><span class="cmp-sub cmp-num">84 MiB · 194 MiB RAM</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Moderate footprint:</span><span class="cmp-sub cmp-num">73 MiB · 470 MiB RAM</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Heavy footprint:</span><span class="cmp-sub cmp-num">1.44 GiB · 1,008 MiB RAM</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Database dependencies &amp; scaling<span class="cmp-feat-sub">Zero-dependency SQLite out of the box, or connect external PostgreSQL</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">SQLite default · optional PG</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">SQLite only</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Requires TimescaleDB + Redis</span></span></td>
+              </tr>
+
+              <tr class="cmp-group"><th colspan="4" scope="colgroup">Analytics, Hygiene &amp; Experience</th></tr>
+              <tr>
                 <th scope="row">Built-in stream guardrails<span class="cmp-feat-sub">4K transcode, paused timeout, concurrent limits</span></th>
                 <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Warn &amp; Enforce</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">External scripts</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Abuse rules &amp; kill</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Seerr Zombie Requests &amp; Request Funnel<span class="cmp-feat-sub">Unwatched requested media, conversion stages &amp; personal card</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Native sync &amp; funnel</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Seerr integration</span></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Stale Media, Storage ROI &amp; Library Bundles<span class="cmp-feat-sub">Deduplicated shared-storage bundles across servers</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">With Library Bundles</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Stale &amp; Storage ROI</span></span></td>
               </tr>
               <tr>
                 <th scope="row">Year in Review &amp; Personal Highlights</th>
@@ -477,17 +745,19 @@
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
               </tr>
               <tr>
-                <th scope="row">Stale Media &amp; Storage ROI</th>
-                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
-                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
-                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
-              </tr>
-              <tr>
                 <th scope="row">Account-sharing detection &amp; GeoIP map</th>
                 <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">GeoIP lookup only</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Trust Scores &amp; map</span></span></td>
               </tr>
+              <tr>
+                <th scope="row">Mobile experience &amp; themes</th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">PWA · 8 themes</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Tautulli Remote app</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Cupola mobile app</span></span></td>
+              </tr>
+
+              <tr class="cmp-group"><th colspan="4" scope="colgroup">Ecosystem, Backups &amp; Operations</th></tr>
               <tr>
                 <th scope="row">Scoped RBAC &amp; native OIDC / SSO</th>
                 <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Fail-closed + PKCE</span></span></td>
@@ -498,7 +768,7 @@
                 <th scope="row">Tautulli <code>/api/v2</code> compatible subset<span class="cmp-feat-sub">Kometa, Seerr, Maintainerr, Homepage, Homarr, Home Assistant</span></th>
                 <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Read-only · per slug</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Native</span></span></td>
-                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Own REST + Seerr</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">Own REST API only</span></span></td>
               </tr>
               <tr>
                 <th scope="row">Built-in chat agents &amp; newsletters</th>
@@ -507,16 +777,16 @@
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
               </tr>
               <tr>
+                <th scope="row">Zero-downtime hot backups &amp; encrypted S3<span class="cmp-feat-sub">Verified <code>VACUUM INTO</code> snapshots + client-side AES-256-GCM S3/R2/B2 (SQLite)</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">SQLite: local + encrypted S3<br>PG: external</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">Local DB backup</span></span></td>
+                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">External Postgres</span></span></td>
+              </tr>
+              <tr>
                 <th scope="row">Native Prometheus <code>/metrics</code> &amp; Grafana</th>
                 <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">3rd-party exporter</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
-              </tr>
-              <tr>
-                <th scope="row">SQLite single-container &amp; PostgreSQL</th>
-                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Both · single image</span></span></td>
-                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">SQLite only</span></span></td>
-                <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Partial</span><span class="cmp-sub">TimescaleDB + Redis</span></span></td>
               </tr>
               <tr>
                 <th scope="row">Declarative GitOps server setup<span class="cmp-feat-sub">Env vars &amp; Helm values, tokens kept out of DB</span></th>
@@ -525,16 +795,10 @@
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">UI wizard only</span></span></td>
               </tr>
               <tr>
-                <th scope="row">Hardened Distroless runtime<span class="cmp-feat-sub">Shell-less non-root, read-only rootfs, <code>restricted</code> PSS</span></th>
-                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Distroless · UID 10001</span></span></td>
+                <th scope="row">Hardened Distroless runtime &amp; attested builds<span class="cmp-feat-sub">Shell-less UID 10001, read-only rootfs, <code>restricted</code> PSS, Trivy/CodeQL</span></th>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">Distroless + GHCR</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">Alpine + shell</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span><span class="cmp-sub">Node + DB/Redis</span></span></td>
-              </tr>
-              <tr>
-                <th scope="row">Attested supply chain<span class="cmp-feat-sub">Signed attestations, blocking Trivy CVE &amp; CodeQL gates</span></th>
-                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Yes</span><span class="cmp-sub">GHCR + OCI Helm</span></span></td>
-                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
-                <td><span class="cmp-cell"><span class="cmp-mark cmp-no" aria-hidden="true">—</span><span class="sr-only">No</span></span></td>
               </tr>
             </tbody>
           </table>
@@ -1011,6 +1275,15 @@ EOF
         </div>
 
         <div class="faq-list">
+          <details class="faq-item" id="faq-why-miru">
+            <summary class="faq-q">Why would I use Miru instead of Tautulli or Tracearr?</summary>
+            <div class="faq-a">
+              <p><strong>Choose Miru</strong> for one 84 MiB Distroless container (~194 MiB RAM on SQLite, no Jellyfin plugin, and no TimescaleDB + Redis stack) covering <strong>Plex, Jellyfin, and Silo</strong>, with 11&times;&ndash;30&times; faster uncached history and 40&times;&ndash;441&times; faster all-time stats at 100k plays (<a href="#benchmarks">100k-play benchmarks</a>) plus a one-flag switch to PostgreSQL 17 for 200k&ndash;1M+ plays. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via <code>/tautulli/&lt;slug&gt;/api/v2</code> while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops.</p>
+              <p><strong>Choose Tautulli</strong> if you run Plex only and want built-in chat notification agents (Discord, Telegram, Slack, Pushover), HTML email newsletters, JBOPS Python scripts, or full read/write Tautulli API v2 parity.</p>
+              <p><strong>Choose Tracearr</strong> if you need account-sharing enforcement (impossible travel, simultaneous-location rules, Trust Scores, live GeoIP world map), Emby or tofa support, built-in Discord/ntfy alerts, or the Cupola native mobile app.</p>
+            </div>
+          </details>
+
           <details class="faq-item">
             <summary class="faq-q">What are Miru's main features?</summary>
             <div class="faq-a">
