@@ -398,15 +398,23 @@ describe("discovery", () => {
     expect(html).toContain('id="faq-why-miru"');
   });
 
-  test("hononeko.app/miru/ benchmarks expose 100k, 10k, and 1M ledgers with SQLite + PG 17 columns and trade-offs", () => {
+  test("hononeko.app/miru/ benchmarks expose 10k, 100k, and 1M ledgers in ascending order with perspective copy and trade-offs", () => {
     const html = readFileSync("public/miru/index.html", "utf8");
     expect(html).toContain("data-bench-picker");
     expect(html).toContain('data-bench-scale="100k" aria-pressed="true"');
-    for (const scale of ["100k", "10k", "1m"]) {
+    const idx10k = html.indexOf('data-bench-scale="10k"');
+    const idx100k = html.indexOf('data-bench-scale="100k"');
+    const idx1m = html.indexOf('data-bench-scale="1m"');
+    expect(idx10k).toBeGreaterThan(-1);
+    expect(idx10k).toBeLessThan(idx100k);
+    expect(idx100k).toBeLessThan(idx1m);
+    for (const scale of ["10k", "100k", "1m"]) {
       expect(html, scale).toContain(`data-bench-scale="${scale}"`);
       expect(html, scale).toContain(`aria-controls="bench-panel-${scale}"`);
       expect(html, scale).toContain(`id="bench-panel-${scale}" data-bench-panel="${scale}"`);
     }
+    const contexts = [...html.matchAll(/class="bench-context"/g)].length;
+    expect(contexts).toBe(3);
     const sqliteCols = [...html.matchAll(/class="bench-col-sqlite"/g)].length;
     const pgCols = [...html.matchAll(/class="bench-col-pg"/g)].length;
     expect(sqliteCols).toBeGreaterThanOrEqual(20);

@@ -1163,6 +1163,50 @@ main section {
   display: none;
 }
 
+.bench-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 12px 22px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.bench-context > span:last-child {
+  flex: 1 1 280px;
+}
+
+.bench-context strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.bench-context-tag {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tag-text);
+  background: color-mix(in srgb, var(--pine-mist) 26%, transparent);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+@media (max-width: 480px) {
+  .bench-context {
+    padding: 11px 14px;
+  }
+}
+
 .bench-visuals {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

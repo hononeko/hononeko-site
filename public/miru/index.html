@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=23">
+  <link rel="stylesheet" href="/_shared/theme.css?v=24">
   <script src="/_shared/site.js?v=13" defer></script>
   <script type="application/ld+json">
   {
@@ -825,8 +825,8 @@
               <span class="bench-control-label" id="bench-scale-label">Dataset scale</span>
               <div class="seg-track" role="group" aria-labelledby="bench-scale-label" data-seg-track>
                 <span class="seg-indicator" data-seg-indicator aria-hidden="true"></span>
-                <button class="seg-btn" type="button" data-bench-scale="100k" aria-pressed="true" aria-controls="bench-panel-100k">100k plays</button>
                 <button class="seg-btn" type="button" data-bench-scale="10k" aria-pressed="false" aria-controls="bench-panel-10k">10k plays</button>
+                <button class="seg-btn" type="button" data-bench-scale="100k" aria-pressed="true" aria-controls="bench-panel-100k">100k plays</button>
                 <button class="seg-btn" type="button" data-bench-scale="1m" aria-pressed="false" aria-controls="bench-panel-1m">1M plays</button>
               </div>
             </div>
@@ -834,6 +834,10 @@
           </div>
 
           <div class="bench-sheet" id="bench-panel-100k" data-bench-panel="100k" data-bench-provenance="Miru&#160;c4b79b04&#160;(2026-12-15)&#160;· Tautulli&#160;v2.19.1&#160;· Tracearr&#160;v3.3.0">
+            <p class="bench-context">
+              <span class="bench-context-tag">Shared server</span>
+              <span>A busy server shared with <strong>15&ndash;20 friends &amp; family for ~5 years</strong> &mdash; like watching <strong>all 36 seasons of <em>The Simpsons</em> 128 times</strong> (~7.5 years of playback).</span>
+            </p>
             <div class="bench-visuals">
               <div class="bench-plot">
                 <div class="bench-plot-head">
@@ -962,6 +966,10 @@
           </div>
 
           <div class="bench-sheet" id="bench-panel-10k" data-bench-panel="10k" data-bench-provenance="Miru&#160;c0596211&#160;(2026-12-15)&#160;· Tautulli&#160;v2.19.1&#160;· Tracearr&#160;v3.3.0" hidden>
+            <p class="bench-context">
+              <span class="bench-context-tag">Household</span>
+              <span>A couple or small family watching a few episodes a night for <strong>~4 years</strong> &mdash; like <strong>3 people rewatching all 10 seasons of <em>Friends</em> 14 times each</strong>.</span>
+            </p>
             <div class="bench-visuals">
               <div class="bench-plot">
                 <div class="bench-plot-head">
@@ -1090,6 +1098,10 @@
           </div>
 
           <div class="bench-sheet" id="bench-panel-1m" data-bench-panel="1m" data-bench-provenance="Miru&#160;a8eb28ac&#160;(2026-12-07)&#160;· Tautulli&#160;v2.19.2&#160;&amp;&#160;Tracearr&#160;v3.3.0&#160;(2026-12-20)&#160;· 882.3&#160;MiB&#160;DB" hidden>
+            <p class="bench-context">
+              <span class="bench-context-tag">Large community</span>
+              <span><strong>100+ active viewers streaming daily for 7&ndash;8 years</strong> &mdash; roughly <strong>75 years of back-to-back playback</strong> (a full lifetime without ever hitting pause).</span>
+            </p>
             <div class="bench-visuals">
               <div class="bench-plot">
                 <div class="bench-plot-head">
