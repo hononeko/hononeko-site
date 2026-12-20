@@ -194,7 +194,8 @@ if (
   }
 }
 
-// Shared sliding-indicator segmented control helper (used by install guide and benchmark scale switcher).
+// Shared sliding-indicator segmented control helper with Miru's trailing-edge squeeze
+// (used by showcase tabs/theme/palettes, install guide, and benchmark scale switcher).
 const createSegTrackController = (track) => {
   const indicator = track.querySelector("[data-seg-indicator]");
   const buttons = [...track.querySelectorAll(".seg-btn")];
@@ -203,25 +204,37 @@ const createSegTrackController = (track) => {
 
   const measure = (allowAnimate) => {
     const activeBtn = buttons.find((b) => b.getAttribute("aria-pressed") === "true");
-    if (!indicator || !activeBtn || activeBtn.offsetWidth === 0 || activeBtn.offsetHeight === 0) return;
+    if (!indicator || !activeBtn || activeBtn.offsetWidth === 0 || activeBtn.offsetHeight === 0) {
+      if (last !== null) {
+        last = null;
+        if (indicator) indicator.dataset.segDirection = "none";
+      }
+      hasMeasured = false;
+      return;
+    }
     const next = {
       x: activeBtn.offsetLeft,
+      right: track.clientWidth - (activeBtn.offsetLeft + activeBtn.offsetWidth),
       y: activeBtn.offsetTop,
-      w: activeBtn.offsetWidth,
       h: activeBtn.offsetHeight,
     };
-    if (last && last.x === next.x && last.y === next.y && last.w === next.w && last.h === next.h) return;
+    if (last && last.x === next.x && last.right === next.right && last.y === next.y && last.h === next.h) return;
+    const prev = last;
     last = next;
 
     if (!hasMeasured || !allowAnimate) {
       indicator.dataset.segAnimate = "false";
+      indicator.dataset.segDirection = "none";
     } else {
+      const sameRow = prev && Math.abs(next.y - prev.y) <= 2;
+      indicator.dataset.segDirection =
+        sameRow && next.x > prev.x ? "right" : sameRow && next.x < prev.x ? "left" : "none";
       indicator.dataset.segAnimate = "true";
     }
 
-    indicator.style.setProperty("--seg-x", `${next.x}px`);
-    indicator.style.setProperty("--seg-y", `${next.y}px`);
-    indicator.style.setProperty("--seg-w", `${next.w}px`);
+    indicator.style.setProperty("--seg-left", `${next.x}px`);
+    indicator.style.setProperty("--seg-right", `${next.right}px`);
+    indicator.style.setProperty("--seg-top", `${next.y}px`);
     indicator.style.setProperty("--seg-h", `${next.h}px`);
     track.dataset.segReady = "true";
 
@@ -295,7 +308,16 @@ if (installPicker) {
     for (const panel of panels) {
       const match = panel.dataset.installPanel === key;
       panel.hidden = !match;
-      if (match) activePanel = panel;
+      if (match) {
+        activePanel = panel;
+        if (animate) {
+          panel.dataset.panelEnter = "true";
+        } else {
+          delete panel.dataset.panelEnter;
+        }
+      } else {
+        delete panel.dataset.panelEnter;
+      }
     }
     if (summaryEl && activePanel?.dataset.installSummary) {
       summaryEl.textContent = activePanel.dataset.installSummary;
@@ -341,7 +363,16 @@ if (benchPicker) {
     for (const panel of panels) {
       const match = panel.dataset.benchPanel === activeScale;
       panel.hidden = !match;
-      if (match) activePanel = panel;
+      if (match) {
+        activePanel = panel;
+        if (animate) {
+          panel.dataset.panelEnter = "true";
+        } else {
+          delete panel.dataset.panelEnter;
+        }
+      } else {
+        delete panel.dataset.panelEnter;
+      }
     }
     if (provenanceEl && activePanel?.dataset.benchProvenance) {
       provenanceEl.textContent = activePanel.dataset.benchProvenance;
@@ -405,14 +436,28 @@ if (showcase) {
 
   const paletteAttr = (id) => `palette${id.replace(/(^|-)([a-z])/g, (_, __, ch) => ch.toUpperCase())}`;
 
-  const renderSlide = (index, animate = true, shouldAnnounce = false) => {
+  const renderSlide = (index, animate = true, shouldAnnounce = false, forcedDir = null) => {
+    const prevSlide = activeSlide;
     const nextIdx = ((index % totalSlides) + totalSlides) % totalSlides;
+    const slideDir =
+      !animate || nextIdx === prevSlide
+        ? null
+        : forcedDir || (nextIdx > prevSlide ? "next" : "prev");
     activeSlide = nextIdx;
     let currentPanel = null;
     for (const panel of panels) {
       const match = Number(panel.dataset.showcasePanel) === nextIdx;
       panel.hidden = !match;
-      if (match) currentPanel = panel;
+      if (match) {
+        currentPanel = panel;
+        if (slideDir) {
+          panel.dataset.slideDir = slideDir;
+        } else {
+          delete panel.dataset.slideDir;
+        }
+      } else {
+        delete panel.dataset.slideDir;
+      }
     }
     let activeBtn = null;
     for (const btn of slideButtons) {
@@ -531,8 +576,8 @@ if (showcase) {
   }
   bindSegKeyboard(paletteButtons, (btn) => setPalette(btn.dataset.showcasePalette || "hononeko"));
 
-  prevBtn?.addEventListener("click", () => renderSlide(activeSlide - 1, true, true));
-  nextBtn?.addEventListener("click", () => renderSlide(activeSlide + 1, true, true));
+  prevBtn?.addEventListener("click", () => renderSlide(activeSlide - 1, true, true, "prev"));
+  nextBtn?.addEventListener("click", () => renderSlide(activeSlide + 1, true, true, "next"));
 
   // Horizontal touch swipe on the showcase stage
   if (stage) {
@@ -557,7 +602,8 @@ if (showcase) {
         const dx = ev.changedTouches[0].clientX - swipeStartX;
         const dy = ev.changedTouches[0].clientY - swipeStartY;
         if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          renderSlide(dx < 0 ? activeSlide + 1 : activeSlide - 1, true, true);
+          const dir = dx < 0 ? "next" : "prev";
+          renderSlide(dx < 0 ? activeSlide + 1 : activeSlide - 1, true, true, dir);
         }
       },
       { passive: true },
@@ -675,3 +721,89 @@ if (disclosureDrawers.length > 0) {
     });
   }
 }
+
+// Floating Back-to-Top button (Miru MRU-271): appears softly on long scrollable pages.
+(() => {
+  const MIN_SCROLLABLE_PX = 600;
+  const MIN_SHOW_OFFSET_PX = 400;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "back-to-top";
+  btn.dataset.visible = "false";
+  btn.setAttribute("aria-label", "Back to top");
+  btn.setAttribute("title", "Back to top");
+  btn.setAttribute("aria-hidden", "true");
+  btn.tabIndex = -1;
+
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "18");
+  svg.setAttribute("height", "18");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2.25");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  const stem = document.createElementNS(svgNs, "path");
+  stem.setAttribute("d", "M12 19V5");
+  const head = document.createElementNS(svgNs, "path");
+  head.setAttribute("d", "m5 12 7-7 7 7");
+  svg.append(stem, head);
+  btn.append(svg);
+  document.body.append(btn);
+
+  let rafPending = false;
+  let visible = false;
+
+  const evaluate = () => {
+    const doc = document.documentElement;
+    const clientHeight = doc.clientHeight || window.innerHeight || 0;
+    const maxScroll = Math.max(0, (doc.scrollHeight || 0) - clientHeight);
+    const nextVisible =
+      maxScroll >= MIN_SCROLLABLE_PX &&
+      window.scrollY >= Math.max(MIN_SHOW_OFFSET_PX, Math.round(clientHeight * 0.6));
+    if (nextVisible === visible) return;
+    visible = nextVisible;
+    btn.dataset.visible = String(visible);
+    btn.tabIndex = visible ? 0 : -1;
+    if (visible) {
+      btn.removeAttribute("aria-hidden");
+    } else {
+      btn.setAttribute("aria-hidden", "true");
+    }
+  };
+
+  const schedule = () => {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      evaluate();
+    });
+  };
+
+  btn.addEventListener("click", (event) => {
+    window.scrollTo({
+      top: 0,
+      behavior: reducedMotion.matches ? "instant" : "smooth",
+    });
+    if (event.detail === 0) {
+      const main = document.querySelector("main");
+      if (main) {
+        if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+        main.focus({ preventScroll: true });
+      }
+    }
+  });
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(schedule).observe(document.documentElement);
+  }
+  evaluate();
+})();
