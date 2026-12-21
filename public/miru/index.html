@@ -49,7 +49,7 @@
           "Miru",
           "Miru Media Server Monitor"
         ],
-        "description": "Fast, security-hardened media server monitor and analytics service for Plex, Jellyfin, and Silo with sub-second SSE live stream telemetry, searchable playback history, Year in Review, library bundles and Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, deep-links, and personal request follow-through), automated stream guardrails, OIDC and library-section RBAC, Tautulli /api/v2 compatibility, Tautulli and Tracearr importers, OpenAPI 3.1 REST API, 30+ signed webhooks, Prometheus metrics, and zero-downtime SQLite and encrypted S3 backups.",
+        "description": "Fast, security-hardened media server monitor and analytics service for Plex, Jellyfin, and Silo with sub-second SSE live stream telemetry, searchable playback history, Year in Review, library bundles and Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, deep-links, and personal request follow-through), automated stream guardrails, OIDC and library-section RBAC, Tautulli /api/v2 compatibility, native media server (Plex, Silo, Jellyfin), Tautulli, and Tracearr history importers with cross-server deduplication, OpenAPI 3.1 REST API, 30+ signed webhooks, Prometheus metrics, and zero-downtime SQLite and encrypted S3 backups.",
         "url": "https://hononeko.app/miru/",
         "image": "https://hononeko.app/_shared/screenshots/miru-web.png",
         "screenshot": "https://hononeko.app/_shared/screenshots/miru-web.png",
@@ -79,7 +79,7 @@
           "Local Argon2id accounts, native OIDC (PKCE S256 with group-to-role sync), SHA-256 API keys, and optional AUTH_MODE=none",
           "Unified cross-server viewer profiles linking Plex, Jellyfin, and Silo accounts with fail-closed per-user and library-section RBAC across history, stats, artwork, and live SSE",
           "Opt-in per-Plex-server Tautulli /tautulli/<slug>/api/v2 compatibility for Kometa, Seerr (with deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant",
-          "Idempotent Tautulli SQLite history importer (chunked browser-gzipped UI uploads up to 1 GiB or CLI) and Tracearr Public API v2 multi-server importer with dry-run previews",
+          "Idempotent native media server history importer (Plex per-play log, Silo per-play log with full telemetry, Jellyfin stock UserData latest play) plus Tautulli SQLite (chunked browser-gzipped UI uploads up to 1 GiB or CLI) and Tracearr Public API v2 multi-server importers with dry-run previews and cross-server semantic deduplication",
           "Versioned OpenAPI 3.1 REST and SSE API (/api/v1) with cross-server TMDB, TVDB, IMDb, and MusicBrainz GUID resolution (/api/v1/media/resolve) and ranked stats (/api/v1/stats/top)",
           "30+ HMAC-SHA256 signed outbound webhook events with server scoping, cooldowns, retries, and a 1,000-entry delivery log",
           "Opt-in Prometheus /metrics endpoint with a bundled Grafana dashboard and built-in scheduled background tasks UI",
@@ -133,7 +133,7 @@
             "name": "What are Miru's main features?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Miru monitors multiple Plex, Jellyfin, and Silo servers from a single Distroless container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review (Wrapped). For libraries, requests, and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, media details deep-links and provenance, and personal request follow-through), manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails. For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE S256) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli /api/v2 compatibility, Tautulli and Tracearr history importers, a versioned OpenAPI 3.1 REST and SSE API, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads."
+              "text": "Miru monitors multiple Plex, Jellyfin, and Silo servers from a single Distroless container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review (Wrapped). For libraries, requests, and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, media details deep-links and provenance, and personal request follow-through), manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails. For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE S256) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli /api/v2 compatibility, native media server (Plex, Silo, Jellyfin), Tautulli, and Tracearr history importers with cross-server deduplication, a versioned OpenAPI 3.1 REST and SSE API, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads."
             }
           },
           {
@@ -178,10 +178,10 @@
           },
           {
             "@type": "Question",
-            "name": "Can I migrate existing watch history from Tautulli or Tracearr?",
+            "name": "Can I import past watch history from my media server, Tautulli, or Tracearr?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Miru includes idempotent importers for both Tautulli (read-only SQLite import via browser-gzipped chunked UI uploads up to 1 GiB or CLI) and Tracearr (Public API v2 multi-server inspection and async import for Plex and Jellyfin servers, via UI or CLI). Both support dry-run previews and safe re-runs without duplicating plays. Connecting Plex, Jellyfin, or Silo directly syncs libraries and users immediately, while playback history starts recording forward from when Miru connects unless imported from Tautulli or Tracearr."
+              "text": "Yes. Miru can backfill past plays directly from connected Plex (per-play log), Silo (per-play log with full stream telemetry), and Jellyfin (stock UserData latest play per item) servers under Admin -> Import or via miru import server, with pre-flight readiness checks (deep library sync and cross-server user linking) and dry-run previews. It also includes idempotent importers for Tautulli (read-only SQLite import via browser-gzipped chunked UI uploads up to 1 GiB or CLI) and Tracearr (Public API v2 multi-server inspection and async import for Plex and Jellyfin servers, via UI or CLI). Two-tier cross-server semantic deduplication prevents double-counting plays already in Miru."
             }
           },
           {
@@ -580,15 +580,15 @@
             <summary class="feat-head">
               <h3 class="feat-title"><span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13m0 0-3.5-3.5M20 7l-3.5 3.5"/><path d="M17 17H4m0 0 3.5 3.5M4 17l3.5-3.5"/></svg></span><span>Seerr, Tautulli compat &amp; history migration</span></h3>
               <span class="feat-summary">Connect Seerr natively, serve Tautulli v2 clients, and import existing history.</span>
-              <span class="feat-chips" aria-hidden="true"><span>Native Seerr</span><span>Kometa &amp; Tautulli v2</span><span>Tautulli / Tracearr import</span></span>
+              <span class="feat-chips" aria-hidden="true"><span>Native Seerr</span><span>Kometa &amp; Tautulli v2</span><span>Server / Tautulli / Tracearr</span></span>
               <span class="feat-chevron" aria-hidden="true"></span>
             </summary>
             <div class="feat-body">
               <ul class="feature-list">
                 <li><strong>Opt-in native Seerr integration:</strong> Enable <code>ENABLE_SEERR_INTEGRATION=true</code> to connect Overseerr, Jellyseerr, or Seerr with AES-256-GCM encrypted API keys for scheduled request sync, browser deep-links (<code>externalUrl</code> with opt-in viewer visibility) and RBAC-scoped requester provenance in media details, and a personal <strong>Your Requests</strong> follow-through card on <code>/profile</code>.</li>
                 <li><strong>Tautulli API v2 compatible subset:</strong> Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoints supporting Kometa, Seerr (including <code>/tautulli/&lt;slug&gt;/info</code> deep-link redirects), Maintainerr, Homepage, Homarr, and Home Assistant. See the <a href="/miru/migrate/#commands">supported commands table</a>.</li>
-                <li><strong>Tautulli SQLite history importer:</strong> Import existing <code>tautulli.db</code> history via read-only CLI or browser-gzipped chunked Admin UI uploads up to 1 GiB by default.</li>
-                <li><strong>Tracearr Public API v2 importer:</strong> Inspect and asynchronously import multi-server Plex and Jellyfin playback history from Tracearr via the Admin UI or CLI, with dry-run previews and idempotent re-runs. See the <a href="/miru/migrate/">migration &amp; compatibility guide</a>.</li>
+                <li><strong>Native media server history import:</strong> Backfill past plays directly from connected <strong>Plex</strong> (per-play log), <strong>Silo</strong> (per-play log with full telemetry), or <strong>Jellyfin</strong> (stock <code>UserData</code> latest play per item) servers under <strong>Admin → Import</strong> or <code>miru import server</code>, with pre-flight readiness checks, dry-run previews, and cross-server semantic deduplication. See the <a href="/miru/guide/#import-server">media server import walkthrough</a>.</li>
+                <li><strong>Tautulli SQLite &amp; Tracearr API v2 importers:</strong> Import existing <code>tautulli.db</code> history (read-only CLI or browser-gzipped chunked UI uploads up to 1 GiB) or inspect and asynchronously import multi-server Plex and Jellyfin history from Tracearr, with dry-run previews and idempotent re-runs. See the <a href="/miru/migrate/">migration &amp; compatibility guide</a>.</li>
               </ul>
             </div>
           </details>
@@ -1296,7 +1296,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Quick start with Docker Compose &amp; Kubernetes</h2>
-          <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex, Jellyfin, or Silo from Admin. See the full <a href="/miru/guide/">Docker Compose, Kubernetes &amp; History Import Guide</a> (covering PostgreSQL, UID <code>10001</code> bind mounts, OIDC, and Tautulli/Tracearr imports) or the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
+          <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex, Jellyfin, or Silo from Admin. See the full <a href="/miru/guide/">Docker Compose, Kubernetes &amp; History Import Guide</a> (covering PostgreSQL, UID <code>10001</code> bind mounts, OIDC, and Media Server / Tautulli / Tracearr imports) or the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
         </div>
 <pre class="term" tabindex="0"><span class="p">$ </span>mkdir miru &amp;&amp; cd miru
 <span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/hononeko/miru/main/docs/docker-compose.yml
@@ -1331,7 +1331,7 @@ EOF
             <div class="faq-a">
               <p>Miru monitors multiple <strong>Plex</strong>, <strong>Jellyfin</strong>, and <strong>Silo</strong> servers from a single Distroless container. It tracks live streams over SSE (~0.5 s) with LAN/WAN bandwidth and transcode telemetry, searchable playback history with facet filters, hourly heatmaps, transcode root causes, and seasonal Year in Review ("Wrapped").</p>
               <p>For libraries, requests, and moderation, Miru provides codec analytics, cross-server Library Bundles, Stale Media reports, Storage ROI, opt-in Seerr integration (Zombie Requests, Request-to-Play Funnel, media details deep-links and requester provenance, and personal request follow-through), manual stream termination, and automated 4K transcode, paused-timeout, and concurrent-stream guardrails.</p>
-              <p>For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE <code>S256</code>) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli <code>/api/v2</code> compatibility, Tautulli and Tracearr history importers, a versioned <a href="/miru/api/">OpenAPI 3.1 REST and SSE API</a>, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads.</p>
+              <p>For access, automation, and operations, Miru includes local Argon2id and OIDC (PKCE <code>S256</code>) accounts with fail-closed per-user and library-section RBAC, opt-in Tautulli <code>/api/v2</code> compatibility, native media server (Plex, Silo, Jellyfin), Tautulli, and Tracearr history importers with cross-server deduplication, a versioned <a href="/miru/api/">OpenAPI 3.1 REST and SSE API</a>, 30+ HMAC-SHA256 signed webhooks, Prometheus metrics, and zero-downtime SQLite hot backups with optional encrypted off-site S3 uploads.</p>
             </div>
           </details>
 
@@ -1374,10 +1374,10 @@ EOF
           </details>
 
           <details class="faq-item">
-            <summary class="faq-q">Can I migrate existing watch history from Tautulli or Tracearr?</summary>
+            <summary class="faq-q">Can I import past watch history from my media server, Tautulli, or Tracearr?</summary>
             <div class="faq-a">
-              <p>Yes. Miru includes idempotent importers for both <strong>Tautulli</strong> (read-only SQLite import via browser-gzipped chunked UI uploads up to 1 GiB or CLI) and <strong>Tracearr</strong> (Public API v2 multi-server inspection and async import for Plex and Jellyfin servers, via UI or CLI). Both support dry-run previews and safe re-runs without duplicating plays — follow the <a href="/miru/guide/#import-tautulli">Tautulli</a> and <a href="/miru/guide/#import-tracearr">Tracearr import walkthroughs</a>.</p>
-              <p>Connecting Plex, Jellyfin, or Silo directly syncs libraries and users immediately, while playback history starts recording forward from when Miru connects unless imported from Tautulli or Tracearr.</p>
+              <p>Yes. Miru can backfill past plays directly from connected <strong>Plex</strong> (per-play log), <strong>Silo</strong> (per-play log with full stream telemetry), and <strong>Jellyfin</strong> (stock <code>UserData</code> latest play per item) servers under <strong>Admin → Import</strong> or via <code>miru import server</code> — complete with pre-flight readiness checks (deep library sync and cross-server user linking) and dry-run previews (<a href="/miru/guide/#import-server">media server import walkthrough</a>).</p>
+              <p>If you already use <strong>Tautulli</strong> (read-only SQLite upload up to 1 GiB or CLI) or <strong>Tracearr</strong> (Public API v2 multi-server importer), import from there first for full codec and transcode history — follow the <a href="/miru/guide/#import-tautulli">Tautulli</a> and <a href="/miru/guide/#import-tracearr">Tracearr import walkthroughs</a>. Two-tier cross-server semantic deduplication prevents double-counting plays already in Miru.</p>
             </div>
           </details>
 

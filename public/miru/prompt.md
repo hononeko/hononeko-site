@@ -106,7 +106,7 @@ helm install miru oci://ghcr.io/hononeko/charts/miru \
 
 ## 4. First-run setup
 
-Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPRoute URL), complete first-run admin setup (if `AUTH_MODE=local`), and connect one or more **Plex**, **Jellyfin**, or **Silo** servers from **Admin → Servers** (or import existing Tautulli SQLite or Tracearr Public API v2 history from Admin). If `ENABLE_TAUTULLI_COMPAT_API=true`, copy each Plex server's `/tautulli/<slug>` base path from **Admin → Servers** into their Tautulli clients.
+Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPRoute URL), complete first-run admin setup (if `AUTH_MODE=local`), and connect one or more **Plex**, **Jellyfin**, or **Silo** servers from **Admin → Servers**. From **Admin → Import**, they can backfill past plays directly from connected media servers (or import existing Tautulli SQLite or Tracearr Public API v2 history) with dry-run previews and cross-server deduplication. If `ENABLE_TAUTULLI_COMPAT_API=true`, copy each Plex server's `/tautulli/<slug>` base path from **Admin → Servers** into their Tautulli clients.
 
 ## References
 

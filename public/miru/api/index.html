@@ -32,7 +32,7 @@
         "@type": "TechArticle",
         "@id": "https://hononeko.app/miru/api/#article",
         "headline": "miru REST & SSE API Reference",
-        "description": "OpenAPI 3.1 REST and Server-Sent Events API reference and integration guide for Miru API clients, covering authentication, recipes, RFC 7807 Problem Details, and 51 external client endpoints (with the full 142-endpoint schema in openapi.yaml).",
+        "description": "OpenAPI 3.1 REST and Server-Sent Events API reference and integration guide for Miru API clients, covering authentication, recipes, RFC 7807 Problem Details, and 51 external client endpoints (with the full 147-endpoint schema in openapi.yaml).",
         "url": "https://hononeko.app/miru/api/",
         "image": "https://hononeko.app/_shared/screenshots/miru-web.png",
         "isPartOf": {
@@ -2505,12 +2505,12 @@ export function verifyMiruSignature(rawBody, header, secret) {
           <p class="api-group-desc">Following <a href="https://github.com/hononeko/miru/blob/main/docs/architecture/adr-003-external-integrations-and-api-edges.md">ADR-003</a>, Miru keeps one versioned, SemVer-covered <code>/api/v1</code> OpenAPI contract while this reference focuses specifically on the <strong>51 endpoints</strong> used by external API clients, dashboards, bots, and home automation.</p>
           <dl class="conv-list">
             <div class="conv-item">
-              <dt>Complete 142-endpoint schema</dt>
-              <dd>Every running instance serves the full contract at <code>GET /api/v1/openapi.yaml</code> (and on GitHub at <a href="https://github.com/hononeko/miru/blob/main/miru-api/src/main/resources/openapi/openapi.yaml"><code>openapi.yaml</code></a>), covering all 91 additional admin and web-UI management endpoints.</dd>
+              <dt>Complete 147-endpoint schema</dt>
+              <dd>Every running instance serves the full contract at <code>GET /api/v1/openapi.yaml</code> (and on GitHub at <a href="https://github.com/hononeko/miru/blob/main/miru-api/src/main/resources/openapi/openapi.yaml"><code>openapi.yaml</code></a>), covering all 96 additional admin and web-UI management endpoints.</dd>
             </div>
             <div class="conv-item">
               <dt>Admin &amp; web-UI domains in <code>openapi.yaml</code></dt>
-              <dd>Auth &amp; OIDC flows, profile settings, Plex OAuth &amp; Jellyfin Quick Connect wizards, accounts &amp; API keys, Library Bundle CRUD, guardrails, webhooks, Seerr settings, scheduled jobs, SQLite/S3 backups, and history importers.</dd>
+              <dd>Auth &amp; OIDC flows, profile settings, Plex OAuth &amp; Jellyfin Quick Connect wizards, accounts &amp; API keys, Library Bundle CRUD, guardrails, webhooks, Seerr settings, scheduled jobs, SQLite/S3 backups, and history importers (Media Server, Tautulli, and Tracearr).</dd>
             </div>
           </dl>
         </section>
