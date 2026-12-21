@@ -152,7 +152,7 @@
         <div class="grid">
           <article class="card">
             <h3>From Tautulli (SQLite)</h3>
-            <p>Upload <code>tautulli.db</code> in <strong>Admin → History Importers</strong> (browser-gzipped chunked uploads up to <code>1 GiB</code> by default) or run <code>miru import tautulli</code> via Docker Compose. <a href="/miru/guide/#import-tautulli">Read the Tautulli import walkthrough →</a></p>
+            <p>Upload <code>tautulli.db</code> in <strong>Admin → Import → Tautulli</strong> (browser-gzipped chunked uploads up to <code>1 GiB</code> by default) or run <code>miru import tautulli</code> via Docker Compose. <a href="/miru/guide/#import-tautulli">Read the Tautulli import walkthrough →</a></p>
           </article>
           <article class="card">
             <h3>From Tracearr (Public API v2)</h3>
@@ -164,7 +164,7 @@
           </article>
         </div>
 
-        <p class="guide-note">Not migrating from Tautulli or Tracearr? Connecting Plex, Jellyfin, or Silo syncs libraries and users immediately, while playback history starts recording forward from when Miru connects rather than backfilling past plays from the media server.</p>
+        <p class="guide-note">Not migrating from Tautulli or Tracearr? You can backfill past plays directly from a connected <strong>Plex</strong>, <strong>Silo</strong>, or <strong>Jellyfin</strong> server under <strong>Admin → Import → Media Server</strong> (or <code>miru import server</code>) with pre-flight readiness checks and cross-server deduplication. <a href="/miru/guide/#import-server">Read the media server import walkthrough →</a></p>
       </div>
     </section>
 

@@ -435,9 +435,10 @@ describe("discovery", () => {
         expect(html).toContain(`data-install-panel="${medium}:${db}"`);
       }
     }
+    expect(html).toContain('<details class="faq-item" id="import-server" open>');
     expect(html).toContain('<details class="faq-item" id="import-tautulli">');
     expect(html).toContain('<details class="faq-item" id="import-tracearr">');
-    expect(html).toContain("does not backfill past watch history directly from a media server");
+    expect(html).toContain("miru import server");
   });
 
   test("hononeko.app/miru/migrate/ documents all 16 supported Tautulli API v2 commands", () => {

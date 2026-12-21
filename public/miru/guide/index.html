@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>miru Setup Guide · Docker, Kubernetes &amp; History Import</title>
-  <meta name="description" content="Install miru with Docker Compose, Docker CLI, or Kubernetes Helm (SQLite or PostgreSQL), connect Plex, Jellyfin, and Silo, and import Tautulli or Tracearr history.">
+  <meta name="description" content="Install miru with Docker Compose, Docker CLI, or Kubernetes Helm (SQLite or PostgreSQL), connect Plex, Jellyfin, and Silo, and import history directly from your media server, Tautulli, or Tracearr.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru Setup Guide · Install &amp; History Import">
-  <meta property="og:description" content="Choose Docker Compose, Docker CLI, or Kubernetes Helm with SQLite or PostgreSQL, connect media servers via UI or env vars, and import history from Tautulli or Tracearr.">
+  <meta property="og:description" content="Choose Docker Compose, Docker CLI, or Kubernetes Helm with SQLite or PostgreSQL, connect media servers via UI or env vars, and import history from Plex, Silo, Jellyfin, Tautulli, or Tracearr.">
   <meta property="og:image" content="https://hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -32,7 +32,7 @@
         "@type": "TechArticle",
         "@id": "https://hononeko.app/miru/guide/#article",
         "headline": "miru Install & History Import Guide (Docker Compose, Docker CLI, Kubernetes Helm)",
-        "description": "Interactive setup guide to deploying miru with Docker Compose, Docker CLI, or Kubernetes Helm using SQLite or PostgreSQL, connecting Plex, Jellyfin, and Silo servers, and importing Tautulli or Tracearr watch history.",
+        "description": "Interactive setup guide to deploying miru with Docker Compose, Docker CLI, or Kubernetes Helm using SQLite or PostgreSQL, connecting Plex, Jellyfin, and Silo servers, and importing watch history from your media server, Tautulli, or Tracearr.",
         "url": "https://hononeko.app/miru/guide/",
         "image": "https://hononeko.app/_shared/screenshots/miru-web.png",
         "isPartOf": {
@@ -64,7 +64,7 @@
       {
         "@type": "HowTo",
         "@id": "https://hononeko.app/miru/guide/#howto",
-        "name": "How to install miru and import history from Tautulli or Tracearr",
+        "name": "How to install miru and import watch history from a media server, Tautulli, or Tracearr",
         "description": "Deploy miru with Docker Compose, Docker CLI, or Kubernetes Helm (SQLite or PostgreSQL), connect Plex, Jellyfin, or Silo via the Admin UI or environment variables, and optionally import existing history.",
         "step": [
           {
@@ -84,8 +84,8 @@
           },
           {
             "@type": "HowToStep",
-            "name": "Optionally import Tautulli or Tracearr watch history",
-            "text": "Open the Tautulli SQLite or Tracearr Public API v2 import section, run a dry-run preview, and execute the idempotent import via the Admin UI or CLI."
+            "name": "Optionally backfill watch history from your media server, Tautulli, or Tracearr",
+            "text": "Open Admin -> Import to backfill directly from a connected Plex, Silo, or Jellyfin server, or import from Tautulli SQLite or Tracearr Public API v2. Review pre-flight readiness and the dry-run preview before committing."
           }
         ]
       },
@@ -477,18 +477,50 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
       <div class="wrap">
         <div class="section-head">
           <h2>2. Import</h2>
-          <p>Moving from Tautulli or Tracearr? Connect your media servers above first, then expand your source below. Both importers support dry-run previews and idempotent re-runs so you can run your old monitor alongside Miru without duplicating plays.</p>
-          <p>Connecting <strong>Plex</strong>, <strong>Jellyfin</strong>, or <strong>Silo</strong> syncs libraries and users automatically, while playback history starts recording forward from when Miru connects. Miru does not backfill past watch history directly from a media server, so fresh Jellyfin, Silo, or Plex installs without a Tautulli or Tracearr import start with an empty playback log (heatmaps and Year in Review populate as new plays are recorded).</p>
+          <p>Connect your media servers above first, then choose your history source below. You can backfill past plays directly from a connected <strong>Plex</strong>, <strong>Silo</strong>, or <strong>Jellyfin</strong> server, or migrate from <strong>Tautulli</strong> or <strong>Tracearr</strong>.</p>
+          <p>All three importers support dry-run previews, idempotent re-runs, and two-tier cross-server semantic deduplication so existing Miru plays are never double-counted. Already use Tautulli or Tracearr? Import there first for full codec and transcode detail, and link matching users in <strong>People</strong> before importing a second server.</p>
         </div>
 
         <div class="faq-list import-list">
+          <details class="faq-item" id="import-server" open>
+            <summary class="faq-q">Import watch history directly from Plex, Silo, or Jellyfin</summary>
+            <div class="faq-a">
+              <p>Backfill past plays straight from any connected media server — no third-party tracker or Jellyfin plugin required. Miru automatically honors excluded libraries, skips active streams, and deduplicates against both live-tracked Miru plays and linked cross-server history:</p>
+              <ul class="feature-list">
+                <li><strong>Plex (Per-play log):</strong> Reads dated plays from Plex's history endpoint and hydrates durations and external IDs from Miru's library cache (codecs and transcode causes are not recorded by Plex).</li>
+                <li><strong>Silo (Per-play log):</strong> Reads finalized Silo playback logs with full measured watch time and stream/transcode telemetry using Miru's existing <code>admin:monitor:read</code> API key.</li>
+                <li><strong>Jellyfin (Latest play only):</strong> Imports the most recent dated play per watched item from stock <code>UserData.LastPlayedDate</code>. Items marked watched without a play date are skipped rather than given fabricated timestamps.</li>
+              </ul>
+
+              <h3>Option A · Admin UI (recommended)</h3>
+              <p>Open <strong>Admin → Import → Media Server</strong> (or click <strong>Import Watch History</strong> right after connecting a server). Review the <strong>Pre-flight Readiness</strong> strip — run an inline <strong>Run Deep Sync</strong> if external IDs have not synced yet, and link multi-server users in <strong>People</strong> — then click <strong>Preview Dry Run</strong> to verify per-user and deduplication counts before clicking <strong>Import History</strong>.</p>
+
+              <h3>Option B · Docker Compose CLI</h3>
+              <p>Pass the server's slug or UUID via <code>--server</code>. Add <code>--since &lt;ISO-8601&gt;</code> for a cutoff date or <code>--dry-run</code> to preview counts without writing.</p>
+
+              <div class="code-bar">
+                <span>CLI · Import from connected media server</span>
+                <button class="copy copy-sm" type="button" data-copy="#cli-server">Copy</button>
+              </div>
+              <pre class="term term-sm" id="cli-server" tabindex="0"><span class="c"># 1. Dry-run preview (accepts server slug or UUID)</span>
+<span class="p">$ </span>docker compose run --rm \
+  miru import server --server plex-home --dry-run
+
+<span class="c"># 2. Execute the idempotent import (optional: --since 2026-01-01T00:00:00Z)</span>
+<span class="p">$ </span>docker compose run --rm \
+  miru import server --server plex-home</pre>
+
+              <p class="guide-note">Automating over HTTP? See <code>GET /api/v1/admin/imports/servers/{serverRef}/preflight</code> and <code>POST /api/v1/admin/imports/servers/{serverRef}/jobs</code> in the full <a href="/miru/api/#full-spec">OpenAPI 3.1 contract</a>.</p>
+            </div>
+          </details>
+
           <details class="faq-item" id="import-tautulli">
             <summary class="faq-q">Import watch history from Tautulli (SQLite)</summary>
             <div class="faq-a">
               <p>Miru reads your <code>tautulli.db</code> file in read-only mode, previews matched users and plays before writing, and uses <code>WATCHED_THRESHOLD_PERCENT</code> (default <code>85</code>). In <a href="/miru/#benchmarks">benchmarks</a>, 100,000 plays import in 13.5 s on SQLite and 21.2 s on PostgreSQL.</p>
 
               <h3>Option A · Admin UI (recommended)</h3>
-              <p>Open <strong>Admin → History Importers → Tautulli</strong> and select <code>tautulli.db</code>. The browser gzips and uploads 8 MiB chunks up to <code>1 GiB</code> uncompressed by default (configurable up to <code>4 GiB</code> via <code>TAUTULLI_MAX_IMPORT_BYTES</code>), bypassing reverse-proxy upload caps. Run <strong>Dry run</strong> to verify counts, then start the async import.</p>
+              <p>Open <strong>Admin → Import → Tautulli</strong> and select <code>tautulli.db</code>. The browser gzips and uploads 8 MiB chunks up to <code>1 GiB</code> uncompressed by default (configurable up to <code>4 GiB</code> via <code>TAUTULLI_MAX_IMPORT_BYTES</code>), bypassing reverse-proxy upload caps. Run <strong>Dry Run Preview</strong> to verify counts, then start the async import.</p>
 
               <h3>Option B · Docker Compose CLI</h3>
               <p>Mount a read-only copy of <code>tautulli.db</code> readable by UID <code>10001</code> (for example <code>chmod 644 tautulli.db</code>). When running SQLite, stop the live <code>miru</code> container briefly during an offline CLI import; on PostgreSQL or via the Admin UI/API, Miru stays online.</p>
@@ -517,7 +549,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
               <p>Miru connects directly to your running Tracearr instance over Public API v2 to discover all tracked Plex and Jellyfin servers, map each server to a connected Miru server (or a <code>placeholder</code> target), preview counts in dry-run mode, and import playback chains idempotently.</p>
 
               <h3>Option A · Admin UI wizard</h3>
-              <p>Open <strong>Admin → History Importers → Tracearr</strong>, enter your Tracearr base URL and Public API v2 token, click <strong>Inspect servers</strong>, map each discovered Plex or Jellyfin server to its Miru server, optionally set a cutoff date, preview with <strong>Dry run</strong>, and start the async import job.</p>
+              <p>Open <strong>Admin → Import → Tracearr</strong>, enter your Tracearr base URL and Public API v2 token, click <strong>Connect &amp; Inspect</strong>, map each discovered Plex or Jellyfin server to its Miru server, optionally set a cutoff date, preview with <strong>Dry Run Preview</strong>, and start the async import job.</p>
 
               <h3>Option B · Docker Compose CLI</h3>
               <p>Pass your token via <code>TRACEARR_API_TOKEN</code> (or <code>--token-env</code>), list servers with <code>--list-servers</code>, and run with <code>--auto-map</code> or explicit <code>--map &lt;tracearrServerId&gt;=&lt;miruServerId|placeholder&gt;</code> pairs. Add <code>--since &lt;ISO-8601&gt;</code> for incremental cutoffs.</p>
