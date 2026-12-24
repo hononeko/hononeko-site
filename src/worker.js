@@ -15,14 +15,25 @@ const APEX_META_PATHS = new Set(["/robots.txt", "/sitemap.xml"]);
 const ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com";
 const ANALYTICS_REPORT = "https://cloudflareinsights.com";
 
-const SECURITY_HEADERS = {
-  "Content-Security-Policy":
-    `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' ${ANALYTICS_SCRIPT}; ` +
-    `connect-src 'self' ${ANALYTICS_REPORT}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
-  "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-};
+// Per-request cryptographic nonce lets Cloudflare's edge parser stamp `nonce="..."` onto its injected Precursor
+// script without relaxing script-src to 'unsafe-inline'.
+function cspNonce() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return btoa(String.fromCharCode(...bytes));
+}
+
+function securityHeaders() {
+  return {
+    "Content-Security-Policy":
+      `default-src 'self'; img-src 'self' data:; style-src 'self'; ` +
+      `script-src 'self' ${ANALYTICS_SCRIPT} 'nonce-${cspNonce()}'; ` +
+      `connect-src 'self' ${ANALYTICS_REPORT}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  };
+}
 
 export function siteFor(hostname) {
   const dot = hostname.indexOf(".");
@@ -41,7 +52,7 @@ function redirectFromSubdomain(url, site) {
   } else {
     target.pathname = `/${site}${url.pathname}`;
   }
-  const headers = new Headers({ Location: target.toString(), ...SECURITY_HEADERS });
+  const headers = new Headers({ Location: target.toString(), ...securityHeaders() });
   return new Response(null, { status: 301, headers });
 }
 
@@ -92,7 +103,7 @@ export default {
       }
     }
 
-    for (const [name, value] of Object.entries(SECURITY_HEADERS)) response.headers.set(name, value);
+    for (const [name, value] of Object.entries(securityHeaders())) response.headers.set(name, value);
     return response;
   },
 };
