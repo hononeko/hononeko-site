@@ -144,15 +144,23 @@ describe("fetch", () => {
     expect(guideRes.headers.get("Location")).toBe("/miru/guide/");
   });
 
-  test("sets security headers", async () => {
-    const res = await get("https://hononeko.app/", fakeAssets({ "/hub/": { body: "hub" } }));
-    const csp = res.headers.get("Content-Security-Policy");
-    expect(csp).toContain("default-src 'self'");
-    // Cloudflare Web Analytics, and nothing else from outside the site.
-    expect(csp).toContain("script-src 'self' https://static.cloudflareinsights.com;");
-    expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com;");
-    expect(csp).not.toContain("unsafe-inline");
-    expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
+  test("sets security headers with a fresh per-request CSP nonce", async () => {
+    const assets = fakeAssets({ "/hub/": { body: "hub" } });
+    const res1 = await get("https://hononeko.app/", assets);
+    const res2 = await get("https://hononeko.app/", assets);
+    const csp1 = res1.headers.get("Content-Security-Policy");
+    const csp2 = res2.headers.get("Content-Security-Policy");
+    expect(csp1).toContain("default-src 'self'");
+    // Cloudflare Web Analytics + per-request nonce for Cloudflare's edge Precursor script; no 'unsafe-inline'.
+    const match1 = csp1.match(/script-src 'self' https:\/\/static\.cloudflareinsights\.com 'nonce-([A-Za-z0-9+/]+=*)';/);
+    const match2 = csp2.match(/script-src 'self' https:\/\/static\.cloudflareinsights\.com 'nonce-([A-Za-z0-9+/]+=*)';/);
+    expect(match1).not.toBeNull();
+    expect(match2).not.toBeNull();
+    expect(match1[1]).not.toBe(match2[1]);
+    expect(csp1).toContain("connect-src 'self' https://cloudflareinsights.com;");
+    expect(csp1).not.toContain("unsafe-inline");
+    expect(res1.headers.get("X-Content-Type-Options")).toBe("nosniff");
+    expect(res1.headers.get("Referrer-Policy")).toBe("strict-origin-when-cross-origin");
   });
 
   test("refuses methods other than GET and HEAD", async () => {
