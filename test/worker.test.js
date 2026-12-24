@@ -55,14 +55,16 @@ describe("fetch", () => {
     expect(assets.seen).toEqual(["/sshx/", "/miru/guide/", "/miru/prompt.md"]);
   });
 
-  test("serves the apex sitemap and sitemap-index from /hub/", async () => {
+  test("serves the apex sitemap, sitemap-index and favicon.ico from /hub/", async () => {
     const assets = fakeAssets({
       "/hub/sitemap.xml": { body: "<urlset/>" },
       "/hub/sitemap-index.xml": { body: "<sitemapindex/>" },
+      "/hub/favicon.ico": { body: "ico", headers: { "Content-Type": "image/x-icon" } },
     });
     expect(await (await get("https://hononeko.app/sitemap.xml", assets)).text()).toBe("<urlset/>");
     expect(await (await get("https://hononeko.app/sitemap-index.xml", assets)).text()).toBe("<sitemapindex/>");
-    expect(assets.seen).toEqual(["/hub/sitemap.xml", "/hub/sitemap-index.xml"]);
+    expect((await get("https://hononeko.app/favicon.ico", assets)).status).toBe(200);
+    expect(assets.seen).toEqual(["/hub/sitemap.xml", "/hub/sitemap-index.xml", "/hub/favicon.ico"]);
   });
 
   test("permanently redirects legacy tool subdomains to https://hononeko.app/<tool>/...", async () => {
@@ -548,5 +550,53 @@ describe("discovery", () => {
       const html = readFileSync(page, "utf8");
       expect(html, page).not.toMatch(/href="https:\/\/(?:miru|koshin|sshx|doppel)\.hononeko\.app/);
     }
+  });
+
+  test("all pages share consistent theme.css and site.js cache-busting versions and /favicon.ico exists", () => {
+    expect(existsSync("public/hub/favicon.ico")).toBe(true);
+    const pages = [
+      ...[...SITES, "hub"].map((s) => `public/${s}/index.html`),
+      "public/miru/api/index.html",
+      "public/miru/guide/index.html",
+      "public/miru/migrate/index.html",
+      "public/_shared/404.html",
+    ];
+    const cssVersions = new Set();
+    const jsVersions = new Set();
+    for (const page of pages) {
+      const html = readFileSync(page, "utf8");
+      const css = html.match(/href="\/_shared\/theme\.css(\?v=\d+)"/)?.[1];
+      expect(css, `${page} theme.css`).toBeDefined();
+      cssVersions.add(css);
+      const js = html.match(/src="\/_shared\/site\.js(\?v=\d+)"/)?.[1];
+      if (js) jsVersions.add(js);
+    }
+    expect(cssVersions.size).toBe(1);
+    expect(jsVersions.size).toBe(1);
+  });
+
+  test("hononeko.app/miru/ pages keep SEO titles, descriptions, H1, and entity links well-formed", () => {
+    const miruPages = [
+      "public/miru/index.html",
+      "public/miru/guide/index.html",
+      "public/miru/migrate/index.html",
+      "public/miru/api/index.html",
+    ];
+    for (const page of miruPages) {
+      const html = readFileSync(page, "utf8");
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1]?.replace(/&amp;/g, "&") ?? "";
+      const desc = html.match(/<meta name="description" content="([^"]+)">/)?.[1]?.replace(/&amp;/g, "&") ?? "";
+      expect(title.length, `${page} title length (${title})`).toBeLessThanOrEqual(60);
+      expect(desc.length, `${page} description length (${desc})`).toBeLessThanOrEqual(160);
+    }
+
+    const miruHtml = readFileSync("public/miru/index.html", "utf8");
+    expect(miruHtml).toContain('<h1 class="app-name">miru <span class="app-tagline">Plex, Jellyfin &amp; Silo Monitor</span></h1>');
+    const { graph } = parseJsonLd(miruHtml);
+    const software = graph.find((node) => node["@type"] === "SoftwareApplication");
+    expect(software?.sameAs).toContain("https://github.com/hononeko/miru");
+    expect(software?.sameAs).toContain("https://artifacthub.io/packages/helm/miru/miru");
+    expect(software?.sameAs).toContain("https://www.saashub.com/miru-hononeko-app");
+    expect(software?.releaseNotes).toBe("https://github.com/hononeko/miru/releases");
   });
 });

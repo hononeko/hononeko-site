@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>miru — Plex, Jellyfin &amp; Silo Monitor (Tautulli Alternative)</title>
-  <meta name="description" content="Fast, security-hardened Plex, Jellyfin &amp; Silo monitor (Tautulli alternative): live stream telemetry, playback history, library analytics &amp; SvelteKit PWA.">
+  <title>Plex, Jellyfin &amp; Silo Monitor (Tautulli Alternative) | miru</title>
+  <meta name="description" content="Fast, security-hardened Plex, Jellyfin &amp; Silo monitor (Tautulli alternative): live SSE streams, playback history, library analytics &amp; SvelteKit PWA.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="miru — Plex, Jellyfin &amp; Silo Monitor &amp; Analytics">
+  <meta property="og:title" content="miru · Plex, Jellyfin &amp; Silo Monitor (Tautulli Alternative)">
   <meta property="og:description" content="Fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics for Plex, Jellyfin, and Silo.">
   <meta property="og:image" content="https://hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=24">
+  <link rel="stylesheet" href="/_shared/theme.css?v=25">
   <script src="/_shared/site.js?v=13" defer></script>
   <script type="application/ld+json">
   {
@@ -57,9 +57,10 @@
         "applicationSubCategory": "Media Server Monitoring and Analytics",
         "operatingSystem": "Linux, Kubernetes, Docker",
         "softwareRequirements": "Plex Media Server, Jellyfin, or Silo",
-        "keywords": "Plex monitor, Jellyfin monitor, Silo monitor, Tautulli alternative, Tracearr alternative, media server analytics, stream guardrails, Year in Review, library analytics, Seerr integration, Overseerr, Jellyseerr, Zombie Requests, SQLite backups, OpenAPI, Prometheus, self-hosted, Docker, Kubernetes",
+        "keywords": "Plex monitor, Jellyfin monitor, Silo monitor, Tautulli alternative, Tautulli for Jellyfin, Tracearr alternative, media server analytics, stream guardrails, Year in Review, library analytics, Seerr integration, Overseerr, Jellyseerr, Zombie Requests, SQLite backups, OpenAPI, Prometheus, self-hosted, Docker, Kubernetes",
         "codeRepository": "https://github.com/hononeko/miru",
         "downloadUrl": "https://github.com/hononeko/miru/releases/latest",
+        "releaseNotes": "https://github.com/hononeko/miru/releases",
         "softwareHelp": {
           "@type": "WebPage",
           "name": "miru REST & SSE API Reference",
@@ -97,7 +98,9 @@
           "@id": "https://hononeko.app/#organization"
         },
         "sameAs": [
-          "https://github.com/hononeko/miru"
+          "https://github.com/hononeko/miru",
+          "https://artifacthub.io/packages/helm/miru/miru",
+          "https://www.saashub.com/miru-hononeko-app"
         ]
       },
       {
@@ -125,7 +128,7 @@
             "name": "Why would I use Miru instead of Tautulli or Tracearr?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Choose Miru for one 84 MiB Distroless container (~194 MiB RAM on SQLite, no Jellyfin plugin, no TimescaleDB or Redis) covering Plex, Jellyfin, and Silo, with 11x-30x faster uncached history and 40x-441x faster all-time stats at 100k plays plus a one-flag switch to PostgreSQL 17 for 200k-1M+ plays. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via /tautulli/<slug>/api/v2 while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops. Choose Tautulli if you run Plex only and want built-in chat notification agents, HTML email newsletters, JBOPS Python scripts, or full read/write API v2 parity. Choose Tracearr if you need account-sharing enforcement (impossible travel, simultaneous locations, Trust Scores, live GeoIP world map), Emby or tofa support, built-in Discord/ntfy alerts, or the Cupola native mobile app."
+              "text": "Choose Miru for one 84 MiB Distroless container (~194 MiB RAM on SQLite, no Jellyfin plugin, no TimescaleDB or Redis) covering Plex, Jellyfin, and Silo, with 11x-30x faster uncached history and 40x-441x faster all-time stats at 100k plays plus a one-flag switch to PostgreSQL 17 for 200k-1M+ plays. If you are looking for a Tautulli for Jellyfin (or a single dashboard covering Plex, Jellyfin, and Silo without a Jellyfin server plugin), Miru connects directly over each server's native HTTP and WebSocket APIs. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via /tautulli/<slug>/api/v2 while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops. Choose Tautulli if you run Plex only and want built-in chat notification agents, HTML email newsletters, JBOPS Python scripts, or full read/write API v2 parity. Choose Tracearr if you need account-sharing enforcement (impossible travel, simultaneous locations, Trust Scores, live GeoIP world map), Emby or tofa support, built-in Discord/ntfy alerts, or the Cupola native mobile app."
             }
           },
           {
@@ -233,7 +236,7 @@
       </nav>
 
       <div class="hero-body">
-        <h1 class="app-name">miru</h1>
+        <h1 class="app-name">miru <span class="app-tagline">Plex, Jellyfin &amp; Silo Monitor</span></h1>
         <p class="lede">Monitor Plex, Jellyfin, and Silo servers from one compact Distroless container with sub-second live stream SSE, searchable playback history, automated stream guardrails, library analytics, and opt-in Tautulli API v2 compatibility.</p>
 
         <div class="install">
@@ -1320,7 +1323,7 @@ EOF
           <details class="faq-item" id="faq-why-miru">
             <summary class="faq-q">Why would I use Miru instead of Tautulli or Tracearr?</summary>
             <div class="faq-a">
-              <p><strong>Choose Miru</strong> for one 84 MiB Distroless container (~194 MiB RAM on SQLite, no Jellyfin plugin, and no TimescaleDB + Redis stack) covering <strong>Plex, Jellyfin, and Silo</strong>, with 11&times;&ndash;30&times; faster uncached history and 40&times;&ndash;441&times; faster all-time stats at 100k plays (<a href="#benchmarks">100k-play benchmarks</a>) plus a one-flag switch to PostgreSQL 17 for 200k&ndash;1M+ plays. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via <code>/tautulli/&lt;slug&gt;/api/v2</code> while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops.</p>
+              <p><strong>Choose Miru</strong> for one 84 MiB Distroless container (~194 MiB RAM on SQLite, no Jellyfin plugin, and no TimescaleDB + Redis stack) covering <strong>Plex, Jellyfin, and Silo</strong>, with 11&times;&ndash;30&times; faster uncached history and 40&times;&ndash;441&times; faster all-time stats at 100k plays (<a href="#benchmarks">100k-play benchmarks</a>) plus a one-flag switch to PostgreSQL 17 for 200k&ndash;1M+ plays. If you are looking for a Tautulli for Jellyfin (or a single dashboard covering Plex, Jellyfin, and Silo without a Jellyfin server plugin), Miru connects directly over each server's native HTTP and WebSocket APIs. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via <code>/tautulli/&lt;slug&gt;/api/v2</code> while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops.</p>
               <p><strong>Choose Tautulli</strong> if you run Plex only and want built-in chat notification agents (Discord, Telegram, Slack, Pushover), HTML email newsletters, JBOPS Python scripts, or full read/write Tautulli API v2 parity.</p>
               <p><strong>Choose Tracearr</strong> if you need account-sharing enforcement (impossible travel, simultaneous-location rules, Trust Scores, live GeoIP world map), Emby or tofa support, built-in Discord/ntfy alerts, or the Cupola native mobile app.</p>
             </div>
