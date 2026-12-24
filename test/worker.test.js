@@ -583,14 +583,14 @@ describe("discovery", () => {
     expect(jsVersions.size).toBe(1);
   });
 
-  test("hononeko.app/miru/ pages keep SEO titles, descriptions, H1, and entity links well-formed", () => {
-    const miruPages = [
-      "public/miru/index.html",
+  test("all pages keep SEO titles and descriptions within search-snippet length caps, and miru metadata is well-formed", () => {
+    const allPages = [
+      ...[...SITES, "hub"].map((s) => `public/${s}/index.html`),
       "public/miru/guide/index.html",
       "public/miru/migrate/index.html",
       "public/miru/api/index.html",
     ];
-    for (const page of miruPages) {
+    for (const page of allPages) {
       const html = readFileSync(page, "utf8");
       const title = html.match(/<title>([^<]+)<\/title>/)?.[1]?.replace(/&amp;/g, "&") ?? "";
       const desc = html.match(/<meta name="description" content="([^"]+)">/)?.[1]?.replace(/&amp;/g, "&") ?? "";
