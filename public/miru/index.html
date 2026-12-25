@@ -128,7 +128,7 @@
             "name": "Why would I use Miru instead of Tautulli or Tracearr?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Choose Miru for one 84 MiB Distroless container (~194 MiB RAM on SQLite, no Jellyfin plugin, no TimescaleDB or Redis) covering Plex, Jellyfin, and Silo, with 11x-30x faster uncached history and 40x-441x faster all-time stats at 100k plays plus a one-flag switch to PostgreSQL 17 for 200k-1M+ plays. If you are looking for a Tautulli for Jellyfin (or a single dashboard covering Plex, Jellyfin, and Silo without a Jellyfin server plugin), Miru connects directly over each server's native HTTP and WebSocket APIs. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via /tautulli/<slug>/api/v2 while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops. Choose Tautulli if you run Plex only and want built-in chat notification agents, HTML email newsletters, JBOPS Python scripts, or full read/write API v2 parity. Choose Tracearr if you need account-sharing enforcement (impossible travel, simultaneous locations, Trust Scores, live GeoIP world map), Emby or tofa support, built-in Discord/ntfy alerts, or the Cupola native mobile app."
+              "text": "Choose Miru for one 87 MiB Distroless container (~281 MiB RAM working set / 206 MiB anon RSS on SQLite, no Jellyfin plugin, no TimescaleDB or Redis) covering Plex, Jellyfin, and Silo, with 10x-27x faster uncached history and 40x-445x faster all-time stats at 100k plays plus a one-flag switch to PostgreSQL 17 for 200k-1M+ plays. If you are looking for a Tautulli for Jellyfin (or a single dashboard covering Plex, Jellyfin, and Silo without a Jellyfin server plugin), Miru connects directly over each server's native HTTP and WebSocket APIs. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via /tautulli/<slug>/api/v2 while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops. Choose Tautulli if you run Plex only and want built-in chat notification agents, HTML email newsletters, JBOPS Python scripts, or full read/write API v2 parity. Choose Tracearr if you need account-sharing enforcement (impossible travel, simultaneous locations, Trust Scores, live GeoIP world map), Emby or tofa support, built-in Discord/ntfy alerts, or the Cupola native mobile app."
             }
           },
           {
@@ -200,7 +200,7 @@
             "name": "Should I run Miru with SQLite or PostgreSQL?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "SQLite is the default, requires no extra containers, and runs comfortably through 100,000 plays in ~194 MiB RAM. Switch to PostgreSQL (DB_ENGINE=postgres) for libraries above ~200,000 plays (tested to 1,000,000 plays with 1.36 s cold start and 3.7 ms uncached all-time analytics) or when you want zero-downtime Kubernetes RollingUpdate deployments with advisory-lock leader election."
+              "text": "SQLite is the default, requires no extra containers, and runs comfortably through 100,000 plays in ~281 MiB RAM (206 MiB anon RSS). Switch to PostgreSQL (DB_ENGINE=postgres) for libraries above ~200,000 plays (tested to 1,000,000 plays with 1.61 s cold start and 3.39 ms uncached all-time analytics) or when you want zero-downtime Kubernetes RollingUpdate deployments with advisory-lock leader election."
             }
           },
           {
@@ -647,8 +647,8 @@
               <span class="cmp-pick-tag">Light footprint, speed &amp; ops</span>
             </div>
             <ul class="feature-list">
-              <li><strong>One 84 MiB container (~194 MiB RAM on SQLite)</strong> for Plex, Jellyfin, and Silo — no Jellyfin plugin and no TimescaleDB + Redis stack.</li>
-              <li><strong>11&times;&ndash;30&times; faster</strong> uncached history and <strong>40&times;&ndash;441&times; faster</strong> all-time stats at 100k plays, with a one-flag switch to PostgreSQL 17 for 1M+ plays (<a href="#benchmarks">100k-play benchmarks</a>).</li>
+              <li><strong>One 87 MiB container (~281 MiB RAM / 206 MiB anon RSS on SQLite)</strong> for Plex, Jellyfin, and Silo — no Jellyfin plugin and no TimescaleDB + Redis stack.</li>
+              <li><strong>11&times;&ndash;30&times; faster</strong> uncached history and <strong>40&times;&ndash;442&times; faster</strong> all-time stats at 100k plays, with a one-flag switch to PostgreSQL 17 for 1M+ plays (<a href="#benchmarks">100k-play benchmarks</a>).</li>
               <li><strong>Drop-in Plex ecosystem + hygiene:</strong> <code>/tautulli/&lt;slug&gt;/api/v2</code> for Kometa, Seerr, Maintainerr, and Homepage, plus Seerr Zombie Requests, Request-to-Play Funnel, Library Bundles, and Year in Review.</li>
               <li><strong>Ops &amp; backup ready:</strong> zero-downtime SQLite hot backups with encrypted S3/R2/B2, declarative env/Helm setup, native Prometheus <code>/metrics</code>, OpenAPI 3.1, and signed webhooks.</li>
             </ul>
@@ -711,7 +711,7 @@
               </tr>
               <tr>
                 <th scope="row">Stack footprint at 100k plays<span class="cmp-feat-sub">Compressed image &amp; idle full-stack RAM (<a href="#benchmarks">100k-play benchmarks</a>)</span></th>
-                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Compact footprint:</span><span class="cmp-sub cmp-num">84 MiB · 194 MiB RAM</span></span></td>
+                <td class="cmp-col-miru"><span class="cmp-cell"><span class="cmp-mark cmp-yes" aria-hidden="true">✓</span><span class="sr-only">Compact footprint:</span><span class="cmp-sub cmp-num">87 MiB · 281 MiB RAM</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Moderate footprint:</span><span class="cmp-sub cmp-num">73 MiB · 470 MiB RAM</span></span></td>
                 <td><span class="cmp-cell"><span class="cmp-mark cmp-part" aria-hidden="true">~</span><span class="sr-only">Heavy footprint:</span><span class="cmp-sub cmp-num">1.44 GiB · 1,008 MiB RAM</span></span></td>
               </tr>
@@ -833,10 +833,10 @@
                 <button class="seg-btn" type="button" data-bench-scale="1m" aria-pressed="false" aria-controls="bench-panel-1m">1M plays</button>
               </div>
             </div>
-            <p class="bench-provenance" data-bench-provenance>Miru&#160;c4b79b04&#160;(2026-12-15)&#160;· Tautulli&#160;v2.19.1&#160;· Tracearr&#160;v3.3.0</p>
+            <p class="bench-provenance" data-bench-provenance>Miru&#160;e57d9b70&#160;(2026-12-25)&#160;· Tautulli&#160;v2.19.1&#160;· Tracearr&#160;v3.3.0</p>
           </div>
 
-          <div class="bench-sheet" id="bench-panel-100k" data-bench-panel="100k" data-bench-provenance="Miru&#160;c4b79b04&#160;(2026-12-15)&#160;· Tautulli&#160;v2.19.1&#160;· Tracearr&#160;v3.3.0">
+          <div class="bench-sheet" id="bench-panel-100k" data-bench-panel="100k" data-bench-provenance="Miru&#160;e57d9b70&#160;(2026-12-25)&#160;· Tautulli&#160;v2.19.1&#160;· Tracearr&#160;v3.3.0">
             <p class="bench-context">
               <span class="bench-context-tag">Shared server</span>
               <span>A busy server shared with <strong>15&ndash;20 friends &amp; family for ~5 years</strong> &mdash; like watching <strong>all 36 seasons of <em>The Simpsons</em> 128 times</strong> (~7.5 years of playback).</span>
@@ -847,25 +847,25 @@
                   <h3>Uncached history throughput (c=10)</h3>
                   <span class="bench-plot-dir">Higher is better</span>
                 </div>
-                <div class="bench-bars" role="group" aria-label="100k-play concurrent uncached history throughput: Miru SQLite 2,548 req/s, Miru PG 17 1,784 req/s, Tracearr 190 req/s, Tautulli 183 req/s">
+                <div class="bench-bars" role="group" aria-label="100k-play concurrent uncached history throughput: Miru SQLite 2,284 req/s, Miru PG 17 2,026 req/s, Tracearr 190 req/s, Tautulli 183 req/s">
                   <div class="bench-row">
-                    <div class="bench-meta"><span>Miru (SQLite)</span><strong>2,548 req/s</strong></div>
+                    <div class="bench-meta"><span>Miru (SQLite)</span><strong>2,284 req/s</strong></div>
                     <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-100"></span></div>
                   </div>
                   <div class="bench-row">
-                    <div class="bench-meta"><span>Miru (PG 17)</span><span>1,784 req/s</span></div>
-                    <div class="bench-track"><span class="bench-fill bench-fill-pg bench-w-70"></span></div>
+                    <div class="bench-meta"><span>Miru (PG 17)</span><span>2,026 req/s</span></div>
+                    <div class="bench-track"><span class="bench-fill bench-fill-pg bench-w-89"></span></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-meta"><span>Tracearr</span><span>190 req/s</span></div>
-                    <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-7"></span></div>
+                    <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-8"></span></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-meta"><span>Tautulli</span><span>183 req/s</span></div>
-                    <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-7"></span></div>
+                    <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-8"></span></div>
                   </div>
                 </div>
-                <p class="bench-plot-cap">Page-1 history (50 rows, uncached DB): 3.67 ms SQLite / 5.02 ms PG median vs. 50.6 ms Tracearr and 38.6 ms Tautulli.</p>
+                <p class="bench-plot-cap">Page-1 history (50 rows, uncached DB): 4.09 ms SQLite / 4.36 ms PG median vs. 50.6 ms Tracearr and 38.6 ms Tautulli.</p>
               </div>
 
               <div class="bench-plot">
@@ -873,14 +873,14 @@
                   <h3>Idle full-stack RAM (30 s median)</h3>
                   <span class="bench-plot-dir">Lower is better</span>
                 </div>
-                <div class="bench-bars" role="group" aria-label="100k-play idle full-stack RAM: Miru SQLite 193.9 MiB, Miru PG 17 stack 396.4 MiB, Tautulli 470.0 MiB, Tracearr stack 1,007.9 MiB">
+                <div class="bench-bars" role="group" aria-label="100k-play idle full-stack RAM: Miru SQLite 281.0 MiB, Miru PG 17 stack 407.8 MiB, Tautulli 470.0 MiB, Tracearr stack 1,007.9 MiB">
                   <div class="bench-row">
-                    <div class="bench-meta"><span>Miru (SQLite)</span><strong>193.9 MiB</strong></div>
-                    <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-19"></span></div>
+                    <div class="bench-meta"><span>Miru (SQLite)</span><strong>281.0 MiB</strong></div>
+                    <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-28"></span></div>
                   </div>
                   <div class="bench-row">
-                    <div class="bench-meta"><span>Miru (PG 17 stack)</span><span>396.4 MiB</span></div>
-                    <div class="bench-track"><span class="bench-fill bench-fill-pg bench-w-39"></span></div>
+                    <div class="bench-meta"><span>Miru (PG 17 stack)</span><span>407.8 MiB</span></div>
+                    <div class="bench-track"><span class="bench-fill bench-fill-pg bench-w-40"></span></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-meta"><span>Tautulli</span><span>470.0 MiB</span></div>
@@ -891,7 +891,7 @@
                     <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-100"></span></div>
                   </div>
                 </div>
-                <p class="bench-plot-cap">App + DB/cache working set. App-only idle RAM: 193.9 MiB SQLite, 207.3 MiB PG, 219.3 MiB Tracearr, 470.0 MiB Tautulli.</p>
+                <p class="bench-plot-cap">App + DB/cache working set. App-only idle RAM: 281.0 MiB SQLite (206.2 MiB anon RSS), 211.4 MiB PG, 219.3 MiB Tracearr, 470.0 MiB Tautulli.</p>
               </div>
             </div>
 
@@ -909,56 +909,56 @@
                 <tbody>
                   <tr>
                     <th scope="row">Stack image (amd64)<span class="bench-sub">Compressed / unpacked full stack</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">83.9 / <strong class="bench-best">211.6&nbsp;MiB</strong></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">198.5 / 630.3&nbsp;MiB</span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">87.3 / <strong class="bench-best">219.2&nbsp;MiB</strong></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">201.9 / 637.9&nbsp;MiB</span></td>
                     <td data-label="Tautulli"><span class="bench-val"><strong class="bench-best">72.8</strong> / 296.1&nbsp;MiB</span></td>
                     <td data-label="Tracearr"><span class="bench-val">1,444.5 / 4,927.1&nbsp;MiB</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Cold start &amp; 100k import<span class="bench-sub">5-trial readiness median · Tautulli DB import</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">1.32&nbsp;s</strong><span class="bench-cell-sub"><strong class="bench-best">13.5&nbsp;s</strong> import</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">1.41&nbsp;s<span class="bench-cell-sub">21.2&nbsp;s import</span></span></td>
-                    <td data-label="Tautulli"><span class="bench-val">1.39&nbsp;s<span class="bench-cell-sub">source DB</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">1.40&nbsp;s<span class="bench-cell-sub"><strong class="bench-best">14.4&nbsp;s</strong> import</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">1.50&nbsp;s<span class="bench-cell-sub">20.8&nbsp;s import</span></span></td>
+                    <td data-label="Tautulli"><span class="bench-val"><strong class="bench-best">1.39&nbsp;s</strong><span class="bench-cell-sub">source DB</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">1.82&nbsp;s<span class="bench-cell-sub">46.5–50.1&nbsp;s import</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">History p.1 / deep p.20<span class="bench-sub">c=10 uncached · 50 rows (offset 950 / cursor)</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">2,548 / 2,086&nbsp;req/s</strong><span class="bench-cell-sub">3.67 / 4.43&nbsp;ms&nbsp;p50</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">1,784 / 2,018&nbsp;req/s<span class="bench-cell-sub">5.02 / 4.35&nbsp;ms&nbsp;p50</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">2,284 / 1,923&nbsp;req/s</strong><span class="bench-cell-sub">4.09 / 5.06&nbsp;ms&nbsp;p50</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">2,026 / 1,879&nbsp;req/s<span class="bench-cell-sub">4.36 / 4.76&nbsp;ms&nbsp;p50</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">183 / 70&nbsp;req/s<span class="bench-cell-sub">38.6 / 143&nbsp;ms&nbsp;p50</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">190 / 193&nbsp;req/s<span class="bench-cell-sub">50.6 / 49.9&nbsp;ms&nbsp;p50</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">Filtered history search<span class="bench-sub">c=10 uncached · movies + title substring</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">261&nbsp;req/s<span class="bench-cell-sub">37.5&nbsp;ms&nbsp;p50</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val"><strong class="bench-best">857&nbsp;req/s</strong><span class="bench-cell-sub">11.0&nbsp;ms&nbsp;p50</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">251&nbsp;req/s<span class="bench-cell-sub">38.0&nbsp;ms&nbsp;p50</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val"><strong class="bench-best">808&nbsp;req/s</strong><span class="bench-cell-sub">11.8&nbsp;ms&nbsp;p50</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">2.3&nbsp;req/s<span class="bench-cell-sub">4.20&nbsp;s&nbsp;p50</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">159&nbsp;req/s<span class="bench-cell-sub">60.5&nbsp;ms&nbsp;p50</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">All-time stats (uncached)<span class="bench-sub">c=1 cold DB · Rollups v3 vs. get_home_stats &amp; top / plays</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">4.26&nbsp;ms<span class="bench-cell-sub">warm c=10: 14,664&nbsp;req/s</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val"><strong class="bench-best">3.02&nbsp;ms</strong><span class="bench-cell-sub">warm c=10: 16,208&nbsp;req/s</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">4.33&nbsp;ms<span class="bench-cell-sub">warm c=10: 15,958&nbsp;req/s</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val"><strong class="bench-best">2.99&nbsp;ms</strong><span class="bench-cell-sub">warm c=10: 19,770&nbsp;req/s</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">1,330&nbsp;ms<span class="bench-cell-sub">c=10: timeout (&gt;30&nbsp;s)</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">119–160&nbsp;ms<span class="bench-cell-sub">c=10: 46–67&nbsp;req/s</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">30-day stats (uncached)<span class="bench-sub">c=1 cold DB · Miru overview + daily hovers vs. top / plays</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">179.5&nbsp;ms<span class="bench-cell-sub">warm c=10: 7,206&nbsp;req/s</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">208.4&nbsp;ms<span class="bench-cell-sub">warm c=10: 12,121&nbsp;req/s</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">179.4&nbsp;ms<span class="bench-cell-sub">warm c=10: 8,791&nbsp;req/s</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">209.4&nbsp;ms<span class="bench-cell-sub">warm c=10: 17,912&nbsp;req/s</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">1,270&nbsp;ms<span class="bench-cell-sub">c=10: 0.4&nbsp;req/s</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val"><strong class="bench-best">113–163&nbsp;ms</strong><span class="bench-cell-sub">c=10: 44–71&nbsp;req/s</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">Frontend cold load<span class="bench-sub">Chromium 1440×900 · cache off · wire / JS / LCP</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">374.9&nbsp;KiB · 96&nbsp;ms</strong><span class="bench-cell-sub">181.1&nbsp;KiB&nbsp;JS · 20.5&nbsp;ms&nbsp;DCL</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">298.6&nbsp;KiB · 120&nbsp;ms</strong><span class="bench-cell-sub">209.4&nbsp;KiB&nbsp;JS · 30.4&nbsp;ms&nbsp;DCL</span></span></td>
                     <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">Same PWA<span class="bench-cell-sub">shared static bundle</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">500.0&nbsp;KiB · 1.17&nbsp;s<span class="bench-cell-sub">183.8&nbsp;KiB&nbsp;JS · 62.8&nbsp;ms&nbsp;DCL</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">1,360&nbsp;KiB · 328&nbsp;ms<span class="bench-cell-sub">1,185&nbsp;KiB&nbsp;JS · 224&nbsp;ms&nbsp;DCL</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">Live UI DOM latency<span class="bench-sub">Mock Plex WS/SSE to DOM · start / pause / stop</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">531 / <strong class="bench-best">529</strong> / 528&nbsp;ms<span class="bench-cell-sub">500&nbsp;ms debounce · 10.4&nbsp;KiB/30s</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">533 / <strong class="bench-best">528</strong> / 530&nbsp;ms<span class="bench-cell-sub">500&nbsp;ms debounce · 10.7&nbsp;KiB/30s</span></span></td>
                     <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">Same SSE<span class="bench-cell-sub">shared reconciler</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">9.5&nbsp;s<span class="bench-cell-sub">10&nbsp;s poll · 64.8&nbsp;KiB/30s</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val"><strong class="bench-best">64&nbsp;ms</strong> / 2.04&nbsp;s / <strong class="bench-best">43&nbsp;ms</strong><span class="bench-cell-sub">Socket.io · 1.3&nbsp;KiB/30s</span></span></td>
@@ -968,7 +968,7 @@
             </div>
           </div>
 
-          <div class="bench-sheet" id="bench-panel-10k" data-bench-panel="10k" data-bench-provenance="Miru&#160;c0596211&#160;(2026-12-15)&#160;· Tautulli&#160;v2.19.1&#160;· Tracearr&#160;v3.3.0" hidden>
+          <div class="bench-sheet" id="bench-panel-10k" data-bench-panel="10k" data-bench-provenance="Miru&#160;e57d9b70&#160;(2026-12-25)&#160;· Tautulli&#160;v2.19.1&#160;· Tracearr&#160;v3.3.0" hidden>
             <p class="bench-context">
               <span class="bench-context-tag">Household</span>
               <span>A couple or small family watching a few episodes a night for <strong>~4 years</strong> &mdash; like <strong>3 people rewatching all 10 seasons of <em>Friends</em> 14 times each</strong>.</span>
@@ -979,25 +979,25 @@
                   <h3>Uncached history throughput (c=10)</h3>
                   <span class="bench-plot-dir">Higher is better</span>
                 </div>
-                <div class="bench-bars" role="group" aria-label="10k-play concurrent uncached history throughput: Miru SQLite 2,491 req/s, Miru PG 17 1,579 req/s, Tracearr 379 req/s, Tautulli 176 req/s">
+                <div class="bench-bars" role="group" aria-label="10k-play concurrent uncached history throughput: Miru SQLite 2,264 req/s, Miru PG 17 1,989 req/s, Tracearr 379 req/s, Tautulli 176 req/s">
                   <div class="bench-row">
-                    <div class="bench-meta"><span>Miru (SQLite)</span><strong>2,491 req/s</strong></div>
+                    <div class="bench-meta"><span>Miru (SQLite)</span><strong>2,264 req/s</strong></div>
                     <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-100"></span></div>
                   </div>
                   <div class="bench-row">
-                    <div class="bench-meta"><span>Miru (PG 17)</span><span>1,579 req/s</span></div>
-                    <div class="bench-track"><span class="bench-fill bench-fill-pg bench-w-63"></span></div>
+                    <div class="bench-meta"><span>Miru (PG 17)</span><span>1,989 req/s</span></div>
+                    <div class="bench-track"><span class="bench-fill bench-fill-pg bench-w-88"></span></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-meta"><span>Tracearr</span><span>379 req/s</span></div>
-                    <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-15"></span></div>
+                    <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-17"></span></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-meta"><span>Tautulli</span><span>176 req/s</span></div>
-                    <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-7"></span></div>
+                    <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-8"></span></div>
                   </div>
                 </div>
-                <p class="bench-plot-cap">Page-1 history (50 rows, uncached DB): 3.70 ms SQLite / 5.88 ms PG median vs. 25.6 ms Tracearr and 39.9 ms Tautulli.</p>
+                <p class="bench-plot-cap">Page-1 history (50 rows, uncached DB): 3.91 ms SQLite / 4.63 ms PG median vs. 25.6 ms Tracearr and 39.9 ms Tautulli.</p>
               </div>
 
               <div class="bench-plot">
@@ -1005,14 +1005,14 @@
                   <h3>Idle full-stack RAM (30 s median)</h3>
                   <span class="bench-plot-dir">Lower is better</span>
                 </div>
-                <div class="bench-bars" role="group" aria-label="10k-play idle full-stack RAM: Miru SQLite 212.0 MiB, Miru PG 17 stack 279.2 MiB, Tautulli 109.3 MiB, Tracearr stack 871.3 MiB">
+                <div class="bench-bars" role="group" aria-label="10k-play idle full-stack RAM: Miru SQLite 210.3 MiB, Miru PG 17 stack 302.4 MiB, Tautulli 109.3 MiB, Tracearr stack 871.3 MiB">
                   <div class="bench-row">
-                    <div class="bench-meta"><span>Miru (SQLite)</span><span>212.0 MiB</span></div>
+                    <div class="bench-meta"><span>Miru (SQLite)</span><span>210.3 MiB</span></div>
                     <div class="bench-track"><span class="bench-fill bench-fill-miru bench-w-24"></span></div>
                   </div>
                   <div class="bench-row">
-                    <div class="bench-meta"><span>Miru (PG 17 stack)</span><span>279.2 MiB</span></div>
-                    <div class="bench-track"><span class="bench-fill bench-fill-pg bench-w-32"></span></div>
+                    <div class="bench-meta"><span>Miru (PG 17 stack)</span><span>302.4 MiB</span></div>
+                    <div class="bench-track"><span class="bench-fill bench-fill-pg bench-w-35"></span></div>
                   </div>
                   <div class="bench-row">
                     <div class="bench-meta"><span>Tautulli</span><strong>109.3 MiB</strong></div>
@@ -1023,7 +1023,7 @@
                     <div class="bench-track"><span class="bench-fill bench-fill-other bench-w-100"></span></div>
                   </div>
                 </div>
-                <p class="bench-plot-cap">Tautulli uses the least RAM at 10k plays before climbing 4.3× to 470 MiB at 100k. Active 3-stream working set drops to 189 MiB (SQLite) and 262 MiB (PG stack).</p>
+                <p class="bench-plot-cap">Tautulli uses the least RAM at 10k plays before climbing 4.3× to 470 MiB at 100k. Active 3-stream working set drops to 201 MiB (SQLite) and 283 MiB (PG stack).</p>
               </div>
             </div>
 
@@ -1041,56 +1041,56 @@
                 <tbody>
                   <tr>
                     <th scope="row">Stack image (amd64)<span class="bench-sub">Compressed / unpacked full stack</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">83.9 / <strong class="bench-best">211.6&nbsp;MiB</strong></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">198.5 / 630.3&nbsp;MiB</span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">87.3 / <strong class="bench-best">219.2&nbsp;MiB</strong></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">201.9 / 637.9&nbsp;MiB</span></td>
                     <td data-label="Tautulli"><span class="bench-val"><strong class="bench-best">72.8</strong> / 296.1&nbsp;MiB</span></td>
                     <td data-label="Tracearr"><span class="bench-val">1,444.5 / 4,927.1&nbsp;MiB</span></td>
                   </tr>
                   <tr>
                     <th scope="row">Cold start &amp; 10k import<span class="bench-sub">5-trial readiness median · Tautulli DB import</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">1.30&nbsp;s</strong><span class="bench-cell-sub"><strong class="bench-best">901.6&nbsp;ms</strong> import</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">1.39&nbsp;s<span class="bench-cell-sub">2.05&nbsp;s import</span></span></td>
-                    <td data-label="Tautulli"><span class="bench-val"><strong class="bench-best">1.30&nbsp;s</strong><span class="bench-cell-sub">source DB</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">1.27&nbsp;s</strong><span class="bench-cell-sub"><strong class="bench-best">896.4&nbsp;ms</strong> import</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">1.32&nbsp;s<span class="bench-cell-sub">2.05&nbsp;s import</span></span></td>
+                    <td data-label="Tautulli"><span class="bench-val">1.30&nbsp;s<span class="bench-cell-sub">source DB</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">1.78&nbsp;s<span class="bench-cell-sub">8.58&nbsp;s import</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">History p.1 / deep p.20<span class="bench-sub">c=10 uncached · 50 rows (offset 950 / cursor)</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">2,491 / 2,172&nbsp;req/s</strong><span class="bench-cell-sub">3.70 / 4.25&nbsp;ms&nbsp;p50</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">1,579 / 1,633&nbsp;req/s<span class="bench-cell-sub">5.88 / 5.67&nbsp;ms&nbsp;p50</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">2,264 / 2,176&nbsp;req/s</strong><span class="bench-cell-sub">3.91 / 4.29&nbsp;ms&nbsp;p50</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">1,989 / 1,787&nbsp;req/s<span class="bench-cell-sub">4.63 / 5.10&nbsp;ms&nbsp;p50</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">176 / 102&nbsp;req/s<span class="bench-cell-sub">39.9 / 76.6&nbsp;ms&nbsp;p50</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">379 / 414&nbsp;req/s<span class="bench-cell-sub">25.6 / 24.1&nbsp;ms&nbsp;p50</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">Filtered history search<span class="bench-sub">c=10 uncached · movies + title substring</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">990&nbsp;req/s<span class="bench-cell-sub">9.70&nbsp;ms&nbsp;p50</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val"><strong class="bench-best">1,660&nbsp;req/s</strong><span class="bench-cell-sub">5.55&nbsp;ms&nbsp;p50</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">1,018&nbsp;req/s<span class="bench-cell-sub">9.45&nbsp;ms&nbsp;p50</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val"><strong class="bench-best">1,925&nbsp;req/s</strong><span class="bench-cell-sub">4.85&nbsp;ms&nbsp;p50</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">26.6&nbsp;req/s<span class="bench-cell-sub">380&nbsp;ms&nbsp;p50</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">367&nbsp;req/s<span class="bench-cell-sub">26.1&nbsp;ms&nbsp;p50</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">All-time stats (uncached)<span class="bench-sub">c=1 cold DB · Rollups v3 vs. get_home_stats &amp; top / plays</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">2.26&nbsp;ms</strong><span class="bench-cell-sub">warm c=10: 14,128&nbsp;req/s</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">2.68&nbsp;ms<span class="bench-cell-sub">warm c=10: 16,604&nbsp;req/s</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">2.50&nbsp;ms<span class="bench-cell-sub">warm c=10: 14,661&nbsp;req/s</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val"><strong class="bench-best">2.44&nbsp;ms</strong><span class="bench-cell-sub">warm c=10: 19,752&nbsp;req/s</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">81.4&nbsp;ms<span class="bench-cell-sub">c=10: 9.1&nbsp;req/s</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">12.0–17.0&nbsp;ms<span class="bench-cell-sub">c=10: 411–680&nbsp;req/s</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">30-day stats (uncached)<span class="bench-sub">c=1 cold DB · Miru overview + daily hovers vs. top / plays</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">33.7&nbsp;ms<span class="bench-cell-sub">warm c=10: 10,559&nbsp;req/s</span></span></td>
-                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">24.7&nbsp;ms<span class="bench-cell-sub">warm c=10: 14,153&nbsp;req/s</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">33.3&nbsp;ms<span class="bench-cell-sub">warm c=10: 9,751&nbsp;req/s</span></span></td>
+                    <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">21.9&nbsp;ms<span class="bench-cell-sub">warm c=10: 12,867&nbsp;req/s</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">80.0&nbsp;ms<span class="bench-cell-sub">c=10: 9.7&nbsp;req/s</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val"><strong class="bench-best">10.9–17.8&nbsp;ms</strong><span class="bench-cell-sub">c=10: 405–663&nbsp;req/s</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">Frontend cold load<span class="bench-sub">Chromium 1440×900 · cache off · wire / JS / LCP</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">375.1&nbsp;KiB · 96&nbsp;ms</strong><span class="bench-cell-sub">181.1&nbsp;KiB&nbsp;JS · 21.7&nbsp;ms&nbsp;DCL</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val"><strong class="bench-best">298.6&nbsp;KiB · 104&nbsp;ms</strong><span class="bench-cell-sub">209.4&nbsp;KiB&nbsp;JS · 20.6&nbsp;ms&nbsp;DCL</span></span></td>
                     <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">Same PWA<span class="bench-cell-sub">shared static bundle</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">499.4&nbsp;KiB · 180&nbsp;ms<span class="bench-cell-sub">183.8&nbsp;KiB&nbsp;JS · 63.6&nbsp;ms&nbsp;DCL</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val">1,360&nbsp;KiB · 324&nbsp;ms<span class="bench-cell-sub">1,185&nbsp;KiB&nbsp;JS · 210&nbsp;ms&nbsp;DCL</span></span></td>
                   </tr>
                   <tr>
                     <th scope="row">Live UI DOM latency<span class="bench-sub">Mock Plex WS/SSE to DOM · start / pause / stop</span></th>
-                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">532 / <strong class="bench-best">529</strong> / 527&nbsp;ms<span class="bench-cell-sub">500&nbsp;ms debounce · 10.4&nbsp;KiB/30s</span></span></td>
+                    <td class="bench-col-sqlite" data-label="Miru (SQLite)"><span class="bench-val">528 / <strong class="bench-best">532</strong> / 529&nbsp;ms<span class="bench-cell-sub">500&nbsp;ms debounce · 10.7&nbsp;KiB/30s</span></span></td>
                     <td class="bench-col-pg" data-label="Miru (PG 17)"><span class="bench-val">Same SSE<span class="bench-cell-sub">shared reconciler</span></span></td>
                     <td data-label="Tautulli"><span class="bench-val">9.5&nbsp;s<span class="bench-cell-sub">10&nbsp;s poll · 64.8&nbsp;KiB/30s</span></span></td>
                     <td data-label="Tracearr"><span class="bench-val"><strong class="bench-best">47&nbsp;ms</strong> / 2.04&nbsp;s / <strong class="bench-best">37&nbsp;ms</strong><span class="bench-cell-sub">Socket.io · 4.2&nbsp;KiB/30s</span></span></td>
@@ -1247,15 +1247,15 @@
             <dl class="bench-caveats-grid">
               <div class="bench-caveat">
                 <dt>10k RAM and initial paint</dt>
-                <dd>Tautulli uses less RAM at 10k plays (109.3 MiB vs. Miru 212.0 MiB SQLite / 279.2 MiB PG stack) and paints initial text earlier (40–44 ms FCP), before climbing to 470.0 MiB RAM and 1.17 s LCP at 100k — and OOMKilling on 1M home stats under 512 MiB.</dd>
+                <dd>Tautulli uses less RAM at 10k plays (109.3 MiB vs. Miru 212.7 MiB SQLite / 333.8 MiB PG stack) and paints initial text earlier (40–44 ms FCP), before climbing to 470.0 MiB RAM and 1.17 s LCP at 100k — and OOMKilling on 1M home stats under 512 MiB.</dd>
               </div>
               <div class="bench-caveat">
                 <dt>Live debounce vs. instant push</dt>
-                <dd>Miru applies an intentional 500 ms burst debounce to coalesce seek storms, updating the UI in 527–532 ms (10.4 KiB SSE/30 s). Tracearr pushes start/stop in 37–64 ms (1.3–4.2 KiB), while pause settles in 2.04 s.</dd>
+                <dd>Miru applies an intentional 500 ms burst debounce to coalesce seek storms, updating the UI in 516–531 ms (9.4–10.7 KiB SSE/30 s). Tracearr pushes start/stop in 37–64 ms (1.3–4.2 KiB), while pause settles in 2.04 s.</dd>
               </div>
               <div class="bench-caveat">
                 <dt>Cold 30-day overview stats</dt>
-                <dd>Uncached 30-day overview streams per-day hover media lists (179.5 ms SQLite / 208.4 ms PG at 100k; 3.56 s SQLite / 1.93 s PG at 1M), making cold misses heavier than Tracearr's narrower <code>top-content</code> and <code>plays</code> endpoints (113–163 ms at 100k; 430–997 ms at 1M).</dd>
+                <dd>Uncached 30-day overview streams per-day hover media lists (177.8 ms SQLite / 205.6 ms PG at 100k; 3.56 s SQLite / 1.93 s PG at 1M), making cold misses heavier than Tracearr's narrower <code>top-content</code> and <code>plays</code> endpoints (113–163 ms at 100k; 430–997 ms at 1M).</dd>
               </div>
               <div class="bench-caveat">
                 <dt>SQLite vs. PostgreSQL above 200k plays</dt>
@@ -1323,7 +1323,7 @@ EOF
           <details class="faq-item" id="faq-why-miru">
             <summary class="faq-q">Why would I use Miru instead of Tautulli or Tracearr?</summary>
             <div class="faq-a">
-              <p><strong>Choose Miru</strong> for one 84 MiB Distroless container (~194 MiB RAM on SQLite, no Jellyfin plugin, and no TimescaleDB + Redis stack) covering <strong>Plex, Jellyfin, and Silo</strong>, with 11&times;&ndash;30&times; faster uncached history and 40&times;&ndash;441&times; faster all-time stats at 100k plays (<a href="#benchmarks">100k-play benchmarks</a>) plus a one-flag switch to PostgreSQL 17 for 200k&ndash;1M+ plays. If you are looking for a Tautulli for Jellyfin (or a single dashboard covering Plex, Jellyfin, and Silo without a Jellyfin server plugin), Miru connects directly over each server's native HTTP and WebSocket APIs. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via <code>/tautulli/&lt;slug&gt;/api/v2</code> while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops.</p>
+              <p><strong>Choose Miru</strong> for one 87 MiB Distroless container (~281 MiB RAM working set / 206 MiB anon RSS on SQLite, no Jellyfin plugin, and no TimescaleDB + Redis stack) covering <strong>Plex, Jellyfin, and Silo</strong>, with 10&times;&ndash;27&times; faster uncached history and 40&times;&ndash;445&times; faster all-time stats at 100k plays (<a href="#benchmarks">100k-play benchmarks</a>) plus a one-flag switch to PostgreSQL 17 for 200k&ndash;1M+ plays. If you are looking for a Tautulli for Jellyfin (or a single dashboard covering Plex, Jellyfin, and Silo without a Jellyfin server plugin), Miru connects directly over each server's native HTTP and WebSocket APIs. Miru keeps Kometa, Seerr, Maintainerr, and Homepage working via <code>/tautulli/&lt;slug&gt;/api/v2</code> while adding Seerr Zombie Requests, Request-to-Play Funnel analytics, cross-server Library Bundles, Year in Review, encrypted S3 SQLite hot backups, and GitOps-native Helm, Prometheus, and OpenAPI 3.1 ops.</p>
               <p><strong>Choose Tautulli</strong> if you run Plex only and want built-in chat notification agents (Discord, Telegram, Slack, Pushover), HTML email newsletters, JBOPS Python scripts, or full read/write Tautulli API v2 parity.</p>
               <p><strong>Choose Tracearr</strong> if you need account-sharing enforcement (impossible travel, simultaneous-location rules, Trust Scores, live GeoIP world map), Emby or tofa support, built-in Discord/ntfy alerts, or the Cupola native mobile app.</p>
             </div>
@@ -1396,7 +1396,7 @@ EOF
           <details class="faq-item">
             <summary class="faq-q">Should I run Miru with SQLite or PostgreSQL?</summary>
             <div class="faq-a">
-              <p><strong>SQLite</strong> is the default, requires no extra containers, and runs comfortably through 100,000 plays in ~194 MiB RAM. Switch to <strong>PostgreSQL</strong> (<code>DB_ENGINE=postgres</code>) for libraries above ~200,000 plays (tested to 1,000,000 plays with 1.36 s cold start and 3.7 ms uncached all-time analytics) or when you want zero-downtime Kubernetes <code>RollingUpdate</code> deployments with advisory-lock leader election.</p>
+              <p><strong>SQLite</strong> is the default, requires no extra containers, and runs comfortably through 100,000 plays in ~281 MiB RAM (206 MiB anon RSS). Switch to <strong>PostgreSQL</strong> (<code>DB_ENGINE=postgres</code>) for libraries above ~200,000 plays (tested to 1,000,000 plays with 1.61 s cold start and 3.39 ms uncached all-time analytics) or when you want zero-downtime Kubernetes <code>RollingUpdate</code> deployments with advisory-lock leader election.</p>
             </div>
           </details>
 

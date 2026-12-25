@@ -517,7 +517,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
           <details class="faq-item" id="import-tautulli">
             <summary class="faq-q">Import watch history from Tautulli (SQLite)</summary>
             <div class="faq-a">
-              <p>Miru reads your <code>tautulli.db</code> file in read-only mode, previews matched users and plays before writing, and uses <code>WATCHED_THRESHOLD_PERCENT</code> (default <code>85</code>). In <a href="/miru/#benchmarks">benchmarks</a>, 100,000 plays import in 13.5 s on SQLite and 21.2 s on PostgreSQL.</p>
+              <p>Miru reads your <code>tautulli.db</code> file in read-only mode, previews matched users and plays before writing, and uses <code>WATCHED_THRESHOLD_PERCENT</code> (default <code>85</code>). In <a href="/miru/#benchmarks">benchmarks</a>, 100,000 plays import in 14.4 s on SQLite and 20.8 s on PostgreSQL.</p>
 
               <h3>Option A · Admin UI (recommended)</h3>
               <p>Open <strong>Admin → Import → Tautulli</strong> and select <code>tautulli.db</code>. The browser gzips and uploads 8 MiB chunks up to <code>1 GiB</code> uncompressed by default (configurable up to <code>4 GiB</code> via <code>TAUTULLI_MAX_IMPORT_BYTES</code>), bypassing reverse-proxy upload caps. Run <strong>Dry Run Preview</strong> to verify counts, then start the async import.</p>
