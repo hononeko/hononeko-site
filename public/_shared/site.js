@@ -439,7 +439,7 @@ if (benchPicker) {
   renderBenchScale(false, false);
 }
 
-// Miru Screenshots Showcase Carousel: 6 views, optical Dark/Light clip-path morph, and Slide 5 palette morph.
+// Miru Screenshots Showcase Carousel: 6 views, editorial chapter rail, auto-traverse, optical Dark/Light morph, and Slide 5 palette morph.
 const showcase = document.querySelector("[data-showcase]");
 if (showcase) {
   const stage = showcase.querySelector("[data-showcase-stage]");
@@ -453,30 +453,85 @@ if (showcase) {
   const counterEl = showcase.querySelector("[data-showcase-counter]");
   const prevBtn = showcase.querySelector("[data-showcase-prev]");
   const nextBtn = showcase.querySelector("[data-showcase-next]");
+  const autoplayBtn = showcase.querySelector("[data-showcase-autoplay]");
+  const autoplayLabelEl = showcase.querySelector("[data-showcase-autoplay-label]");
   const paletteFrame = showcase.querySelector("[data-palette-frame]");
   const palettePrevImg = showcase.querySelector("[data-palette-prev]");
   const paletteDarkImg = showcase.querySelector("[data-palette-dark]");
   const paletteLightImg = showcase.querySelector("[data-palette-light]");
   const trackControllers = [...showcase.querySelectorAll("[data-seg-track]")].map(createSegTrackController);
-  const tabsTrack = showcase.querySelector(".showcase-tabs");
+  const chaptersTrack = showcase.querySelector(".showcase-chapters");
 
-  const syncTabFade = () => {
-    if (!tabsTrack) return;
-    const canScroll = tabsTrack.scrollWidth > tabsTrack.clientWidth + 2;
-    tabsTrack.dataset.fadeLeft = String(canScroll && tabsTrack.scrollLeft > 2);
-    tabsTrack.dataset.fadeRight = String(canScroll && tabsTrack.scrollLeft + tabsTrack.clientWidth < tabsTrack.scrollWidth - 2);
-  };
-  tabsTrack?.addEventListener("scroll", syncTabFade, { passive: true });
-  window.addEventListener("resize", syncTabFade, { passive: true });
-
+  const AUTOPLAY_MS = 5500;
   const totalSlides = panels.length;
   let activeSlide = 0;
   let activeTheme = stage?.dataset.showcaseTheme === "light" ? "light" : "dark";
   let activePalette = "hononeko";
   let morphTimer = 0;
   let paletteTimer = 0;
+  let tickFlip = "a";
+
+  // Auto-traverse state: respects reduced motion, pauses cleanly on hover/focus/offscreen/hidden tab, and resumes exact remaining dwell.
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let userPaused = reducedMotionQuery.matches;
+  let hoverPaused = false;
+  let focusPaused = false;
+  let inView = true;
+  let pageVisible = document.visibilityState !== "hidden";
+  let remainingMs = AUTOPLAY_MS;
+  let cycleStartedAt = 0;
+  let autoplayTimer = 0;
 
   const paletteAttr = (id) => `palette${id.replace(/(^|-)([a-z])/g, (_, __, ch) => ch.toUpperCase())}`;
+
+  const clearAutoplayTimer = () => {
+    if (autoplayTimer) {
+      window.clearTimeout(autoplayTimer);
+      autoplayTimer = 0;
+    }
+  };
+
+  const syncAutoplay = (resetDuration = false) => {
+    const shouldRun = !userPaused && !hoverPaused && !focusPaused && inView && pageVisible;
+    if (resetDuration) {
+      remainingMs = AUTOPLAY_MS;
+      tickFlip = tickFlip === "a" ? "b" : "a";
+      for (const btn of slideButtons) {
+        if (Number(btn.dataset.showcaseSlide) === activeSlide) {
+          btn.dataset.progressTick = tickFlip;
+        } else {
+          delete btn.dataset.progressTick;
+        }
+      }
+    }
+
+    if (autoplayBtn) {
+      autoplayBtn.setAttribute("aria-pressed", String(userPaused));
+      autoplayBtn.setAttribute("aria-label", userPaused ? "Resume automatic tour" : "Pause automatic tour");
+    }
+    if (autoplayLabelEl) {
+      autoplayLabelEl.textContent = userPaused ? "Paused" : "Auto-tour";
+    }
+
+    if (shouldRun) {
+      showcase.dataset.autoplayState = "running";
+      if (!autoplayTimer || resetDuration) {
+        clearAutoplayTimer();
+        cycleStartedAt = performance.now();
+        autoplayTimer = window.setTimeout(() => {
+          autoplayTimer = 0;
+          renderSlide(activeSlide + 1, true, false, "next");
+        }, remainingMs);
+      }
+    } else {
+      if (autoplayTimer && !resetDuration) {
+        const elapsed = performance.now() - cycleStartedAt;
+        remainingMs = Math.max(250, remainingMs - elapsed);
+      }
+      clearAutoplayTimer();
+      showcase.dataset.autoplayState = "paused";
+    }
+  };
 
   const renderSlide = (index, animate = true, shouldAnnounce = false, forcedDir = null) => {
     const prevSlide = activeSlide;
@@ -507,18 +562,15 @@ if (showcase) {
       btn.setAttribute("aria-pressed", String(isCurrent));
       if (isCurrent) activeBtn = btn;
     }
-    if (activeBtn && shouldAnnounce) {
-      const track = activeBtn.parentElement;
-      if (track && track.scrollWidth > track.clientWidth) {
-        const pad = 8;
-        const left = activeBtn.offsetLeft - pad;
-        const right = activeBtn.offsetLeft + activeBtn.offsetWidth + pad;
-        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-        if (left < track.scrollLeft) {
-          track.scrollTo({ left: Math.max(0, left), behavior });
-        } else if (right > track.scrollLeft + track.clientWidth) {
-          track.scrollTo({ left: right - track.clientWidth, behavior });
-        }
+    if (activeBtn && chaptersTrack && chaptersTrack.scrollWidth > chaptersTrack.clientWidth + 2) {
+      const pad = 8;
+      const left = activeBtn.offsetLeft - pad;
+      const right = activeBtn.offsetLeft + activeBtn.offsetWidth + pad;
+      const behavior = reducedMotionQuery.matches ? "auto" : "smooth";
+      if (left < chaptersTrack.scrollLeft) {
+        chaptersTrack.scrollTo({ left: Math.max(0, left), behavior });
+      } else if (right > chaptersTrack.scrollLeft + chaptersTrack.clientWidth) {
+        chaptersTrack.scrollTo({ left: right - chaptersTrack.clientWidth, behavior });
       }
     }
     if (stage) stage.dataset.activeSlide = String(nextIdx);
@@ -533,7 +585,7 @@ if (showcase) {
       paletteWrap.hidden = nextIdx !== 4;
     }
     for (const ctrl of trackControllers) ctrl.measure(animate);
-    syncTabFade();
+    syncAutoplay(true);
     if (shouldAnnounce && currentPanel?.dataset.slideTitle) {
       announce(`Showing ${currentPanel.dataset.slideTitle}, slide ${nextIdx + 1} of ${totalSlides}`);
     }
@@ -552,6 +604,7 @@ if (showcase) {
     morphTimer = window.setTimeout(() => {
       stage.dataset.morphing = "false";
     }, 580);
+    syncAutoplay(true);
     if (shouldAnnounce) {
       announce(`Switched screenshot preview to ${nextTheme} theme`);
     }
@@ -570,8 +623,9 @@ if (showcase) {
       btn.setAttribute("aria-pressed", String(btn.dataset.showcasePalette === nextPalette));
     }
     for (const ctrl of trackControllers) ctrl.measure(true);
+    syncAutoplay(true);
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = reducedMotionQuery.matches;
     const commitSwap = () => {
       if (activePalette !== nextPalette) return;
       if (palettePrevImg && !reduced) {
@@ -607,6 +661,16 @@ if (showcase) {
     btn.addEventListener("click", () => renderSlide(Number(btn.dataset.showcaseSlide), true, true));
   }
   bindSegKeyboard(slideButtons, (btn) => renderSlide(Number(btn.dataset.showcaseSlide), true, true));
+  for (let i = 0; i < slideButtons.length; i++) {
+    slideButtons[i].addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        const next = (i + (ev.key === "ArrowDown" ? 1 : -1) + slideButtons.length) % slideButtons.length;
+        slideButtons[next].focus();
+        renderSlide(Number(slideButtons[next].dataset.showcaseSlide), true, true);
+      }
+    });
+  }
 
   for (const btn of themeButtons) {
     btn.addEventListener("click", () => setTheme(btn.dataset.showcaseThemeBtn || "dark", true));
@@ -620,6 +684,51 @@ if (showcase) {
 
   prevBtn?.addEventListener("click", () => renderSlide(activeSlide - 1, true, true, "prev"));
   nextBtn?.addEventListener("click", () => renderSlide(activeSlide + 1, true, true, "next"));
+
+  autoplayBtn?.addEventListener("click", () => {
+    userPaused = !userPaused;
+    syncAutoplay(false);
+    announce(userPaused ? "Automatic screenshot tour paused" : "Automatic screenshot tour resumed");
+  });
+
+  showcase.addEventListener("pointerenter", (ev) => {
+    if (ev.pointerType === "mouse") {
+      hoverPaused = true;
+      syncAutoplay(false);
+    }
+  });
+  showcase.addEventListener("pointerleave", (ev) => {
+    if (ev.pointerType === "mouse") {
+      hoverPaused = false;
+      syncAutoplay(false);
+    }
+  });
+  showcase.addEventListener("focusin", () => {
+    focusPaused = true;
+    syncAutoplay(false);
+  });
+  showcase.addEventListener("focusout", (ev) => {
+    if (!showcase.contains(ev.relatedTarget)) {
+      focusPaused = false;
+      syncAutoplay(false);
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    pageVisible = document.visibilityState !== "hidden";
+    syncAutoplay(false);
+  });
+  if (typeof IntersectionObserver === "function") {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          inView = entry.isIntersecting;
+          syncAutoplay(false);
+        }
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(showcase);
+  }
 
   // Horizontal touch swipe on the showcase stage
   if (stage) {

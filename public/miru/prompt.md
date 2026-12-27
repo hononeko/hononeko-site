@@ -1,6 +1,6 @@
 # Agent Setup Instructions: miru
 
-You are helping the user deploy **miru**, a fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo (`https://github.com/hononeko/miru`).
+You are helping the user deploy **miru**, a fast, security-hardened media server telemetry, live stream monitor, playback history tracker, and library analytics service for Plex, Jellyfin, and Silo — with opt-in music (**Navidrome**, **OpenSubsonic**) and Live TV (**Plex/Jellyfin Live TV**, **Dispatcharr**) support (`https://github.com/hononeko/miru`).
 
 When configuring options beyond the basics below (OIDC, PostgreSQL leader election, Ingress/HTTPRoute, NetworkPolicy, Prometheus metrics, SQLite/S3 backups, native Seerr integration, Tautulli API, webhooks, or stream guardrails), fetch and consult the official Miru repo docs listed in [References](#references).
 
@@ -29,7 +29,9 @@ Check available tooling (`command -v docker kubectl helm openssl || true`) and a
    - `oidc` (or `local` + `OIDC_ENABLED=true` for both) — requires `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, and `OIDC_REDIRECT_URI` (`<public-url>/api/v1/auth/oidc/callback`); optional `OIDC_ADMIN_GROUPS` / `OIDC_USER_GROUPS`.
    - `none` — no login (trusted networks / local dev only; `AUTH_SESSION_SECRET` not required).
 4. **Reverse proxy / exposure (optional):** If Miru will sit behind a trusted reverse proxy, Ingress, or Gateway API `HTTPRoute`, set `MIRU_TRUST_PROXY_HEADERS=true` (`server.trustProxyHeaders: true`) and ensure SSE at `/api/v1/streams/events` does not buffer or time out early.
-5. **Tautulli compatibility API & Seerr integration (optional):**
+5. **Optional features (Music, Live TV, Tautulli API & Seerr):**
+   - Ask whether the user wants music tracking (Plex/Plexamp, Jellyfin, Silo, **Navidrome**, **OpenSubsonic**) — enable `ENABLE_MUSIC=true`.
+   - Ask whether the user wants Live TV tracking (Plex/Jellyfin Live TV, **Dispatcharr**) — enable `ENABLE_LIVE_TV=true`.
    - Ask whether the user uses **Kometa**, **Seerr**, **Maintainerr**, **Homepage**, **Homarr**, or **Home Assistant**; if so, enable `ENABLE_TAUTULLI_COMPAT_API=true` (exposes the per-Plex-server compatible subset at `/tautulli/<slug>/api/v2`; see `docs/tautulli-api.md`).
    - Ask whether they want Miru's native **Seerr** (Overseerr / Jellyseerr / Seerr) integration for Zombie Requests hygiene, Request-to-Play Funnel analytics, media details deep-links/provenance, and `/profile` "Your Requests"; if so, enable `ENABLE_SEERR_INTEGRATION=true` and connect the API key in **Admin → Integrations → Seerr**.
 6. **Anonymous version telemetry (optional opt-out):** Miru sends a daily anonymous version ping (installation UUID + version only). Set `TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1` (Helm: `telemetry.enabled: false`) if the user prefers to disable it at boot.
@@ -59,8 +61,8 @@ Adapt `docker-compose.yml` to the user's answers before starting:
 - **SQLite bind-mount:** replace `miru-data:/data` with `<host-dir>:/data` after running `chown 10001:10001 <host-dir>`.
 - **PostgreSQL (bundled or external):** replace `DB_ENGINE`/`SQLITE_PATH` with `DB_ENGINE=postgres`, `DATABASE_URL=jdbc:postgresql://<host>:5432/<db>`, `DATABASE_USER`, and `DATABASE_PASSWORD`; drop `miru-data`. For a bundled `postgres:17-alpine` service with `depends_on: condition: service_healthy`, follow the commented PostgreSQL section at the bottom of `docs/docker-compose.yml`.
 - **Auth / OIDC:** set `AUTH_MODE` (and `OIDC_*` vars if using OIDC; remove `AUTH_SESSION_SECRET` if `AUTH_MODE=none`).
-- **Declarative media servers (optional):** to pre-configure one or more Plex, Jellyfin, or Silo servers instead of (or alongside) connecting them in the Admin UI, add keyed `MEDIA_SERVER_<KEY>_TYPE` (`plex`/`jellyfin`/`silo`), `MEDIA_SERVER_<KEY>_URL`, and `MEDIA_SERVER_<KEY>_TOKEN` (plus optional `_NAME`, `_SLUG`, `_EXTERNAL_URL`). Put tokens in `.env`.
-- **Tautulli compatibility API & Seerr integration:** add `ENABLE_TAUTULLI_COMPAT_API: "true"` for Tautulli v2 clients, and/or `ENABLE_SEERR_INTEGRATION: "true"` for native Seerr analytics and deep-links.
+- **Declarative media servers (optional):** to pre-configure one or more media servers instead of (or alongside) connecting them in the Admin UI, add keyed `MEDIA_SERVER_<KEY>_TYPE` (`plex`/`jellyfin`/`silo`, plus `navidrome`/`opensubsonic` with `ENABLE_MUSIC=true` and `dispatcharr` with `ENABLE_LIVE_TV=true`), `MEDIA_SERVER_<KEY>_URL`, and `MEDIA_SERVER_<KEY>_TOKEN` — or `MEDIA_SERVER_<KEY>_USERNAME` + `MEDIA_SERVER_<KEY>_PASSWORD` for password-auth providers (plus optional `_NAME`, `_SLUG`, `_EXTERNAL_URL`). Put tokens and passwords in `.env`.
+- **Optional feature flags:** add `ENABLE_MUSIC: "true"` for music servers/tracking, `ENABLE_LIVE_TV: "true"` for Live TV/Dispatcharr, `ENABLE_TAUTULLI_COMPAT_API: "true"` for Tautulli v2 clients, and/or `ENABLE_SEERR_INTEGRATION: "true"` for native Seerr analytics and deep-links.
 - **Telemetry opt-out (optional):** add `TELEMETRY_ENABLED: "false"` (or `DO_NOT_TRACK: "1"`) if disabling the daily anonymous version ping.
 - **Host-network media server on Linux:** uncomment `extra_hosts: ["host.docker.internal:host-gateway"]` if connecting to a media server on the Docker host.
 
@@ -106,11 +108,12 @@ helm install miru oci://ghcr.io/hononeko/charts/miru \
 
 ## 4. First-run setup
 
-Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPRoute URL), complete first-run admin setup (if `AUTH_MODE=local`), and connect one or more **Plex**, **Jellyfin**, or **Silo** servers from **Admin → Servers**. From **Admin → Import**, they can backfill past plays directly from connected media servers (or import existing Tautulli SQLite or Tracearr Public API v2 history) with dry-run previews and cross-server deduplication. If `ENABLE_TAUTULLI_COMPAT_API=true`, copy each Plex server's `/tautulli/<slug>` base path from **Admin → Servers** into their Tautulli clients.
+Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPRoute URL), complete first-run admin setup (if `AUTH_MODE=local`), and connect one or more **Plex**, **Jellyfin**, or **Silo** servers (plus **Navidrome**/**OpenSubsonic** or **Dispatcharr** when enabled) from **Admin → Servers**. From **Admin → Import**, they can backfill past plays directly from connected media servers (or import existing Tautulli history via live HTTP API v2 or `tautulli.db` SQLite upload, or Tracearr Public API v2) with dry-run previews and cross-server deduplication. If `ENABLE_TAUTULLI_COMPAT_API=true`, copy each Plex server's `/tautulli/<slug>` base path from **Admin → Servers** into their Tautulli clients.
 
 ## References
 
 - Homepage: https://hononeko.app/miru/
+- Live Demo (read-only): https://demo.miru.hononeko.app
 - Repository & README: https://github.com/hononeko/miru
 - Docker Compose template (SQLite, PostgreSQL, OIDC): https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml
 - Helm chart README: https://github.com/hononeko/miru/blob/main/charts/miru/README.md
