@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=25">
-  <script src="/_shared/site.js?v=13" defer></script>
+  <link rel="stylesheet" href="/_shared/theme.css?v=26">
+  <script src="/_shared/site.js?v=14" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -121,15 +121,28 @@
 
   <header class="hero hero-docs">
     <div class="wrap">
-      <nav class="nav" aria-label="Main">
+      <nav class="nav nav-grouped" aria-label="Main">
         <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
-        <ul>
-          <li><a href="/miru/">miru</a></li>
-          <li><a href="/miru/guide/" aria-current="page">Guide</a></li>
-          <li><a href="/miru/migrate/">Migrate</a></li>
-          <li><a href="/miru/api/">API</a></li>
-          <li><a href="https://github.com/hononeko/miru">GitHub</a></li>
-        </ul>
+        <div class="nav-links">
+          <ul class="nav-group" aria-label="Overview">
+            <li><a href="/miru/">miru</a></li>
+          </ul>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <ul class="nav-group" aria-label="Documentation">
+            <li><a href="/miru/guide/" aria-current="page">Guide</a></li>
+            <li><a href="/miru/migrate/">Migrate</a></li>
+            <li><a href="/miru/api/">API</a></li>
+          </ul>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <ul class="nav-group" aria-label="Project">
+            <li><a href="https://github.com/hononeko/miru" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <a class="nav-demo" href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer">
+          <span class="nav-live-dot" aria-hidden="true"></span>
+          <span>Live Demo</span>
+          <svg class="btn-ext-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
       </nav>
 
       <div class="hero-docs-row">
@@ -151,7 +164,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>1. Install</h2>
-          <p>Miru ships as a compact multi-arch (<code>amd64</code> / <code>arm64</code>) Distroless container and an official OCI Helm chart. Full reference docs live on GitHub: <a href="https://github.com/hononeko/miru#quick-deployment">Quick Deployment</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml"><code>docker-compose.yml</code></a>, <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md">Helm chart README</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">SQLite &amp; S3 backups</a>, and <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variables</a>.</p>
+          <p>Miru ships as a compact multi-arch (<code>amd64</code> / <code>arm64</code>) Distroless container and an official OCI Helm chart. Full reference docs live on GitHub: <a href="https://github.com/hononeko/miru#quick-deployment" target="_blank" rel="noopener noreferrer">Quick Deployment</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml" target="_blank" rel="noopener noreferrer"><code>docker-compose.yml</code></a>, <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md" target="_blank" rel="noopener noreferrer">Helm chart README</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">SQLite &amp; S3 backups</a>, and <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md" target="_blank" rel="noopener noreferrer">environment variables</a>.</p>
         </div>
 
         <div class="agent-setup agent-setup-surface">
@@ -317,7 +330,7 @@ volumes:
 <span class="p">$ </span>curl -fsS http://localhost:8080/healthz
 <span class="p">$ </span>curl -fsS http://localhost:8080/readyz</pre>
 
-            <p class="guide-note">With PostgreSQL, Miru needs no <code>/data</code> volume for database state (mount one only if you want L2 on-disk artwork caching). See <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml"><code>docs/docker-compose.yml</code></a> for the full annotated template.</p>
+            <p class="guide-note">With PostgreSQL, Miru needs no <code>/data</code> volume for database state (mount one only if you want L2 on-disk artwork caching). See <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml" target="_blank" rel="noopener noreferrer"><code>docs/docker-compose.yml</code></a> for the full annotated template.</p>
           </div>
 
           <div class="install-panel" data-install-panel="docker:sqlite" data-install-summary="Docker CLI + SQLite — one hardened container with a persistent named volume and zero Compose file." hidden>
@@ -396,7 +409,7 @@ volumes:
             <pre class="term term-sm" id="hs-pf" tabindex="0"><span class="p">$ </span>kubectl -n miru rollout status deployment/miru
 <span class="p">$ </span>kubectl -n miru port-forward svc/miru 8080:8080</pre>
 
-            <p class="guide-note">Requires Kubernetes 1.26+ and Helm 3.14+. For External Secrets/SOPS (<code>existingSecret</code>), Ingress, Gateway API <code>HTTPRoute</code>, <code>NetworkPolicy</code>, and Prometheus metrics, see <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md"><code>charts/miru/README.md</code></a>.</p>
+            <p class="guide-note">Requires Kubernetes 1.26+ and Helm 3.14+. For External Secrets/SOPS (<code>existingSecret</code>), Ingress, Gateway API <code>HTTPRoute</code>, <code>NetworkPolicy</code>, and Prometheus metrics, see <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md" target="_blank" rel="noopener noreferrer"><code>charts/miru/README.md</code></a>.</p>
           </div>
 
           <div class="install-panel" data-install-panel="helm:postgres" data-install-summary="Kubernetes (Helm) + PostgreSQL — omits the SQLite PVC and supports zero-downtime RollingUpdate via PostgreSQL advisory-lock leader election." hidden>
@@ -430,7 +443,7 @@ strategy:
   --namespace miru \
   -f values.yaml</pre>
 
-            <p class="guide-note">With <code>database.engine: postgres</code>, the chart automatically omits the SQLite PVC. For large Tautulli UI uploads on PostgreSQL, raise <code>tmpVolume.sizeLimit</code> (default <code>512Mi</code>) or set <code>tautulliImport.tmpDir</code>. Full options live in <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md"><code>charts/miru/README.md</code></a>.</p>
+            <p class="guide-note">With <code>database.engine: postgres</code>, the chart automatically omits the SQLite PVC. For large Tautulli UI uploads on PostgreSQL, raise <code>tmpVolume.sizeLimit</code> (default <code>512Mi</code>) or set <code>tautulliImport.tmpDir</code>. Full options live in <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md" target="_blank" rel="noopener noreferrer"><code>charts/miru/README.md</code></a>.</p>
           </div>
         </div>
 
@@ -455,7 +468,7 @@ strategy:
 
             <article class="card">
               <h3>Preconfigure via env vars or Helm</h3>
-              <p>Declare servers up front with keyed <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md#declarative-media-servers-media_server_key_"><code>MEDIA_SERVER_&lt;KEY&gt;_*</code></a> variables (or <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md#declarative-multi-server-configuration"><code>mediaServers.servers[]</code></a> in Helm). Tokens stay in memory only, never touch the database, and coexist with UI-added servers.</p>
+              <p>Declare servers up front with keyed <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md#declarative-media-servers-media_server_key_" target="_blank" rel="noopener noreferrer"><code>MEDIA_SERVER_&lt;KEY&gt;_*</code></a> variables (or <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md#declarative-multi-server-configuration" target="_blank" rel="noopener noreferrer"><code>mediaServers.servers[]</code></a> in Helm). Tokens stay in memory only, never touch the database, and coexist with UI-added servers.</p>
               <div class="code-bar">
                 <span>Declarative servers · environment</span>
                 <button class="copy copy-sm" type="button" data-copy="#declarative-env">Copy</button>
@@ -583,13 +596,14 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
       <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
       <nav aria-label="Footer">
         <a href="/miru/">miru</a>
+        <a href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
         <a href="/miru/migrate/">Migration Guide</a>
         <a href="/miru/api/">API Docs</a>
         <a href="/sshx/">sshx</a>
         <a href="/doppel/">doppel</a>
         <a href="/koshin/">koshin</a>
-        <a href="https://github.com/hononeko/miru">Source</a>
-        <a href="https://github.com/hononeko/miru/blob/main/LICENSE">Apache-2.0 License</a>
+        <a href="https://github.com/hononeko/miru" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="https://github.com/hononeko/miru/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 License</a>
       </nav>
     </div>
   </footer>

@@ -600,6 +600,22 @@ describe("discovery", () => {
 
     const miruHtml = readFileSync("public/miru/index.html", "utf8");
     expect(miruHtml).toContain('<h1 class="app-name">miru <span class="app-tagline">Plex, Jellyfin &amp; Silo Monitor</span></h1>');
+    expect(miruHtml).toContain('class="btn btn-primary btn-demo" href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer"');
+    for (const page of [
+      "public/miru/index.html",
+      "public/miru/guide/index.html",
+      "public/miru/migrate/index.html",
+      "public/miru/api/index.html",
+    ]) {
+      const html = readFileSync(page, "utf8");
+      expect(html, page).toContain(
+        'class="nav-demo" href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer"',
+      );
+      for (const [tag] of html.matchAll(/<a\b[^>]*\bhref="https:\/\/(?!hononeko\.app\/)[^"]+"[^>]*>/g)) {
+        expect(tag, `${page} external link`).toContain('target="_blank"');
+        expect(tag, `${page} external link`).toContain('rel="noopener noreferrer"');
+      }
+    }
     const { graph } = parseJsonLd(miruHtml);
     const software = graph.find((node) => node["@type"] === "SoftwareApplication");
     expect(software?.sameAs).toContain("https://github.com/hononeko/miru");

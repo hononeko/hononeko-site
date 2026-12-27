@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=25">
-  <script src="/_shared/site.js?v=13" defer></script>
+  <link rel="stylesheet" href="/_shared/theme.css?v=26">
+  <script src="/_shared/site.js?v=14" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -116,15 +116,28 @@
 
   <header class="hero hero-docs">
     <div class="wrap">
-      <nav class="nav" aria-label="Main">
+      <nav class="nav nav-grouped" aria-label="Main">
         <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
-        <ul>
-          <li><a href="/miru/">miru</a></li>
-          <li><a href="/miru/guide/">Guide</a></li>
-          <li><a href="/miru/migrate/" aria-current="page">Migrate</a></li>
-          <li><a href="/miru/api/">API</a></li>
-          <li><a href="https://github.com/hononeko/miru">GitHub</a></li>
-        </ul>
+        <div class="nav-links">
+          <ul class="nav-group" aria-label="Overview">
+            <li><a href="/miru/">miru</a></li>
+          </ul>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <ul class="nav-group" aria-label="Documentation">
+            <li><a href="/miru/guide/">Guide</a></li>
+            <li><a href="/miru/migrate/" aria-current="page">Migrate</a></li>
+            <li><a href="/miru/api/">API</a></li>
+          </ul>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <ul class="nav-group" aria-label="Project">
+            <li><a href="https://github.com/hononeko/miru" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <a class="nav-demo" href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer">
+          <span class="nav-live-dot" aria-hidden="true"></span>
+          <span>Live Demo</span>
+          <svg class="btn-ext-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
       </nav>
 
       <div class="hero-docs-row">
@@ -253,7 +266,7 @@
           <article class="card">
             <h3>Maintainerr, Homarr &amp; Home Assistant</h3>
             <p><strong>Maintainerr:</strong> Enter Miru's direct per-server URL (<code>http://miru:8080/tautulli/&lt;slug&gt;</code>) and an <code>ADMIN</code> API key. Supports <code>get_history</code>, <code>get_metadata</code>, and <code>get_children_metadata</code>; verify rules with deletion disabled first.</p>
-            <p><strong>Homarr:</strong> Add a Custom Widget (<code>homarr-custom-widget-v2</code>) targeting <code>/tautulli/plex-main/api/v2?cmd=get_activity</code> or <code>cmd=get_libraries_table</code> with header <code>X-Api-Key: miru_...</code> (full JSON template in <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md#homarr"><code>docs/tautulli-api.md</code></a>).</p>
+            <p><strong>Homarr:</strong> Add a Custom Widget (<code>homarr-custom-widget-v2</code>) targeting <code>/tautulli/plex-main/api/v2?cmd=get_activity</code> or <code>cmd=get_libraries_table</code> with header <code>X-Api-Key: miru_...</code> (full JSON template in <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md#homarr" target="_blank" rel="noopener noreferrer"><code>docs/tautulli-api.md</code></a>).</p>
             <p><strong>Home Assistant:</strong> Add the built-in Tautulli integration (<code>pytautulli</code>) with <code>http://miru:8080/tautulli/plex-main</code> and an <code>ADMIN</code> API key for activity, home stats, and per-user sensors.</p>
           </article>
         </div>
@@ -361,7 +374,7 @@
               </tbody>
             </table>
           </div>
-          <p class="guide-note"><code>stat_id</code> supports <code>top_movies</code>, <code>popular_movies</code>, <code>top_tv</code>, <code>popular_tv</code>, <code>top_music</code>, <code>popular_music</code>, and <code>top_users</code> (omitting it returns all seven). <code>query_days</code> accepts up to 50 comma-separated windows (default <code>1,7,30,0</code> where <code>0</code> is all time). Multi-value filters accept up to 100 comma-separated IDs (50 for <code>parent_rating_key</code> and <code>grandparent_rating_key</code>). Unsupported commands or filters return HTTP <code>400</code>; see field-level notes in <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md"><code>docs/tautulli-api.md</code></a>.</p>
+          <p class="guide-note"><code>stat_id</code> supports <code>top_movies</code>, <code>popular_movies</code>, <code>top_tv</code>, <code>popular_tv</code>, <code>top_music</code>, <code>popular_music</code>, and <code>top_users</code> (omitting it returns all seven). <code>query_days</code> accepts up to 50 comma-separated windows (default <code>1,7,30,0</code> where <code>0</code> is all time). Multi-value filters accept up to 100 comma-separated IDs (50 for <code>parent_rating_key</code> and <code>grandparent_rating_key</code>). Unsupported commands or filters return HTTP <code>400</code>; see field-level notes in <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md" target="_blank" rel="noopener noreferrer"><code>docs/tautulli-api.md</code></a>.</p>
         </div>
       </div>
     </section>
@@ -377,14 +390,14 @@
           <details class="faq-item" open>
             <summary class="faq-q">Why does Miru require /tautulli/&lt;slug&gt;/api/v2 instead of bare /api/v2?</summary>
             <div class="faq-a">
-              <p>Miru 2.0 monitors multiple media servers concurrently in one instance, while Tautulli's numeric Plex API contract assumes a single Plex server. Bare <code>/api/v2</code> was removed in 2.0; scoping every client to <code>/tautulli/&lt;slug&gt;</code> (or immutable <code>/tautulli/&lt;id&gt;</code>) prevents rating-key collisions across servers. Non-Plex servers (such as Jellyfin) return HTTP <code>400</code> on this endpoint. See <a href="https://github.com/hononeko/miru/blob/main/docs/upgrading/2.0.md"><code>docs/upgrading/2.0.md</code></a> if upgrading from Miru 1.x.</p>
+              <p>Miru 2.0 monitors multiple media servers concurrently in one instance, while Tautulli's numeric Plex API contract assumes a single Plex server. Bare <code>/api/v2</code> was removed in 2.0; scoping every client to <code>/tautulli/&lt;slug&gt;</code> (or immutable <code>/tautulli/&lt;id&gt;</code>) prevents rating-key collisions across servers. Non-Plex servers (such as Jellyfin) return HTTP <code>400</code> on this endpoint. See <a href="https://github.com/hononeko/miru/blob/main/docs/upgrading/2.0.md" target="_blank" rel="noopener noreferrer"><code>docs/upgrading/2.0.md</code></a> if upgrading from Miru 1.x.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-q">How does Miru handle unsupported Tautulli query filters?</summary>
             <div class="faq-a">
-              <p>Miru fails closed with HTTP <code>400</code> for parameters it does not implement (such as <code>user</code>, <code>search</code>, or <code>json_data</code> on <code>get_history</code>, or <code>media_type=collection</code>) instead of silently ignoring the filter and returning broader results. All compatibility responses also emit <code>Cache-Control: no-store</code>. For the complete command table and field details, see <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md"><code>docs/tautulli-api.md</code></a> and <a href="/miru/api/#sec-tautulli-v2">Tautulli Compat (v2) in the API reference</a>.</p>
+              <p>Miru fails closed with HTTP <code>400</code> for parameters it does not implement (such as <code>user</code>, <code>search</code>, or <code>json_data</code> on <code>get_history</code>, or <code>media_type=collection</code>) instead of silently ignoring the filter and returning broader results. All compatibility responses also emit <code>Cache-Control: no-store</code>. For the complete command table and field details, see <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md" target="_blank" rel="noopener noreferrer"><code>docs/tautulli-api.md</code></a> and <a href="/miru/api/#sec-tautulli-v2">Tautulli Compat (v2) in the API reference</a>.</p>
             </div>
           </details>
         </div>
@@ -397,13 +410,14 @@
       <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
       <nav aria-label="Footer">
         <a href="/miru/">miru</a>
+        <a href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
         <a href="/miru/guide/">Setup Guide</a>
         <a href="/miru/api/">API Docs</a>
         <a href="/sshx/">sshx</a>
         <a href="/doppel/">doppel</a>
         <a href="/koshin/">koshin</a>
-        <a href="https://github.com/hononeko/miru">Source</a>
-        <a href="https://github.com/hononeko/miru/blob/main/LICENSE">Apache-2.0 License</a>
+        <a href="https://github.com/hononeko/miru" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="https://github.com/hononeko/miru/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 License</a>
       </nav>
     </div>
   </footer>

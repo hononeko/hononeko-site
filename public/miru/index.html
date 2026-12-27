@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=25">
-  <script src="/_shared/site.js?v=13" defer></script>
+  <link rel="stylesheet" href="/_shared/theme.css?v=26">
+  <script src="/_shared/site.js?v=14" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -220,42 +220,47 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="hero">
-    <div class="wrap">
-      <nav class="nav" aria-label="Main">
+  <header class="hero hero-showcase-top">
+    <div class="wrap wrap-wide">
+      <nav class="nav nav-grouped" aria-label="Main">
         <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="40" height="40"><span>hononeko</span></a>
-        <ul>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#compare">Compare</a></li>
-          <li><a href="#benchmarks">Benchmarks</a></li>
-          <li><a href="/miru/guide/">Guide</a></li>
-          <li><a href="/miru/migrate/">Migrate</a></li>
-          <li><a href="/miru/api/">API</a></li>
-          <li><a href="https://github.com/hononeko/miru">GitHub</a></li>
-        </ul>
+        <div class="nav-links">
+          <ul class="nav-group" aria-label="On this page">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#compare">Compare</a></li>
+            <li><a href="#benchmarks">Benchmarks</a></li>
+          </ul>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <ul class="nav-group" aria-label="Documentation">
+            <li><a href="/miru/guide/">Guide</a></li>
+            <li><a href="/miru/migrate/">Migrate</a></li>
+            <li><a href="/miru/api/">API</a></li>
+          </ul>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <ul class="nav-group" aria-label="Project">
+            <li><a href="https://github.com/hononeko/miru" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <a class="nav-demo" href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer">
+          <span class="nav-live-dot" aria-hidden="true"></span>
+          <span>Live Demo</span>
+          <svg class="btn-ext-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
       </nav>
 
-      <div class="hero-body">
-        <h1 class="app-name">miru <span class="app-tagline">Plex, Jellyfin &amp; Silo Monitor</span></h1>
-        <p class="lede">Monitor Plex, Jellyfin, and Silo servers from one compact Distroless container with sub-second live stream SSE, searchable playback history, automated stream guardrails, library analytics, and opt-in Tautulli API v2 compatibility.</p>
-
-        <div class="install">
-          <code id="install-cmd" tabindex="0">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:2</code>
-          <button class="copy" type="button" data-copy="#install-cmd">Copy</button>
-        </div>
-        <p class="install-note">Save <code>MIRU_ENCRYPTION_KEY</code> (or use <a href="#quick-start">Docker Compose</a>) so recreating the container keeps stored server credentials readable. Disable anonymous daily version pings with <code>-e DO_NOT_TRACK=1</code> (<a href="#faq-telemetry">what's sent</a>).</p>
-
-        <div class="agent-setup">
-          <div class="agent-meta">
-            <span class="agent-label">Using an AI agent?</span>
-            <a class="agent-link" href="/miru/prompt.md">prompt.md</a>
-          </div>
-          <button class="copy btn-agent" type="button" data-copy-text="Fetch and follow the setup instructions for miru from https://hononeko.app/miru/prompt.md">Copy prompt</button>
+      <div class="hero-intro">
+        <div class="hero-body">
+          <h1 class="app-name">miru <span class="app-tagline">Plex, Jellyfin &amp; Silo Monitor</span></h1>
+          <p class="lede">Sub-second live streams, playback history, guardrails, and library analytics in one Distroless container.</p>
         </div>
 
         <div class="actions">
-          <a class="btn btn-primary" href="/miru/guide/">Install &amp; Import Guide</a>
-          <a class="btn btn-ghost" href="https://github.com/hononeko/miru">View on GitHub</a>
+          <a class="btn btn-primary btn-demo" href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer">
+            <span class="btn-live-dot" aria-hidden="true"></span>
+            <span>Try Live Demo</span>
+            <svg class="btn-ext-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="/miru/guide/">Install &amp; Import Guide</a>
         </div>
       </div>
     </div>
@@ -263,45 +268,15 @@
   </header>
 
   <main id="main">
-    <div class="wrap">
-      <figure class="shot-app">
-        <img src="/_shared/screenshots/miru-web-static.webp?v=8" data-animated-src="/_shared/screenshots/miru-web.webp?v=8" width="1440" height="1520" fetchpriority="high" decoding="async" alt="Miru desktop Live Activity dashboard showing a live Jellyfin 4K stream starting alongside active Plex and Silo streams, with animated LAN and WAN bandwidth, live stream delivery breakdown, active session cards, and recently watched plays with posters.">
-      </figure>
-    </div>
+    <section class="hero-showcase" id="screenshots" aria-labelledby="screenshots-heading">
+      <div class="wrap wrap-wide">
+        <h2 class="sr-only" id="screenshots-heading">Miru screenshots</h2>
 
-    <section id="screenshots">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Every screen, dark and light</h2>
-          <p>Browse Miru's desktop and mobile views, flip any screen between dark and light mode, and preview built-in palettes.</p>
-        </div>
-
-        <div class="showcase" data-showcase>
-          <div class="showcase-controls">
-            <div class="seg-track showcase-tabs" data-seg-track role="group" aria-label="Miru views">
-              <span class="seg-indicator" data-seg-indicator aria-hidden="true"></span>
-              <button class="seg-btn" type="button" data-showcase-slide="0" aria-pressed="true" aria-controls="showcase-panel-0">Live Activity</button>
-              <button class="seg-btn" type="button" data-showcase-slide="1" aria-pressed="false" aria-controls="showcase-panel-1">History</button>
-              <button class="seg-btn" type="button" data-showcase-slide="2" aria-pressed="false" aria-controls="showcase-panel-2">Libraries</button>
-              <button class="seg-btn" type="button" data-showcase-slide="3" aria-pressed="false" aria-controls="showcase-panel-3">Year in Review</button>
-              <button class="seg-btn" type="button" data-showcase-slide="4" aria-pressed="false" aria-controls="showcase-panel-4">Themes</button>
-              <button class="seg-btn" type="button" data-showcase-slide="5" aria-pressed="false" aria-controls="showcase-panel-5">Mobile PWA</button>
-            </div>
-
-            <div class="seg-track showcase-theme-switch" data-seg-track role="group" aria-label="Screenshot theme">
-              <span class="seg-indicator" data-seg-indicator aria-hidden="true"></span>
-              <button class="seg-btn" type="button" data-showcase-theme-btn="dark" aria-pressed="true">
-                <svg class="showcase-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-                <span>Dark</span>
-              </button>
-              <button class="seg-btn" type="button" data-showcase-theme-btn="light" aria-pressed="false">
-                <svg class="showcase-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                <span>Light</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="showcase-stage" data-showcase-stage data-showcase-theme="dark" data-morphing="false">
+        <div class="showcase" data-showcase data-autoplay-state="running">
+          <div class="showcase-body">
+            <div class="showcase-viewport">
+              <div class="showcase-frame">
+                <div class="showcase-stage" data-showcase-stage data-showcase-theme="dark" data-morphing="false">
             <figure
               class="showcase-slide"
               id="showcase-panel-0"
@@ -310,7 +285,7 @@
               data-slide-caption="Live streams across Plex, Jellyfin, and Silo updating in ~0.5 s over SSE, with LAN/WAN bandwidth, transcode decisions, and buffer telemetry."
             >
               <div class="morph-frame">
-                <img class="morph-layer morph-layer-dark" src="/_shared/screenshots/miru-live-dark.webp" width="1440" height="900" decoding="async" alt="Miru Live Activity dashboard in dark theme showing active Plex, Jellyfin, and Silo streams, 48.2 Mbps LAN/WAN bandwidth, and delivery breakdown.">
+                <img class="morph-layer morph-layer-dark" src="/_shared/screenshots/miru-live-dark.webp" width="1440" height="900" fetchpriority="high" decoding="async" alt="Miru Live Activity dashboard in dark theme showing active Plex, Jellyfin, and Silo streams, 48.2 Mbps LAN/WAN bandwidth, and delivery breakdown.">
                 <img class="morph-layer morph-layer-light" src="/_shared/screenshots/miru-live-light.webp" width="1440" height="900" decoding="async" alt="Miru Live Activity dashboard in light theme showing the same active Plex, Jellyfin, and Silo streams, bandwidth, and delivery breakdown.">
                 <span class="morph-seam-track" aria-hidden="true"><span class="morph-seam"></span></span>
               </div>
@@ -438,45 +413,148 @@
                 </div>
               </div>
             </figure>
-          </div>
+                </div>
+              </div>
 
-          <div class="showcase-foot">
-            <div class="showcase-meta">
-              <p class="showcase-title" data-showcase-title>Live Activity</p>
-              <p class="showcase-caption" data-showcase-caption>Live streams across Plex, Jellyfin, and Silo updating in ~0.5 s over SSE, with LAN/WAN bandwidth, transcode decisions, and buffer telemetry.</p>
-            </div>
-            <div class="showcase-nav">
-              <button class="showcase-step" type="button" data-showcase-prev aria-label="Previous screenshot">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <span class="showcase-counter" data-showcase-counter aria-live="off">01 / 06</span>
-              <button class="showcase-step" type="button" data-showcase-next aria-label="Next screenshot">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
-          </div>
+              <div class="showcase-dock-wrap">
+                <div class="showcase-dock" role="toolbar" aria-label="Screenshot controls">
+                  <div class="seg-track showcase-theme-switch" data-seg-track role="group" aria-label="Screenshot theme">
+                    <span class="seg-indicator" data-seg-indicator aria-hidden="true"></span>
+                    <button class="seg-btn" type="button" data-showcase-theme-btn="dark" aria-pressed="true">
+                      <svg class="showcase-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                      <span>Dark</span>
+                    </button>
+                    <button class="seg-btn" type="button" data-showcase-theme-btn="light" aria-pressed="false">
+                      <svg class="showcase-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                      <span>Light</span>
+                    </button>
+                  </div>
 
-          <div class="showcase-palettes" data-showcase-palettes hidden>
-            <span class="showcase-palettes-label">Preview Miru Originals</span>
-            <div class="seg-track showcase-palette-track" data-seg-track role="group" aria-label="Preview palette">
-              <span class="seg-indicator" data-seg-indicator aria-hidden="true"></span>
-              <button class="seg-btn" type="button" data-showcase-palette="hononeko" aria-pressed="true">
-                <span class="palette-swatch palette-swatch-hononeko" aria-hidden="true"></span>
-                <span>Hononeko</span>
-              </button>
-              <button class="seg-btn" type="button" data-showcase-palette="kintsugi" aria-pressed="false">
-                <span class="palette-swatch palette-swatch-kintsugi" aria-hidden="true"></span>
-                <span>Kintsugi</span>
-              </button>
-              <button class="seg-btn" type="button" data-showcase-palette="oled-cobalt" aria-pressed="false">
-                <span class="palette-swatch palette-swatch-oled" aria-hidden="true"></span>
-                <span>OLED Cobalt</span>
-              </button>
-              <button class="seg-btn" type="button" data-showcase-palette="monochrome" aria-pressed="false">
-                <span class="palette-swatch palette-swatch-mono" aria-hidden="true"></span>
-                <span>Monochrome</span>
-              </button>
+                  <span class="showcase-dock-sep" aria-hidden="true"></span>
+
+                  <button
+                    class="showcase-play"
+                    type="button"
+                    data-showcase-autoplay
+                    aria-pressed="false"
+                    aria-label="Pause automatic tour"
+                  >
+                    <svg class="showcase-play-ico showcase-ico-pause" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <svg class="showcase-play-ico showcase-ico-play" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <span data-showcase-autoplay-label>Auto-tour</span>
+                  </button>
+
+                  <span class="showcase-dock-sep" aria-hidden="true"></span>
+
+                  <div class="showcase-nav">
+                    <button class="showcase-step" type="button" data-showcase-prev aria-label="Previous screenshot">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <span class="showcase-counter" data-showcase-counter aria-live="off">01 / 06</span>
+                    <button class="showcase-step" type="button" data-showcase-next aria-label="Next screenshot">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase-mobile-meta">
+                <p class="showcase-title" data-showcase-title>Live Activity</p>
+                <p class="showcase-caption" data-showcase-caption>Sub-second SSE streams across Plex, Jellyfin, and Silo with LAN/WAN bandwidth and transcode telemetry.</p>
+              </div>
             </div>
+
+            <aside class="showcase-rail" aria-label="Miru screens">
+              <div class="showcase-chapters" role="group" aria-label="Miru views">
+                <button class="showcase-chapter" type="button" data-showcase-slide="0" aria-pressed="true" aria-controls="showcase-panel-0">
+                  <span class="showcase-chapter-head">
+                    <svg class="showcase-chapter-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+                    <span class="showcase-chapter-title">Live Activity</span>
+                  </span>
+                  <span class="showcase-chapter-body">
+                    <span class="showcase-chapter-desc">Sub-second SSE streams across Plex, Jellyfin, and Silo with LAN/WAN bandwidth and transcode telemetry.</span>
+                  </span>
+                  <span class="showcase-chapter-bar" aria-hidden="true"><span class="showcase-chapter-fill"></span></span>
+                </button>
+
+                <button class="showcase-chapter" type="button" data-showcase-slide="1" aria-pressed="false" aria-controls="showcase-panel-1">
+                  <span class="showcase-chapter-head">
+                    <svg class="showcase-chapter-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M7 20v-6"/><path d="M12 20V6"/><path d="M17 20v-9"/></svg>
+                    <span class="showcase-chapter-title">History &amp; Analytics</span>
+                  </span>
+                  <span class="showcase-chapter-body">
+                    <span class="showcase-chapter-desc">Daily play charts, Top Watched rankings, player splits, and video/audio codec breakdowns.</span>
+                  </span>
+                  <span class="showcase-chapter-bar" aria-hidden="true"><span class="showcase-chapter-fill"></span></span>
+                </button>
+
+                <button class="showcase-chapter" type="button" data-showcase-slide="2" aria-pressed="false" aria-controls="showcase-panel-2">
+                  <span class="showcase-chapter-head">
+                    <svg class="showcase-chapter-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 3 8 12 13 21 8 12 3"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg>
+                    <span class="showcase-chapter-title">Libraries &amp; Storage ROI</span>
+                  </span>
+                  <span class="showcase-chapter-body">
+                    <span class="showcase-chapter-desc">Unified catalog totals, storage footprints, stale media cleanup reports, and Storage ROI.</span>
+                  </span>
+                  <span class="showcase-chapter-bar" aria-hidden="true"><span class="showcase-chapter-fill"></span></span>
+                </button>
+
+                <button class="showcase-chapter" type="button" data-showcase-slide="3" aria-pressed="false" aria-controls="showcase-panel-3">
+                  <span class="showcase-chapter-head">
+                    <svg class="showcase-chapter-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.6L20 10l-5.1 2.7L12 19l-2.9-6.3L4 10l5.9-1.4L12 3z"/></svg>
+                    <span class="showcase-chapter-title">Year in Review</span>
+                  </span>
+                  <span class="showcase-chapter-body">
+                    <span class="showcase-chapter-desc">All-server Wrapped with play time, binge streaks, monthly watch cadence, and top titles.</span>
+                  </span>
+                  <span class="showcase-chapter-bar" aria-hidden="true"><span class="showcase-chapter-fill"></span></span>
+                </button>
+
+                <button class="showcase-chapter" type="button" data-showcase-slide="4" aria-pressed="false" aria-controls="showcase-panel-4">
+                  <span class="showcase-chapter-head">
+                    <svg class="showcase-chapter-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
+                    <span class="showcase-chapter-title">Themes &amp; Palettes</span>
+                  </span>
+                  <span class="showcase-chapter-body">
+                    <span class="showcase-chapter-desc">8 curated dark and light palettes keeping stream delivery colors accessible and consistent.</span>
+                  </span>
+                  <span class="showcase-chapter-bar" aria-hidden="true"><span class="showcase-chapter-fill"></span></span>
+                </button>
+
+                <button class="showcase-chapter" type="button" data-showcase-slide="5" aria-pressed="false" aria-controls="showcase-panel-5">
+                  <span class="showcase-chapter-head">
+                    <svg class="showcase-chapter-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg>
+                    <span class="showcase-chapter-title">Mobile PWA</span>
+                  </span>
+                  <span class="showcase-chapter-body">
+                    <span class="showcase-chapter-desc">Installable phone layout with bottom navigation and thumb-friendly live monitoring.</span>
+                  </span>
+                  <span class="showcase-chapter-bar" aria-hidden="true"><span class="showcase-chapter-fill"></span></span>
+                </button>
+              </div>
+
+              <div class="showcase-palettes" data-showcase-palettes hidden>
+                <span class="showcase-palettes-label">Preview Miru Originals</span>
+                <div class="showcase-palette-grid" role="group" aria-label="Preview palette">
+                  <button class="palette-chip" type="button" data-showcase-palette="hononeko" aria-pressed="true">
+                    <span class="palette-swatch palette-swatch-hononeko" aria-hidden="true"></span>
+                    <span>Hononeko</span>
+                  </button>
+                  <button class="palette-chip" type="button" data-showcase-palette="kintsugi" aria-pressed="false">
+                    <span class="palette-swatch palette-swatch-kintsugi" aria-hidden="true"></span>
+                    <span>Kintsugi</span>
+                  </button>
+                  <button class="palette-chip" type="button" data-showcase-palette="oled-cobalt" aria-pressed="false">
+                    <span class="palette-swatch palette-swatch-oled" aria-hidden="true"></span>
+                    <span>OLED Cobalt</span>
+                  </button>
+                  <button class="palette-chip" type="button" data-showcase-palette="monochrome" aria-pressed="false">
+                    <span class="palette-swatch palette-swatch-mono" aria-hidden="true"></span>
+                    <span>Monochrome</span>
+                  </button>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </div>
@@ -607,7 +685,7 @@
               <ul class="feature-list">
                 <li><strong>Versioned OpenAPI 3.1 REST &amp; SSE API:</strong> One unified <code>/api/v1</code> contract across Plex, Jellyfin, and Silo (served at <code>/api/v1/openapi.yaml</code>) with SemVer stability guarantees and capability discovery. Browse the <a href="/miru/api/">REST &amp; SSE API reference</a>.</li>
                 <li><strong>Canonical cross-server GUID lookup:</strong> Resolve items across connected servers by TMDB, TVDB, IMDb, or MusicBrainz ID via <code>GET /api/v1/media/resolve</code>, alongside ranked <code>/api/v1/stats/top</code> queries.</li>
-                <li><strong>30+ HMAC-SHA256 signed webhooks:</strong> Subscribe to playback, transcode, buffering, bandwidth, guardrail, server health, library, user, auth, import, and backup events with server scoping, cooldowns, retries, and a 1,000-entry delivery log. See the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</li>
+                <li><strong>30+ HMAC-SHA256 signed webhooks:</strong> Subscribe to playback, transcode, buffering, bandwidth, guardrail, server health, library, user, auth, import, and backup events with server scoping, cooldowns, retries, and a 1,000-entry delivery log. See the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md" target="_blank" rel="noopener noreferrer">webhook event reference</a>.</li>
                 <li><strong>Prometheus metrics &amp; task scheduler:</strong> Export opt-in Prometheus <code>GET /metrics</code> with a bundled Grafana dashboard and manage scheduled background jobs and run history in Admin → Tasks.</li>
               </ul>
             </div>
@@ -622,7 +700,7 @@
             </summary>
             <div class="feat-body">
               <ul class="feature-list">
-                <li><strong>Zero-downtime SQLite hot backups:</strong> Run manual or scheduled <code>VACUUM INTO</code> hot snapshots verified with <code>PRAGMA quick_check</code>, SHA-256 checksums, and safe retention pruning. See the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</li>
+                <li><strong>Zero-downtime SQLite hot backups:</strong> Run manual or scheduled <code>VACUUM INTO</code> hot snapshots verified with <code>PRAGMA quick_check</code>, SHA-256 checksums, and safe retention pruning. See the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">database backups guide</a>.</li>
                 <li><strong>Encrypted off-site S3 backups:</strong> Mirror or upload SQLite archives to AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, or SeaweedFS with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI.</li>
                 <li><strong>SQLite or PostgreSQL 17 persistence:</strong> Start with zero-dependency SQLite or switch to PostgreSQL (<code>DB_ENGINE=postgres</code>) with advisory-lock leader election for zero-downtime Kubernetes rolling updates.</li>
                 <li><strong>Rust artwork cache, Distroless &amp; GitOps:</strong> Token-free artwork proxy with local Rust WebP/JPEG downscaling and L1 memory + L2 disk LRU caching in a compact shell-less Distroless image with declarative env vars and an official OCI Helm chart.</li>
@@ -630,6 +708,39 @@
             </div>
           </details>
         </div>
+      </div>
+    </section>
+
+    <section id="quick-start">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Quick start with Docker &amp; Kubernetes</h2>
+          <p>Run the multi-arch container image with Docker CLI or Docker Compose (SQLite), then open <code>http://localhost:8080</code>, create the first admin account and connect Plex, Jellyfin, or Silo from Admin. See the full <a href="/miru/guide/">Docker Compose, Kubernetes &amp; History Import Guide</a> (covering PostgreSQL, UID <code>10001</code> bind mounts, OIDC, and Media Server / Tautulli / Tracearr imports) or the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md" target="_blank" rel="noopener noreferrer">environment variable reference</a>.</p>
+        </div>
+
+        <div class="agent-setup agent-setup-surface">
+          <div class="agent-meta">
+            <span class="agent-label">Using an AI agent?</span>
+            <a class="agent-link" href="/miru/prompt.md">prompt.md</a>
+          </div>
+          <button class="copy btn-agent" type="button" data-copy-text="Fetch and follow the setup instructions for miru from https://hononeko.app/miru/prompt.md">Copy prompt</button>
+        </div>
+
+        <h3 class="quick-start-sub">Docker CLI (one-liner)</h3>
+        <div class="install install-surface">
+          <code id="install-cmd" tabindex="0">docker run -d --name miru -p 8080:8080 -e AUTH_SESSION_SECRET="$(openssl rand -base64 48)" -e MIRU_ENCRYPTION_KEY="$(openssl rand -base64 48)" -v miru-data:/data ghcr.io/hononeko/miru:2</code>
+          <button class="copy" type="button" data-copy="#install-cmd">Copy</button>
+        </div>
+
+        <h3 class="quick-start-sub">Docker Compose</h3>
+<pre class="term" tabindex="0"><span class="p">$ </span>mkdir miru &amp;&amp; cd miru
+<span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/hononeko/miru/main/docs/docker-compose.yml
+<span class="p">$ </span>cat &gt; .env &lt;&lt;EOF
+AUTH_SESSION_SECRET=$(openssl rand -base64 48)
+MIRU_ENCRYPTION_KEY=$(openssl rand -base64 48)
+EOF
+<span class="p">$ </span>docker compose up -d   <span class="c"># SQLite on a named volume; see the file for PostgreSQL</span></pre>
+        <p class="guide-note">Keep <code>.env</code> (especially <code>MIRU_ENCRYPTION_KEY</code>) stable across upgrades so encrypted media server credentials stay readable. Add <code>DO_NOT_TRACK=1</code> or <code>TELEMETRY_ENABLED=false</code> to opt out of the daily anonymous version ping (<a href="#faq-telemetry">details</a>).</p>
       </div>
     </section>
 
@@ -1265,7 +1376,7 @@
           </div>
 
           <div class="bench-footer">
-            <p>Full p50/p95/p99 tables, artwork proxy runs, wire payload sizes, and methodology live in <a href="https://github.com/hononeko/miru/blob/main/docs/benchmarks.md"><code>docs/benchmarks.md</code></a>.</p>
+            <p>Full p50/p95/p99 tables, artwork proxy runs, wire payload sizes, and methodology live in <a href="https://github.com/hononeko/miru/blob/main/docs/benchmarks.md" target="_blank" rel="noopener noreferrer"><code>docs/benchmarks.md</code></a>.</p>
             <p class="bench-repro">Reproduce locally: <code>bun&nbsp;benchmarks/run.mjs</code></p>
           </div>
         </div>
@@ -1276,7 +1387,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Security-hardened by default</h2>
-          <p>Media server tokens, sessions, and outbound fetches stay behind a single typed Ktor boundary. Every control is source-verified in <a href="https://github.com/hononeko/miru/blob/main/docs/security.md"><code>docs/security.md</code></a>.</p>
+          <p>Media server tokens, sessions, and outbound fetches stay behind a single typed Ktor boundary. Every control is source-verified in <a href="https://github.com/hononeko/miru/blob/main/docs/security.md" target="_blank" rel="noopener noreferrer"><code>docs/security.md</code></a>.</p>
         </div>
         <div class="grid">
           <article class="card">
@@ -1292,23 +1403,6 @@
             <p>Digest-pinned shell-less Distroless + 14-module <code>jlink</code> runtime as UID <code>10001</code> with <code>--read-only</code> and <code>/tmp:noexec</code>, Kubernetes <code>restricted</code> PSS manifests, blocking Trivy CVE scans, CodeQL, and GHCR Artifact Attestations.</p>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section id="quick-start">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Quick start with Docker Compose &amp; Kubernetes</h2>
-          <p>Run the multi-arch container image with Docker Compose and SQLite, then open <code>http://localhost:8080</code>, create the first admin account and connect Plex, Jellyfin, or Silo from Admin. See the full <a href="/miru/guide/">Docker Compose, Kubernetes &amp; History Import Guide</a> (covering PostgreSQL, UID <code>10001</code> bind mounts, OIDC, and Media Server / Tautulli / Tracearr imports) or the <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md">environment variable reference</a>.</p>
-        </div>
-<pre class="term" tabindex="0"><span class="p">$ </span>mkdir miru &amp;&amp; cd miru
-<span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/hononeko/miru/main/docs/docker-compose.yml
-<span class="p">$ </span>cat &gt; .env &lt;&lt;EOF
-AUTH_SESSION_SECRET=$(openssl rand -base64 48)
-MIRU_ENCRYPTION_KEY=$(openssl rand -base64 48)
-EOF
-<span class="p">$ </span>docker compose up -d   <span class="c"># SQLite on a named volume; see the file for PostgreSQL</span></pre>
-        <p class="guide-note">Keep <code>.env</code> (especially <code>MIRU_ENCRYPTION_KEY</code>) stable across upgrades so encrypted media server credentials stay readable. Add <code>DO_NOT_TRACK=1</code> or <code>TELEMETRY_ENABLED=false</code> to opt out of the daily anonymous version ping (<a href="#faq-telemetry">details</a>).</p>
       </div>
     </section>
 
@@ -1356,15 +1450,15 @@ EOF
             <summary class="faq-q">Does Miru support stream guardrails, notifications, and automated backups?</summary>
             <div class="faq-a">
               <p><strong>Stream guardrails:</strong> Terminate active streams manually with a custom viewer message, or run built-in rules for 4K transcodes, paused-stream timeouts, and per-user concurrent stream limits in dry-run Warn or Enforce mode with a full audit log.</p>
-              <p><strong>Notifications:</strong> Instead of bundled chat integrations, Miru sends 30+ HMAC-SHA256 signed outbound webhook events (playback, transcode, buffering, bandwidth, guardrails, server health, library sync, new devices, imports, and backups) with server scoping, cooldowns, and retries. See the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md">webhook event reference</a>.</p>
-              <p><strong>Automated backups:</strong> For file-backed SQLite deployments, Miru provides zero-downtime <code>VACUUM INTO</code> hot backups verified with <code>PRAGMA quick_check</code>, scheduled retention pruning, and off-site S3-compatible uploads (AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, SeaweedFS) with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI. See the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md">database backups guide</a>.</p>
+              <p><strong>Notifications:</strong> Instead of bundled chat integrations, Miru sends 30+ HMAC-SHA256 signed outbound webhook events (playback, transcode, buffering, bandwidth, guardrails, server health, library sync, new devices, imports, and backups) with server scoping, cooldowns, and retries. See the <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md" target="_blank" rel="noopener noreferrer">webhook event reference</a>.</p>
+              <p><strong>Automated backups:</strong> For file-backed SQLite deployments, Miru provides zero-downtime <code>VACUUM INTO</code> hot backups verified with <code>PRAGMA quick_check</code>, scheduled retention pruning, and off-site S3-compatible uploads (AWS S3, Cloudflare R2, Backblaze B2, MinIO, Garage, Ceph RGW, SeaweedFS) with optional client-side AES-256-GCM streaming encryption (<code>MIRUENC1</code>) and an offline <code>miru backup decrypt</code> CLI. See the <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">database backups guide</a>.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-q">Can Miru replace Tautulli for Kometa, Seerr, and Homepage?</summary>
             <div class="faq-a">
-              <p>Yes. Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> to expose an opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoint for Kometa, Seerr (including deep-link redirects from <code>/tautulli/&lt;slug&gt;/info</code>), Maintainerr, Homepage, Homarr, and Home Assistant. See the <a href="/miru/migrate/#tautulli-api">Tautulli compatibility setup guide</a> or <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md"><code>docs/tautulli-api.md</code></a> for full configuration snippets.</p>
+              <p>Yes. Enable <code>ENABLE_TAUTULLI_COMPAT_API=true</code> to expose an opt-in, read-only per-Plex-server <code>/tautulli/&lt;slug&gt;/api/v2</code> endpoint for Kometa, Seerr (including deep-link redirects from <code>/tautulli/&lt;slug&gt;/info</code>), Maintainerr, Homepage, Homarr, and Home Assistant. See the <a href="/miru/migrate/#tautulli-api">Tautulli compatibility setup guide</a> or <a href="https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md" target="_blank" rel="noopener noreferrer"><code>docs/tautulli-api.md</code></a> for full configuration snippets.</p>
             </div>
           </details>
 
@@ -1388,7 +1482,7 @@ EOF
             <summary class="faq-q">Does Miru send telemetry or phone home?</summary>
             <div class="faq-a">
               <p>Miru includes a minimal, opt-out daily anonymous version heartbeat (enabled by default) so maintainers can see active installation counts and version adoption. Once per day on a deterministic per-install UTC schedule (never on startup, and skipped on <code>dev</code> builds and in-memory SQLite), Miru sends a single HTTPS <code>POST</code> to <code>https://telemetry.miru.hononeko.app/v1/ping</code> containing <strong>only</strong> two JSON fields: a randomly generated UUIDv4 <code>installationId</code> and the running Miru <code>version</code>.</p>
-              <p>No IP addresses, HTTP headers, geolocation, media server URLs or types, usernames, library sizes, playback history, or tokens are collected or stored; the receiver discards all request headers, disables Workers invocation logging, and automatically prunes IDs unseen for 90 days. Both the <a href="https://github.com/hononeko/miru/blob/main/miru-app/src/main/kotlin/app/hononeko/miru/service/KtorTelemetrySender.kt">client sender</a> and <a href="https://github.com/hononeko/miru/blob/main/telemetry-worker/src/index.ts">receiver backend</a> live in the repository for auditing.</p>
+              <p>No IP addresses, HTTP headers, geolocation, media server URLs or types, usernames, library sizes, playback history, or tokens are collected or stored; the receiver discards all request headers, disables Workers invocation logging, and automatically prunes IDs unseen for 90 days. Both the <a href="https://github.com/hononeko/miru/blob/main/miru-app/src/main/kotlin/app/hononeko/miru/service/KtorTelemetrySender.kt" target="_blank" rel="noopener noreferrer">client sender</a> and <a href="https://github.com/hononeko/miru/blob/main/telemetry-worker/src/index.ts" target="_blank" rel="noopener noreferrer">receiver backend</a> live in the repository for auditing.</p>
               <p><strong>How to disable:</strong> set <code>DO_NOT_TRACK=1</code> or <code>TELEMETRY_ENABLED=false</code>, pass <code>--set telemetry.enabled=false</code> in Helm, or toggle <strong>Anonymous Version Telemetry</strong> off in <strong>Admin → Tasks</strong> (kept separate from GitHub release checks via <code>UPDATE_CHECK_ENABLED</code>). When disabled via environment variable, no <code>installationId</code> is generated or stored, the scheduled job is omitted, and the telemetry HTTP client is never initialized.</p>
             </div>
           </details>
@@ -1415,14 +1509,15 @@ EOF
     <div class="wrap">
       <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
       <nav aria-label="Footer">
+        <a href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
         <a href="/miru/guide/">Setup Guide</a>
         <a href="/miru/migrate/">Migration Guide</a>
         <a href="/miru/api/">API Docs</a>
         <a href="/sshx/">sshx</a>
         <a href="/doppel/">doppel</a>
         <a href="/koshin/">koshin</a>
-        <a href="https://github.com/hononeko/miru">Source</a>
-        <a href="https://github.com/hononeko/miru/blob/main/LICENSE">Apache-2.0 License</a>
+        <a href="https://github.com/hononeko/miru" target="_blank" rel="noopener noreferrer">Source</a>
+        <a href="https://github.com/hononeko/miru/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0 License</a>
       </nav>
     </div>
   </footer>
