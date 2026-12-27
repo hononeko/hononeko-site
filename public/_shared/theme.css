@@ -102,6 +102,9 @@
   --shadow-hover: 0 4px 12px rgb(18 48 31 / 10%), 0 14px 30px -6px rgb(18 48 31 / 12%);
   --btn-sheen: rgb(255 248 238 / 28%);
   --btn-primary-shadow: 0 4px 14px -3px rgb(31 77 58 / 42%);
+  --btn-demo-glow: 0 0 0 1px rgb(255 255 255 / 14%) inset, 0 0 20px -4px rgb(31 77 58 / 46%), 0 3px 12px -3px rgb(18 48 31 / 32%);
+  --btn-demo-glow-hover: 0 0 0 1px rgb(255 255 255 / 22%) inset, 0 6px 24px -3px rgb(31 77 58 / 60%), 0 0 24px -4px rgb(224 122 44 / 36%);
+  --btn-demo-dot: #f4a259;
   --copy-pulse-glow: rgb(244 162 89 / 42%);
   --back-to-top-bg: rgb(255 255 255 / 92%);
   --back-to-top-shadow: 0 4px 16px -2px rgb(18 48 31 / 16%), 0 1px 3px rgb(18 48 31 / 8%);
@@ -190,6 +193,9 @@
     --shadow-hover: 0 4px 14px rgb(0 0 0 / 38%), 0 16px 32px -6px rgb(0 0 0 / 42%);
     --btn-sheen: rgb(255 248 238 / 28%);
     --btn-primary-shadow: 0 4px 16px -3px rgb(240 138 60 / 42%);
+    --btn-demo-glow: 0 0 0 1px rgb(255 248 238 / 28%) inset, 0 0 22px -4px rgb(240 138 60 / 56%), 0 3px 12px -2px rgb(0 0 0 / 42%);
+    --btn-demo-glow-hover: 0 0 0 1px rgb(255 248 238 / 40%) inset, 0 6px 26px -3px rgb(240 138 60 / 74%), 0 0 28px -4px rgb(244 162 89 / 48%);
+    --btn-demo-dot: #1a0e05;
     --copy-pulse-glow: rgb(244 162 89 / 46%);
     --back-to-top-bg: rgb(8 19 13 / 92%);
     --back-to-top-shadow: 0 6px 20px -2px rgb(0 0 0 / 54%), 0 1px 3px rgb(0 0 0 / 35%);
@@ -262,6 +268,9 @@
   --shadow-hover: 0 4px 14px rgb(0 0 0 / 38%), 0 16px 32px -6px rgb(0 0 0 / 42%);
   --btn-sheen: rgb(255 248 238 / 28%);
   --btn-primary-shadow: 0 4px 16px -3px rgb(240 138 60 / 42%);
+  --btn-demo-glow: 0 0 0 1px rgb(255 248 238 / 28%) inset, 0 0 22px -4px rgb(240 138 60 / 56%), 0 3px 12px -2px rgb(0 0 0 / 42%);
+  --btn-demo-glow-hover: 0 0 0 1px rgb(255 248 238 / 40%) inset, 0 6px 26px -3px rgb(240 138 60 / 74%), 0 0 28px -4px rgb(244 162 89 / 48%);
+  --btn-demo-dot: #1a0e05;
   --copy-pulse-glow: rgb(244 162 89 / 46%);
   --back-to-top-bg: rgb(8 19 13 / 92%);
   --back-to-top-shadow: 0 6px 20px -2px rgb(0 0 0 / 54%), 0 1px 3px rgb(0 0 0 / 35%);
@@ -615,6 +624,60 @@ pre {
 
 .btn-primary:hover::after {
   animation: hononeko-sheen-sweep 580ms var(--ease-out-quart) both;
+}
+
+/* Miru-inspired live CTA: Montserrat heading face, resting ambient glow, live ping dot, and warm sheen */
+.btn-demo {
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
+  box-shadow: var(--btn-demo-glow);
+}
+
+.btn-demo:hover {
+  box-shadow: var(--btn-demo-glow-hover);
+}
+
+.btn-live-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--btn-demo-dot);
+}
+
+.btn-live-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--btn-demo-dot);
+  opacity: 0.7;
+  animation: hononeko-ping-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.btn-ext-ico {
+  flex: none;
+  transition: transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.btn-demo:hover .btn-ext-ico {
+  transform: translate(1.5px, -1.5px);
+}
+
+@keyframes hononeko-ping-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
 }
 
 @keyframes hononeko-sheen-sweep {
@@ -4347,6 +4410,7 @@ pre.term-sm {
   }
   .btn,
   .btn-agent,
+  .btn-ext-ico,
   .copy,
   .project,
   .tool,
@@ -4393,6 +4457,7 @@ pre.term-sm {
     transform: none;
   }
   .btn-primary:hover::after,
+  .btn-live-dot::before,
   .copy[data-copied],
   .showcase-slide[data-slide-dir="next"],
   .showcase-slide[data-slide-dir="prev"],
@@ -4403,6 +4468,7 @@ pre.term-sm {
     animation: none;
   }
   .btn-primary::after,
+  .btn-live-dot::before,
   .morph-seam-track {
     display: none;
   }
@@ -4416,6 +4482,7 @@ pre.term-sm {
     transform: none;
   }
   .btn:hover,
+  .btn-demo:hover .btn-ext-ico,
   .project:hover,
   .tool:hover,
   .back-to-top:hover svg {

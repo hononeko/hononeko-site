@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=25">
+  <link rel="stylesheet" href="/_shared/theme.css?v=26">
   <script src="/_shared/site.js?v=13" defer></script>
   <script type="application/ld+json">
   {
@@ -231,6 +231,7 @@
           <li><a href="/miru/guide/">Guide</a></li>
           <li><a href="/miru/migrate/">Migrate</a></li>
           <li><a href="/miru/api/">API</a></li>
+          <li><a href="https://demo.miru.hononeko.app">Demo</a></li>
           <li><a href="https://github.com/hononeko/miru">GitHub</a></li>
         </ul>
       </nav>
@@ -254,7 +255,12 @@
         </div>
 
         <div class="actions">
-          <a class="btn btn-primary" href="/miru/guide/">Install &amp; Import Guide</a>
+          <a class="btn btn-primary btn-demo" href="https://demo.miru.hononeko.app">
+            <span class="btn-live-dot" aria-hidden="true"></span>
+            <span>Try Live Demo</span>
+            <svg class="btn-ext-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="/miru/guide/">Install &amp; Import Guide</a>
           <a class="btn btn-ghost" href="https://github.com/hononeko/miru">View on GitHub</a>
         </div>
       </div>
@@ -271,9 +277,16 @@
 
     <section id="screenshots">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Every screen, dark and light</h2>
-          <p>Browse Miru's desktop and mobile views, flip any screen between dark and light mode, and preview built-in palettes.</p>
+        <div class="features-head">
+          <div class="section-head">
+            <h2>Every screen, dark and light</h2>
+            <p>Browse Miru's desktop and mobile views, flip any screen between dark and light mode, and preview built-in palettes.</p>
+          </div>
+          <a class="btn btn-primary btn-demo" href="https://demo.miru.hononeko.app">
+            <span class="btn-live-dot" aria-hidden="true"></span>
+            <span>Try Live Demo</span>
+            <svg class="btn-ext-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
         </div>
 
         <div class="showcase" data-showcase>
@@ -1415,6 +1428,7 @@ EOF
     <div class="wrap">
       <a class="brand" href="/"><img src="/_shared/logo-mark.webp" alt="" width="32" height="32"><span>hononeko</span></a>
       <nav aria-label="Footer">
+        <a href="https://demo.miru.hononeko.app">Live Demo</a>
         <a href="/miru/guide/">Setup Guide</a>
         <a href="/miru/migrate/">Migration Guide</a>
         <a href="/miru/api/">API Docs</a>
