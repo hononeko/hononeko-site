@@ -1770,10 +1770,13 @@ main section {
 .bench-w-12 { width: 12%; }
 .bench-w-13 { width: 13%; }
 .bench-w-15 { width: 15%; }
+.bench-w-16 { width: 16%; }
 .bench-w-17 { width: 17%; }
 .bench-w-19 { width: 19%; }
+.bench-w-22 { width: 22%; }
 .bench-w-24 { width: 24%; }
 .bench-w-26 { width: 26%; }
+.bench-w-27 { width: 27%; }
 .bench-w-28 { width: 28%; }
 .bench-w-32 { width: 32%; }
 .bench-w-35 { width: 35%; }
@@ -1784,6 +1787,7 @@ main section {
 .bench-w-57 { width: 57%; }
 .bench-w-63 { width: 63%; }
 .bench-w-70 { width: 70%; }
+.bench-w-79 { width: 79%; }
 .bench-w-85 { width: 85%; }
 .bench-w-88 { width: 88%; }
 .bench-w-89 { width: 89%; }
