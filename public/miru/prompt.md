@@ -16,10 +16,11 @@ When configuring options beyond the basics below (OIDC, PostgreSQL leader electi
 
 Check available tooling (`command -v docker kubectl helm openssl || true`) and ask the user:
 
-1. **Deployment target:** **Docker Compose** (single-host / homelab) or **Kubernetes (Helm chart)**.
+1. **Deployment target:** **Docker Compose** (single-host / homelab), **Unraid** (Community Apps template `hononeko/unraid-templates`), or **Kubernetes (Helm chart)**.
 2. **Database:**
    - **SQLite** (default, zero extra services):
      - On Docker Compose: ask where to store the database—default Docker named volume (`miru-data:/data`, inherits UID/GID `10001` automatically) or a host bind-mount directory (if bind-mounting, `chown 10001:10001 <dir>` first).
+     - On Unraid: pre-create and own the host path (`mkdir -p /mnt/user/appdata/miru && chown 99:100 /mnt/user/appdata/miru`) for `--user 99:100`, and enable **Exclusive Access** on `appdata` (Unraid 6.12+) or use a direct cache pool path (`/mnt/cache/appdata/miru`) to bypass `shfs` FUSE for SQLite WAL + 256 MiB mmap. Download `0600` SQLite backups from **Admin → Backups**.
      - On Kubernetes: uses a PVC at `/data` by default (keep `strategy.type: Recreate` or `StatefulSet`).
    - **PostgreSQL** (`DB_ENGINE=postgres`):
      - Ask whether they want to **reuse an existing PostgreSQL server** (get host/port/db/user and secret strategy) or **deploy a PostgreSQL container alongside Miru** (documented in `docs/docker-compose.yml` using `postgres:17-alpine`). With PostgreSQL, the `/data` volume/PVC is omitted by default (optionally mount a persistent volume at `/data` or `ARTWORK_CACHE_DISK_DIR` if you want L2 on-disk artwork caching).
@@ -116,6 +117,7 @@ Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPR
 - Live Demo (read-only): https://demo.miru.hononeko.app
 - Repository & README: https://github.com/hononeko/miru
 - Docker Compose template (SQLite, PostgreSQL, OIDC): https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml
+- Unraid Community Apps template: https://github.com/hononeko/unraid-templates
 - Helm chart README: https://github.com/hononeko/miru/blob/main/charts/miru/README.md
 - Environment variables reference: https://github.com/hononeko/miru/blob/main/docs/environment-variables.md
 - Security profile: https://github.com/hononeko/miru/blob/main/docs/security.md
