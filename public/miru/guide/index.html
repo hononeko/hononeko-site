@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install miru · Docker, Kubernetes Helm &amp; History Import</title>
-  <meta name="description" content="Deploy miru with Docker Compose, Docker CLI, or Helm (SQLite or PostgreSQL), connect Plex, Jellyfin &amp; Silo, and import Tautulli or Tracearr history.">
+  <title>Install miru · Docker, Unraid, K8s Helm &amp; History Import</title>
+  <meta name="description" content="Deploy miru with Docker Compose, Docker CLI, Unraid, or Helm (SQLite or PostgreSQL), connect Plex, Jellyfin &amp; Silo, and import watch history.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="miru Setup Guide · Install &amp; History Import">
-  <meta property="og:description" content="Choose Docker Compose, Docker CLI, or Kubernetes Helm with SQLite or PostgreSQL, connect media servers via UI or env vars, and import history from Plex, Silo, Jellyfin, Tautulli, or Tracearr.">
+  <meta property="og:description" content="Choose Docker Compose, Docker CLI, Unraid Community Apps, or Kubernetes Helm with SQLite or PostgreSQL, connect media servers, and import watch history.">
   <meta property="og:image" content="https://hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -31,8 +31,8 @@
       {
         "@type": "TechArticle",
         "@id": "https://hononeko.app/miru/guide/#article",
-        "headline": "miru Install & History Import Guide (Docker Compose, Docker CLI, Kubernetes Helm)",
-        "description": "Interactive setup guide to deploying miru with Docker Compose, Docker CLI, or Kubernetes Helm using SQLite or PostgreSQL, connecting Plex, Jellyfin, and Silo servers, and importing watch history from your media server, Tautulli, or Tracearr.",
+        "headline": "miru Install & History Import Guide (Docker Compose, Docker CLI, Unraid, Kubernetes Helm)",
+        "description": "Interactive setup guide to deploying miru with Docker Compose, Docker CLI, Unraid Community Apps, or Kubernetes Helm using SQLite or PostgreSQL, connecting Plex, Jellyfin, and Silo servers, and importing watch history from your media server, Tautulli, or Tracearr.",
         "url": "https://hononeko.app/miru/guide/",
         "image": "https://hononeko.app/_shared/screenshots/miru-web.png",
         "isPartOf": {
@@ -65,12 +65,12 @@
         "@type": "HowTo",
         "@id": "https://hononeko.app/miru/guide/#howto",
         "name": "How to install miru and import watch history from a media server, Tautulli, or Tracearr",
-        "description": "Deploy miru with Docker Compose, Docker CLI, or Kubernetes Helm (SQLite or PostgreSQL), connect Plex, Jellyfin, or Silo via the Admin UI or environment variables, and optionally import existing history.",
+        "description": "Deploy miru with Docker Compose, Docker CLI, Unraid Community Apps, or Kubernetes Helm (SQLite or PostgreSQL), connect Plex, Jellyfin, or Silo via the Admin UI or environment variables, and optionally import existing history.",
         "step": [
           {
             "@type": "HowToStep",
             "name": "Choose an install method and database backend",
-            "text": "Pick Docker Compose, Docker CLI, or Kubernetes (Helm) paired with SQLite (easiest single-container default) or PostgreSQL 17, then generate stable 32+ character AUTH_SESSION_SECRET and MIRU_ENCRYPTION_KEY secrets."
+            "text": "Pick Docker Compose, Docker CLI, Unraid Community Apps, or Kubernetes (Helm) paired with SQLite (easiest single-container default) or PostgreSQL 17, then generate stable 32+ character AUTH_SESSION_SECRET and MIRU_ENCRYPTION_KEY secrets."
           },
           {
             "@type": "HowToStep",
@@ -164,7 +164,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>1. Install</h2>
-          <p>Miru ships as a compact multi-arch (<code>amd64</code> / <code>arm64</code>) Distroless container and an official OCI Helm chart. Full reference docs live on GitHub: <a href="https://github.com/hononeko/miru#quick-deployment" target="_blank" rel="noopener noreferrer">Quick Deployment</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml" target="_blank" rel="noopener noreferrer"><code>docker-compose.yml</code></a>, <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md" target="_blank" rel="noopener noreferrer">Helm chart README</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">SQLite &amp; S3 backups</a>, and <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md" target="_blank" rel="noopener noreferrer">environment variables</a>.</p>
+          <p>Miru ships as a compact multi-arch (<code>amd64</code> / <code>arm64</code>) Distroless container, an official <a href="https://github.com/hononeko/unraid-templates" target="_blank" rel="noopener noreferrer">Unraid Community Apps template</a>, and an official OCI Helm chart. Full reference docs live on GitHub: <a href="https://github.com/hononeko/miru#quick-deployment" target="_blank" rel="noopener noreferrer">Quick Deployment</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml" target="_blank" rel="noopener noreferrer"><code>docker-compose.yml</code></a>, <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md" target="_blank" rel="noopener noreferrer">Helm chart README</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">SQLite &amp; S3 backups</a>, and <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md" target="_blank" rel="noopener noreferrer">environment variables</a>.</p>
         </div>
 
         <div class="agent-setup agent-setup-surface">
@@ -184,6 +184,7 @@
                   <span class="seg-indicator" data-seg-indicator aria-hidden="true"></span>
                   <button type="button" class="seg-btn" data-install-medium="compose" aria-pressed="true">Docker Compose</button>
                   <button type="button" class="seg-btn" data-install-medium="docker" aria-pressed="false">Docker CLI</button>
+                  <button type="button" class="seg-btn" data-install-medium="unraid" aria-pressed="false">Unraid</button>
                   <button type="button" class="seg-btn" data-install-medium="helm" aria-pressed="false">Kubernetes (Helm)</button>
                 </div>
               </div>
@@ -388,6 +389,49 @@ volumes:
   ghcr.io/hononeko/miru:2</pre>
 
             <p class="guide-note">Wait for PostgreSQL to finish initializing, then check <code>curl -fsS http://localhost:8080/readyz</code>. Store secrets in an <code>--env-file</code> before recreating containers.</p>
+          </div>
+
+          <div class="install-panel" data-install-panel="unraid:sqlite" data-install-summary="Unraid Community Apps + SQLite — single rootless container (--user 99:100) with zero external services; bypass shfs FUSE via Exclusive Access or a direct cache pool path." hidden>
+            <div class="code-bar">
+              <span>Step 1 · Prepare appdata folder &amp; secrets (Unraid terminal)</span>
+              <button class="copy copy-sm" type="button" data-copy="#us-prep">Copy</button>
+            </div>
+            <pre class="term term-sm" id="us-prep" tabindex="0"><span class="c"># Create and own /data before first start so Docker does not create it as root</span>
+<span class="p">$ </span>mkdir -p /mnt/user/appdata/miru &amp;&amp; chown 99:100 /mnt/user/appdata/miru
+
+<span class="c"># Generate two distinct 32+ character secrets (keep MIRU_ENCRYPTION_KEY backed up)</span>
+<span class="p">$ </span>openssl rand -base64 48
+<span class="p">$ </span>openssl rand -base64 48</pre>
+
+            <div class="code-bar code-bar-sub">
+              <span>Step 2 · Install from Community Apps</span>
+              <button class="copy copy-sm" type="button" data-copy="#us-check">Copy</button>
+            </div>
+            <pre class="term term-sm" id="us-check" tabindex="0"><span class="c"># After installing Miru from Unraid Apps (hononeko/unraid-templates):</span>
+<span class="p">$ </span>curl -fsS http://localhost:8080/healthz
+<span class="p">$ </span>curl -fsS http://localhost:8080/readyz</pre>
+
+            <p class="guide-note">The official <a href="https://github.com/hononeko/unraid-templates" target="_blank" rel="noopener noreferrer">Unraid Community Apps template</a> tracks <code>ghcr.io/hononeko/miru:2</code> with <code>--user 99:100</code> (<code>nobody:users</code>). Because Miru runs SQLite in WAL mode with 256 MiB <code>mmap</code> and a 4-connection read pool, enable <strong>Exclusive Access</strong> on your <code>appdata</code> share (Unraid 6.12+) or change <strong>Data Path</strong> to a direct cache pool path (for example <code>/mnt/cache/appdata/miru</code>) to bypass Unraid FUSE (<code>shfs</code>). Miru writes <code>/data/backups</code> as owner-only <code>0700</code>/<code>0600</code>, so download archives via <strong>Admin → Backups</strong> (or configure encrypted off-site S3/R2/B2 backups).</p>
+          </div>
+
+          <div class="install-panel" data-install-panel="unraid:postgres" data-install-summary="Unraid Community Apps + PostgreSQL 17 — point the official Miru Unraid template at your PostgreSQL container on a shared custom Docker network." hidden>
+            <div class="code-bar">
+              <span>Step 1 · Generate secrets (Unraid terminal)</span>
+              <button class="copy copy-sm" type="button" data-copy="#up-prep">Copy</button>
+            </div>
+            <pre class="term term-sm" id="up-prep" tabindex="0"><span class="p">$ </span>openssl rand -base64 48   <span class="c"># MIRU_ENCRYPTION_KEY</span>
+<span class="p">$ </span>openssl rand -base64 48   <span class="c"># AUTH_SESSION_SECRET</span></pre>
+
+            <div class="code-bar code-bar-sub">
+              <span>Step 2 · Additional Unraid template variables (PostgreSQL)</span>
+              <button class="copy copy-sm" type="button" data-copy="#up-vars">Copy</button>
+            </div>
+            <pre class="term term-sm" id="up-vars" tabindex="0">DB_ENGINE=postgres
+DATABASE_URL=jdbc:postgresql://postgres:5432/miru
+DATABASE_USER=miru
+DATABASE_PASSWORD=&lt;postgres-password&gt;</pre>
+
+            <p class="guide-note">In the official <a href="https://github.com/hononeko/unraid-templates" target="_blank" rel="noopener noreferrer">Miru Unraid template</a>, switch <strong>Network Type</strong> to the custom Docker network shared with your PostgreSQL container, paste <code>MIRU_ENCRYPTION_KEY</code> and <code>AUTH_SESSION_SECRET</code>, and add the four PostgreSQL variables via <strong>Add another Path, Port, Variable, Label or Device</strong>. Keep the <code>/data</code> path mapping (owned <code>99:100</code>) only if you want L2 on-disk artwork caching.</p>
           </div>
 
           <div class="install-panel" data-install-panel="helm:sqlite" data-install-summary="Kubernetes (Helm) + SQLite — official OCI chart with restricted Pod Security Standard defaults and a /data PVC." hidden>

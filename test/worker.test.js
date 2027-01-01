@@ -432,19 +432,21 @@ describe("discovery", () => {
     expect(html).toContain('class="bench-caveats"');
   });
 
-  test("hononeko.app/miru/guide/ includes AI agent prompt, all 6 install panels, and collapsible importers", () => {
+  test("hononeko.app/miru/guide/ includes AI agent prompt, all 8 install panels, and collapsible importers", () => {
     const html = readFileSync("public/miru/guide/index.html", "utf8");
     expect(html).toContain('href="/miru/prompt.md"');
     expect(html).toContain(
       'data-copy-text="Fetch and follow the setup instructions for miru from https://hononeko.app/miru/prompt.md"',
     );
     expect(html).toContain('data-install-medium="compose" aria-pressed="true"');
+    expect(html).toContain('data-install-medium="unraid" aria-pressed="false"');
     expect(html).toContain('data-install-db="sqlite" aria-pressed="true"');
-    for (const medium of ["compose", "docker", "helm"]) {
+    for (const medium of ["compose", "docker", "unraid", "helm"]) {
       for (const db of ["sqlite", "postgres"]) {
         expect(html).toContain(`data-install-panel="${medium}:${db}"`);
       }
     }
+    expect(html).toContain("https://github.com/hononeko/unraid-templates");
     expect(html).toContain('<details class="faq-item" id="import-server" open>');
     expect(html).toContain('<details class="faq-item" id="import-tautulli">');
     expect(html).toContain('<details class="faq-item" id="import-tracearr">');
