@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=28">
+  <link rel="stylesheet" href="/_shared/theme.css?v=29">
   <script src="/_shared/site.js?v=15" defer></script>
   <script type="application/ld+json">
   {
@@ -491,7 +491,7 @@ strategy:
           </div>
 
           <div class="guide-callout guide-callout-warn" role="note">
-            <p><span class="callout-badge">Important</span><strong>Back up <code>MIRU_ENCRYPTION_KEY</code> and keep it stable across upgrades.</strong> Miru encrypts saved media server tokens, Seerr API keys, S3 backup credentials, and HMAC webhook secrets with AES-256-GCM using this key; rotating or losing it makes stored credentials unreadable until re-entered.</p>
+            <p><span class="callout-badge">Important</span> <strong>Back up <code>MIRU_ENCRYPTION_KEY</code> and keep it stable across upgrades.</strong> Miru encrypts saved media server tokens, Seerr API keys, S3 backup credentials, and HMAC webhook secrets with AES-256-GCM using this key; rotating or losing it makes stored credentials unreadable until re-entered.</p>
           </div>
 
           <p class="guide-note">Optional feature flags (all install methods): set <code>ENABLE_SEERR_INTEGRATION=true</code> for native Seerr analytics, <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for Tautulli v2 clients, and <code>TELEMETRY_ENABLED=false</code> (or <code>DO_NOT_TRACK=1</code>) to disable <a href="/miru/#faq-telemetry">anonymous daily version pings</a>.</p>
@@ -644,13 +644,13 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
             <article class="card">
               <h3>Post-install Integrations &amp; Webhooks</h3>
               <p>Set up Silo's Instant Sync Webhook, install and pair the optional <strong>Miru Companion Plugin</strong> (<code>silo-plugin-miru</code>) for bidirectional reported issues, connect Seerr, and configure signed outbound webhooks.</p>
-              <p><a href="/miru/integrations/">Open the Integrations guide →</a></p>
+              <p class="card-actions"><a href="/miru/integrations/">Open the Integrations guide →</a></p>
             </article>
 
             <article class="card">
               <h3>Tautulli Compatibility &amp; REST API</h3>
               <p>Repoint Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant to <code>/tautulli/&lt;slug&gt;/api/v2</code>, or build native automations against Miru's OpenAPI 3.1 REST and SSE endpoints.</p>
-              <p><a href="/miru/migrate/">Migration guide →</a> · <a href="/miru/api/">REST &amp; SSE API →</a></p>
+              <p class="card-actions"><a href="/miru/migrate/">Migration guide →</a> · <a href="/miru/api/">REST &amp; SSE API →</a></p>
             </article>
           </div>
         </section>
