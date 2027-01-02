@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/_shared/apple-touch-icon.png">
   <link rel="preload" href="/_shared/fonts/josefin-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/_shared/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/_shared/theme.css?v=28">
+  <link rel="stylesheet" href="/_shared/theme.css?v=29">
   <script src="/_shared/site.js?v=15" defer></script>
   <script type="application/ld+json">
   {
@@ -241,7 +241,7 @@
           </div>
 
           <div class="guide-callout guide-callout-warn" role="note">
-            <p><span class="callout-badge">Separate endpoints</span><strong>Never point <code>silo-plugin-miru</code> at a <code>silo_v1</code> endpoint.</strong> Silo's built-in Server Notification Channels sign with <code>silo_v1</code> (<code>X-Silo-Signature</code>), while the Companion Plugin signs with <code>miru_v1</code> (<code>X-Miru-Signature-256</code>) or <code>bearer_token</code>. Each channel must use its own Miru inbound endpoint.</p>
+            <p><span class="callout-badge">Separate endpoints</span> <strong>Never point <code>silo-plugin-miru</code> at a <code>silo_v1</code> endpoint.</strong> Silo's built-in Server Notification Channels sign with <code>silo_v1</code> (<code>X-Silo-Signature</code>), while the Companion Plugin signs with <code>miru_v1</code> (<code>X-Miru-Signature-256</code>) or <code>bearer_token</code>. Each channel must use its own Miru inbound endpoint.</p>
           </div>
 
           <div class="guide-sub" id="silo-webhook" tabindex="-1">
@@ -320,7 +320,7 @@
             </div>
 
             <div class="guide-callout guide-callout-warn" role="note">
-              <p><span class="callout-badge">Note</span><strong>Pre-existing issues stay view-only in Miru.</strong> Silo attaches an issue to the active issue tracker only when the issue is created. Issues reported while Silo's <strong>Send issues to</strong> was set to <code>Silo only</code> remain read-only; every new issue reported after pairing becomes interactive immediately.</p>
+              <p><span class="callout-badge">Note</span> <strong>Pre-existing issues stay view-only in Miru.</strong> Silo attaches an issue to the active issue tracker only when the issue is created. Issues reported while Silo's <strong>Send issues to</strong> was set to <code>Silo only</code> remain read-only; every new issue reported after pairing becomes interactive immediately.</p>
             </div>
 
             <div class="faq-list import-list guide-manual-list">
@@ -393,7 +393,7 @@
           </div>
 
           <div class="guide-callout" role="note">
-            <p><strong>Prerequisites:</strong> Set <code>ENABLE_SEERR_INTEGRATION=true</code> and a stable 32+ character <code>MIRU_ENCRYPTION_KEY</code> in your Miru environment (see the <a href="/miru/guide/#install">Install guide</a>), or supply <code>SEERR_URL</code> and <code>SEERR_API_KEY</code> declaratively.</p>
+            <p><span class="callout-badge callout-badge-neutral">Prerequisites</span> Set <code>ENABLE_SEERR_INTEGRATION=true</code> and a stable 32+ character <code>MIRU_ENCRYPTION_KEY</code> in your Miru environment (see the <a href="/miru/guide/#install">Install guide</a>), or supply <code>SEERR_URL</code> and <code>SEERR_API_KEY</code> declaratively.</p>
           </div>
 
           <div class="grid grid-2 grid-stack">
@@ -431,13 +431,13 @@
             <article class="card">
               <h3>Outbound Webhooks (30+ events)</h3>
               <p>Configure targets under <strong>Admin → Webhooks → Outbound</strong> to emit HMAC-SHA256 signed events (<code>X-Miru-Signature-256</code>) for playback, transcodes, buffering spikes, bandwidth thresholds, guardrails, server health, library additions, stale media digests, backups, media requests, and reported issues — with per-server scoping, cooldowns, retries, and a 1,000-entry delivery log.</p>
-              <p><a href="/miru/api/#recipe-ha">Signature verification recipe →</a></p>
+              <p class="card-actions"><a href="/miru/api/#recipe-ha">Signature verification recipe →</a></p>
             </article>
 
             <article class="card">
               <h3>Inbound Webhooks (Push Nudges)</h3>
               <p>Create scoped receiver endpoints at <code>POST /api/v1/webhooks/inbound/{endpointId}</code> under <strong>Admin → Webhooks → Inbound</strong> with <code>Bearer Token</code>, <code>Custom Header</code>, or <code>HMAC-SHA256</code> (<code>miru_v1</code> / <code>silo_v1</code>) auth to wake targeted syncs on demand without waiting for scheduled intervals.</p>
-              <p><a href="/miru/guide/">Back to Setup Guide →</a> · <a href="/miru/migrate/">Tautulli /api/v2 migration →</a></p>
+              <p class="card-actions"><a href="/miru/guide/">Back to Setup Guide →</a> · <a href="/miru/migrate/">Tautulli /api/v2 migration →</a></p>
             </article>
           </div>
         </section>

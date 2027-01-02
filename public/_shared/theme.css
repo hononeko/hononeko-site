@@ -664,7 +664,7 @@ a:hover > code {
   display: flex;
 }
 
-.nav-group a {
+.nav .nav-group a {
   display: inline-flex;
   align-items: center;
   min-height: 38px;
@@ -678,7 +678,7 @@ a:hover > code {
   transition: background-color var(--duration-fast) var(--ease-out-quart);
 }
 
-.nav-group a:hover {
+.nav .nav-group a:hover {
   background: var(--nav-hover);
   text-decoration: none;
 }
@@ -796,7 +796,7 @@ a:hover > code {
     border-top: 1px solid var(--nav-divider);
     gap: 6px 0;
   }
-  .nav-group a {
+  .nav .nav-group a {
     padding: 8px 9px;
     font-size: 0.9rem;
   }
@@ -813,12 +813,21 @@ a:hover > code {
     display: none;
   }
   .nav-divider {
-    height: 13px;
-    margin-inline: 8px;
+    height: 14px;
+    margin-inline: 5px;
   }
-  .nav-group a {
-    padding: 8px 8px;
-    font-size: 0.88rem;
+  .nav .nav-group a {
+    padding: 8px 6px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-links {
+    gap: 4px 8px;
+  }
+  .nav-divider {
+    display: none;
   }
 }
 
@@ -1240,17 +1249,32 @@ main section {
 
 .card .code-bar {
   margin-top: 14px;
+  border: 1px solid color-mix(in srgb, var(--code-text) 12%, transparent);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.card .code-bar + pre.term-sm {
+  border: 1px solid color-mix(in srgb, var(--code-text) 12%, transparent);
+  border-top: 0;
 }
 
 .card .api-table-wrap {
   margin: 12px 0;
 }
 
+.card .api-table-wrap:last-child {
+  margin-bottom: 0;
+}
+
 .guide-note {
   margin: 16px 0 0;
   font-size: 0.92rem;
   color: var(--muted);
-  max-width: 64ch;
+  max-width: 72ch;
+}
+
+:is(.card, .faq-a) .guide-note {
+  max-width: none;
 }
 
 .guide-note strong {
@@ -1292,12 +1316,46 @@ main section {
   margin-top: 10px;
 }
 
+.card .card-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  font-weight: 600;
+}
+
 .card .auth-steps {
-  margin: 14px 0 12px;
+  margin: 14px 0 0;
+}
+
+.card .auth-steps + .guide-note {
+  margin-top: 14px;
 }
 
 .card .auth-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 3px;
+  align-items: baseline;
+  padding: 10px 14px;
   background: var(--bg);
+}
+
+.card .auth-steps li::before {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.card .auth-steps li > strong {
+  grid-column: 2;
+  grid-row: 1;
+  line-height: 1.35;
+}
+
+.card .auth-steps li > span {
+  grid-column: 2;
+  grid-row: 2;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 /* Collapsible feature atlas */
@@ -3937,6 +3995,7 @@ pre.term-sm {
     block-size: 0;
     opacity: 0;
     overflow: clip;
+    contain: layout;
     transition:
       block-size 200ms cubic-bezier(0.4, 0, 1, 1),
       opacity 140ms cubic-bezier(0.4, 0, 1, 1),
@@ -4203,7 +4262,7 @@ pre.term-sm {
 }
 
 .install-subsection-head {
-  max-width: 64ch;
+  max-width: 68ch;
   margin-bottom: 18px;
 }
 
@@ -4223,12 +4282,13 @@ pre.term-sm {
 }
 
 .guide-main .section-head {
+  max-width: 68ch;
   margin-bottom: 24px;
 }
 
-.guide-main .section-head p,
-.guide-main .card > p {
-  max-width: 64ch;
+.guide-main .card {
+  display: flex;
+  flex-direction: column;
 }
 
 .guide-main .grid-2 {
@@ -4265,10 +4325,10 @@ pre.term-sm {
 
 .guide-callout {
   margin-top: 18px;
-  padding: 14px 16px;
+  padding: 16px 22px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-size: 0.92rem;
   line-height: 1.55;
   color: var(--muted);
@@ -4280,9 +4340,13 @@ pre.term-sm {
   border-color: var(--callout-warn-border);
 }
 
+.guide-callout-warn code {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--callout-warn-border) 50%, transparent);
+}
+
 .guide-callout p {
   margin: 0;
-  max-width: 64ch;
 }
 
 .guide-callout p + p {
@@ -4296,8 +4360,8 @@ pre.term-sm {
 .callout-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  margin-right: 8px;
+  padding: 2px 9px;
+  margin-right: 6px;
   border-radius: 999px;
   background: var(--callout-badge-bg);
   color: var(--accent-text);
@@ -4308,17 +4372,22 @@ pre.term-sm {
   vertical-align: 1px;
 }
 
+.callout-badge-neutral {
+  background: var(--surface-2);
+  color: var(--tag-text);
+}
+
 .guide-spec-list {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .guide-spec-list li {
-  padding: 10px 12px;
+  padding: 10px 14px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -4345,6 +4414,10 @@ pre.term-sm {
   container-type: inline-size;
 }
 
+.guide-table thead th {
+  padding: 8px 14px 10px 0;
+}
+
 .guide-table th[scope="row"] {
   font-family: var(--font-sans);
   font-size: 0.88rem;
@@ -4353,14 +4426,21 @@ pre.term-sm {
   letter-spacing: 0;
   color: var(--text);
   vertical-align: top;
-  padding: 9px 16px 9px 0;
+  width: 30%;
+  padding: 10px 18px 10px 0;
   border-bottom: 1px solid var(--border);
 }
 
 .guide-table td {
-  padding: 9px 12px 9px 0;
+  padding: 10px 14px 10px 0;
   font-size: 0.88rem;
+  line-height: 1.5;
   color: var(--muted);
+}
+
+.guide-table thead th:last-child,
+.guide-table td:last-child {
+  padding-right: 0;
 }
 
 .guide-table td strong {
@@ -4397,14 +4477,19 @@ pre.term-sm {
   }
 
   .guide-table th[scope="row"] {
-    padding: 0 0 6px;
+    width: 100%;
+    padding: 0 0 4px;
     border-bottom: none;
     font-size: 0.92rem;
   }
 
   .guide-table td {
-    padding: 5px 0;
+    padding: 4px 0;
     border-bottom: none;
+  }
+
+  .guide-table td + td {
+    padding-top: 8px;
   }
 
   .guide-table td[data-label]::before {
@@ -4445,21 +4530,24 @@ pre.term-sm {
   max-width: 100%;
 }
 
-.import-list .faq-a p,
-.import-list .feature-list li {
-  max-width: 64ch;
-}
-
 .import-list .faq-a :is(h3, h4) {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
-  margin: 18px 0 6px;
+  margin: 24px 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
   color: var(--text);
 }
 
 .import-list .faq-a :is(h3, h4):first-child {
   margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.import-list .faq-a > p + :is(h3, h4) {
+  margin-top: 20px;
 }
 
 .import-list .faq-a .code-bar {
@@ -5377,6 +5465,9 @@ pre.term-sm {
 @media (max-width: 480px) {
   .install-controls {
     padding: 14px;
+  }
+  .guide-callout {
+    padding: 14px 16px;
   }
   .faq-q {
     padding: 16px;
