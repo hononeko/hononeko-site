@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>miru Guide · Install, Integrations &amp; History Import</title>
-  <meta name="description" content="Deploy miru via Docker or Helm, connect Plex, Jellyfin &amp; Silo, set up Silo webhooks, Companion Plugin &amp; Seerr, and import watch history.">
+  <title>Install miru · Docker, Kubernetes Helm &amp; History Import</title>
+  <meta name="description" content="Deploy miru with Docker Compose, Docker CLI, or Helm (SQLite or PostgreSQL), connect Plex, Jellyfin &amp; Silo, and import watch history.">
   <meta name="theme-color" content="#f4a259" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#3b2a22" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="miru Setup Guide · Install, Integrations &amp; History Import">
-  <meta property="og:description" content="Deploy miru with Docker Compose, Docker CLI, or Kubernetes Helm (SQLite or PostgreSQL), import watch history, and set up Silo webhooks, the Companion Plugin, and Seerr.">
+  <meta property="og:title" content="miru Setup Guide · Install &amp; History Import">
+  <meta property="og:description" content="Deploy miru with Docker Compose, Docker CLI, or Kubernetes Helm (SQLite or PostgreSQL), connect Plex, Jellyfin, and Silo, and import watch history.">
   <meta property="og:image" content="https://hononeko.app/_shared/screenshots/miru-web.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1363">
@@ -31,8 +31,8 @@
       {
         "@type": "TechArticle",
         "@id": "https://hononeko.app/miru/guide/#article",
-        "headline": "miru Setup Guide: Install, History Import, Silo & Seerr Integrations",
-        "description": "Interactive setup guide to deploying miru with Docker Compose, Docker CLI, or Kubernetes Helm using SQLite or PostgreSQL, connecting Plex, Jellyfin, and Silo servers, importing watch history, and configuring Silo webhooks, the Miru Companion Plugin, and Seerr.",
+        "headline": "miru Setup Guide: Install & Watch History Import (Docker, Kubernetes Helm)",
+        "description": "Interactive setup guide to deploying miru with Docker Compose, Docker CLI, or Kubernetes Helm using SQLite or PostgreSQL, connecting Plex, Jellyfin, and Silo servers, and importing watch history.",
         "url": "https://hononeko.app/miru/guide/",
         "image": "https://hononeko.app/_shared/screenshots/miru-web.png",
         "isPartOf": {
@@ -64,8 +64,8 @@
       {
         "@type": "HowTo",
         "@id": "https://hononeko.app/miru/guide/#howto",
-        "name": "How to install miru, import watch history, and configure Silo and Seerr integrations",
-        "description": "Deploy miru with Docker Compose, Docker CLI, or Kubernetes Helm (SQLite or PostgreSQL), connect Plex, Jellyfin, or Silo via the Admin UI or environment variables, optionally import existing history, and pair Silo webhooks, the Miru Companion Plugin, or Seerr.",
+        "name": "How to install miru and import watch history from a media server, Tautulli, or Tracearr",
+        "description": "Deploy miru with Docker Compose, Docker CLI, or Kubernetes Helm (SQLite or PostgreSQL), connect Plex, Jellyfin, or Silo via the Admin UI or environment variables, and optionally import existing history.",
         "step": [
           {
             "@type": "HowToStep",
@@ -86,11 +86,6 @@
             "@type": "HowToStep",
             "name": "Optionally backfill watch history from your media server, Tautulli, or Tracearr",
             "text": "Open Admin -> Import to backfill directly from a connected Plex, Silo, or Jellyfin server, or import from Tautulli SQLite or Tracearr Public API v2. Review pre-flight readiness and the dry-run preview before committing."
-          },
-          {
-            "@type": "HowToStep",
-            "name": "Configure Silo and Seerr integrations",
-            "text": "Open Admin -> Integrations to auto-configure Silo's Instant Sync Webhook, install and pair the optional silo-plugin-miru Companion Plugin for bidirectional reported issues, or connect Seerr with optional inbound webhook sync."
           }
         ]
       },
@@ -131,10 +126,12 @@
         <div class="nav-links">
           <ul class="nav-group" aria-label="Overview">
             <li><a href="/miru/">miru</a></li>
+            <li><a href="/miru/#benchmarks">Benchmarks</a></li>
           </ul>
           <span class="nav-divider" aria-hidden="true"></span>
           <ul class="nav-group" aria-label="Documentation">
             <li><a href="/miru/guide/" aria-current="page">Guide</a></li>
+            <li><a href="/miru/integrations/">Integrations</a></li>
             <li><a href="/miru/migrate/">Migrate</a></li>
             <li><a href="/miru/api/">API</a></li>
           </ul>
@@ -153,12 +150,11 @@
       <div class="hero-docs-row">
         <div class="hero-body">
           <h1 class="app-name">miru <span class="app-sub">Setup Guide</span></h1>
-          <p class="lede">Deploy Miru with Docker or Kubernetes, connect Plex, Jellyfin, and Silo, import existing watch history, and pair Silo webhooks, the Companion Plugin, or Seerr.</p>
+          <p class="lede">Pick your deployment method and database to install Miru, connect Plex, Jellyfin, and Silo via the UI or env vars, and optionally backfill watch history.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="#install">1. Install</a>
-          <a class="btn btn-ghost" href="#import">2. Import</a>
-          <a class="btn btn-ghost" href="#integrations">3. Integrations</a>
+          <a class="btn btn-primary" href="#import">Import History</a>
+          <a class="btn btn-ghost" href="/miru/integrations/">Post-Install Integrations</a>
         </div>
       </div>
     </div>
@@ -172,14 +168,14 @@
           <summary class="api-rail-toggle">Jump to section</summary>
           <nav class="api-rail-nav" aria-label="Guide directory">
             <div class="rail-group">
-              <h2 class="rail-heading">1 · Install</h2>
+              <p class="rail-heading">1 · Install</p>
               <ul>
                 <li><a href="#install" class="is-active" data-rail-sec="install"><span>Deploy Miru</span></a></li>
                 <li><a href="#connect" data-rail-sec="connect"><span>Connect media servers</span></a></li>
               </ul>
             </div>
             <div class="rail-group">
-              <h2 class="rail-heading">2 · Import</h2>
+              <p class="rail-heading">2 · Import History</p>
               <ul>
                 <li><a href="#import" data-rail-sec="import"><span>Import overview</span></a></li>
                 <li><a href="#import-server" data-rail-sec="import-server"><span>Plex, Silo &amp; Jellyfin</span></a></li>
@@ -188,17 +184,10 @@
               </ul>
             </div>
             <div class="rail-group">
-              <h2 class="rail-heading">3 · Integrations</h2>
+              <p class="rail-heading">Next Steps</p>
               <ul>
-                <li><a href="#integrations" data-rail-sec="integrations"><span>Integrations overview</span></a></li>
-                <li><a href="#silo-webhook" data-rail-sec="silo-webhook"><span>Silo Instant Sync</span></a></li>
-                <li><a href="#silo-plugin" data-rail-sec="silo-plugin"><span>Silo Companion Plugin</span></a></li>
-                <li><a href="#seerr-integration" data-rail-sec="seerr-integration"><span>Seerr</span></a></li>
-              </ul>
-            </div>
-            <div class="rail-group">
-              <h2 class="rail-heading">Related Docs</h2>
-              <ul>
+                <li><a href="#next-steps" data-rail-sec="next-steps"><span>Post-install checklist</span></a></li>
+                <li><a href="/miru/integrations/"><span>Integrations &amp; Webhooks</span><span class="rail-ext" aria-hidden="true">→</span></a></li>
                 <li><a href="/miru/migrate/"><span>Migration (/api/v2)</span><span class="rail-ext" aria-hidden="true">→</span></a></li>
                 <li><a href="/miru/api/"><span>REST &amp; SSE API</span><span class="rail-ext" aria-hidden="true">→</span></a></li>
                 <li><a href="/miru/prompt.md"><span>AI Agent prompt.md</span><span class="rail-ext" aria-hidden="true">→</span></a></li>
@@ -212,7 +201,7 @@
         <section id="install" tabindex="-1">
           <div class="section-head">
             <h2>1. Install</h2>
-            <p>Miru ships as a compact multi-arch (<code>amd64</code> / <code>arm64</code>) Distroless container and an official OCI Helm chart. Full reference docs live on GitHub: <a href="https://github.com/hononeko/miru#quick-deployment" target="_blank" rel="noopener noreferrer">Quick Deployment</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml" target="_blank" rel="noopener noreferrer"><code>docker-compose.yml</code></a>, <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md" target="_blank" rel="noopener noreferrer">Helm chart README</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">SQLite &amp; S3 backups</a>, and <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md" target="_blank" rel="noopener noreferrer">environment variables</a>.</p>
+            <p>Miru ships as a compact multi-arch (<code>amd64</code> / <code>arm64</code>) Distroless container and an official OCI Helm chart. Full reference docs live on GitHub: <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml" target="_blank" rel="noopener noreferrer"><code>docker-compose.yml</code></a>, <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md" target="_blank" rel="noopener noreferrer">Helm chart README</a>, <a href="https://github.com/hononeko/miru/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">SQLite &amp; S3 backups</a>, and <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md" target="_blank" rel="noopener noreferrer">environment variables</a>.</p>
           </div>
 
           <div class="agent-setup agent-setup-surface">
@@ -222,6 +211,12 @@
             </div>
             <button class="copy btn-agent" type="button" data-copy-text="Fetch and follow the setup instructions for miru from https://hononeko.app/miru/prompt.md">Copy prompt</button>
           </div>
+
+          <noscript>
+            <div class="guide-callout guide-noscript" role="note">
+              <p><strong>JavaScript is disabled:</strong> Docker Compose + SQLite is shown below. For Docker CLI, PostgreSQL, or Kubernetes Helm manifests without JavaScript, see <a href="https://github.com/hononeko/miru/blob/main/docs/docker-compose.yml" target="_blank" rel="noopener noreferrer"><code>docker-compose.yml</code></a>, the <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md" target="_blank" rel="noopener noreferrer">Helm chart README</a>, or <a href="/miru/prompt.md"><code>prompt.md</code></a>.</p>
+            </div>
+          </noscript>
 
           <div class="install-picker" data-install-picker>
             <div class="install-controls">
@@ -304,7 +299,7 @@ volumes:
 <span class="p">$ </span>curl -fsS http://localhost:8080/healthz
 <span class="p">$ </span>curl -fsS http://localhost:8080/readyz</pre>
 
-              <p class="guide-note">Keep <code>MIRU_ENCRYPTION_KEY</code> stable across upgrades. The named volume <code>miru-data:/data</code> inherits UID/GID <code>10001</code> automatically; if using a host bind mount, run <code>chown 10001:10001 &lt;dir&gt;</code> first. Behind a reverse proxy, set <code>MIRU_TRUST_PROXY_HEADERS=true</code> and disable buffering on <code>/api/v1/streams/events</code>.</p>
+              <p class="guide-note">The named volume <code>miru-data:/data</code> inherits UID/GID <code>10001</code> automatically; if using a host bind mount, run <code>chown 10001:10001 &lt;dir&gt;</code> first. Behind a reverse proxy, set <code>MIRU_TRUST_PROXY_HEADERS=true</code> and disable buffering on <code>/api/v1/streams/events</code>.</p>
             </div>
 
             <div class="install-panel" data-install-panel="compose:postgres" data-install-summary="Docker Compose + PostgreSQL 17 — recommended above ~200k plays (tested to 1M plays at 3.7 ms uncached all-time analytics)." hidden>
@@ -402,7 +397,7 @@ volumes:
               <pre class="term term-sm" id="ds-check" tabindex="0"><span class="p">$ </span>curl -fsS http://localhost:8080/healthz
 <span class="p">$ </span>curl -fsS http://localhost:8080/readyz</pre>
 
-              <p class="guide-note">Save the generated <code>MIRU_ENCRYPTION_KEY</code> (e.g. in an <code>--env-file .env</code>) so recreating the container keeps saved server credentials readable. Add <code>--add-host=host.docker.internal:host-gateway</code> on Linux to reach media servers on the Docker host.</p>
+              <p class="guide-note">Store generated secrets in an <code>--env-file .env</code> so recreating the container preserves your encryption key. Add <code>--add-host=host.docker.internal:host-gateway</code> on Linux to reach media servers on the Docker host.</p>
             </div>
 
             <div class="install-panel" data-install-panel="docker:postgres" data-install-summary="Docker CLI + PostgreSQL 17 — two containers on a shared bridge network with no /data volume needed." hidden>
@@ -495,6 +490,10 @@ strategy:
             </div>
           </div>
 
+          <div class="guide-callout guide-callout-warn" role="note">
+            <p><span class="callout-badge">Important</span><strong>Back up <code>MIRU_ENCRYPTION_KEY</code> and keep it stable across upgrades.</strong> Miru encrypts saved media server tokens, Seerr API keys, S3 backup credentials, and HMAC webhook secrets with AES-256-GCM using this key; rotating or losing it makes stored credentials unreadable until re-entered.</p>
+          </div>
+
           <p class="guide-note">Optional feature flags (all install methods): set <code>ENABLE_SEERR_INTEGRATION=true</code> for native Seerr analytics, <code>ENABLE_TAUTULLI_COMPAT_API=true</code> for Tautulli v2 clients, and <code>TELEMETRY_ENABLED=false</code> (or <code>DO_NOT_TRACK=1</code>) to disable <a href="/miru/#faq-telemetry">anonymous daily version pings</a>.</p>
 
           <div class="install-subsection" id="connect" tabindex="-1">
@@ -505,7 +504,7 @@ strategy:
 
             <div class="grid grid-2">
               <article class="card">
-                <h3>Configure from the Admin UI</h3>
+                <h4>Configure from the Admin UI</h4>
                 <p>Connect servers interactively after startup — credentials are saved encrypted at rest with AES-256-GCM using <code>MIRU_ENCRYPTION_KEY</code>:</p>
                 <ol class="auth-steps">
                   <li><strong>Open Miru</strong> <span>Visit <code>http://localhost:8080</code> and create the first admin account</span></li>
@@ -515,7 +514,7 @@ strategy:
               </article>
 
               <article class="card">
-                <h3>Preconfigure via env vars or Helm</h3>
+                <h4>Preconfigure via env vars or Helm</h4>
                 <p>Declare servers up front with keyed <a href="https://github.com/hononeko/miru/blob/main/docs/environment-variables.md#declarative-media-servers-media_server_key_" target="_blank" rel="noopener noreferrer"><code>MEDIA_SERVER_&lt;KEY&gt;_*</code></a> variables (or <a href="https://github.com/hononeko/miru/blob/main/charts/miru/README.md#declarative-multi-server-configuration" target="_blank" rel="noopener noreferrer"><code>mediaServers.servers[]</code></a> in Helm). Tokens stay in memory only, never touch the database, and coexist with UI-added servers.</p>
                 <div class="code-bar">
                   <span>Declarative servers · environment</span>
@@ -535,7 +534,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
 
         <section id="import" tabindex="-1">
           <div class="section-head">
-            <h2>2. Import</h2>
+            <h2>2. Import History</h2>
             <p>Connect your media servers above first, then choose your history source below. You can backfill past plays directly from a connected <strong>Plex</strong>, <strong>Silo</strong>, or <strong>Jellyfin</strong> server, or migrate from <strong>Tautulli</strong> or <strong>Tracearr</strong>.</p>
             <p>All three importers support dry-run previews, idempotent re-runs, and two-tier cross-server semantic deduplication so existing Miru plays are never double-counted. Already use Tautulli or Tracearr? Import there first for full codec and transcode detail, and link matching users in <strong>People</strong> before importing a second server.</p>
           </div>
@@ -635,204 +634,24 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
           </div>
         </section>
 
-        <section id="integrations" tabindex="-1">
+        <section id="next-steps" tabindex="-1">
           <div class="section-head">
-            <h2>3. Integrations</h2>
-            <p>Wire up real-time push webhooks, bidirectional issue triage, and media request tracking under <strong>Admin → Integrations</strong>. Full webhook headers, retry rules, and payload schemas live in <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md" target="_blank" rel="noopener noreferrer"><code>docs/webhooks.md</code></a> and <a href="https://github.com/hononeko/silo-plugin-miru" target="_blank" rel="noopener noreferrer"><code>silo-plugin-miru</code></a>.</p>
+            <h2>Next steps after install</h2>
+            <p>Once your media servers are syncing cleanly, move on to post-install integrations, legacy Tautulli client migration, or Miru's native API.</p>
           </div>
 
-          <div class="card">
-            <h3 id="silo-channels-heading">Silo: Instant Sync Webhook vs. Miru Companion Plugin</h3>
-            <p>Silo integrates with Miru through two complementary push channels. Use the built-in webhook for instant media requests, the optional <a href="https://github.com/hononeko/silo-plugin-miru" target="_blank" rel="noopener noreferrer">Miru Companion Plugin</a> (<code>hononeko.miru</code>) for two-way reported issues and LAN/Docker/Kubernetes push, or both together.</p>
-            <div class="api-table-wrap guide-table-wrap" tabindex="0" role="region" aria-labelledby="silo-channels-heading">
-              <table class="api-table guide-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Capability</th>
-                    <th scope="col">Instant Sync Webhook (<code>silo_v1</code>)</th>
-                    <th scope="col">Miru Companion Plugin (<code>hononeko.miru</code>)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Instant media requests</th>
-                    <td data-label="Instant Sync Webhook (silo_v1)"><strong>Yes</strong> — triggers immediate request sync</td>
-                    <td data-label="Miru Companion Plugin (hononeko.miru)">Handled by Instant Sync Webhook</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Instant reported issues</th>
-                    <td data-label="Instant Sync Webhook (silo_v1)">Scheduled poll only</td>
-                    <td data-label="Miru Companion Plugin (hononeko.miru)"><strong>Yes</strong> — real-time issue mirror</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Resolve / Dismiss / Reopen &amp; replies</th>
-                    <td data-label="Instant Sync Webhook (silo_v1)">View-only in Miru</td>
-                    <td data-label="Miru Companion Plugin (hononeko.miru)"><strong>Yes</strong> — bidirectional sync &amp; internal notes</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Private / LAN / Docker / K8s <code>http://</code></th>
-                    <td data-label="Instant Sync Webhook (silo_v1)">No — Silo requires <code>https://</code></td>
-                    <td data-label="Miru Companion Plugin (hononeko.miru)"><strong>Yes</strong> — <code>http://</code> or <code>https://</code></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Authentication format</th>
-                    <td data-label="Instant Sync Webhook (silo_v1)"><code>hmac_sha256</code> (<code>silo_v1</code>, <code>X-Silo-Signature</code>)</td>
-                    <td data-label="Miru Companion Plugin (hononeko.miru)"><code>hmac_sha256</code> (<code>miru_v1</code>) or <code>bearer_token</code></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="guide-note"><strong>Separate endpoints required:</strong> <code>silo_v1</code> (Silo Server Notification Channels) and <code>miru_v1</code> (Miru Companion Plugin) use different HMAC signing formats. Never point <code>silo-plugin-miru</code> at a <code>silo_v1</code> endpoint.</p>
-          </div>
+          <div class="grid grid-2">
+            <article class="card">
+              <h3>Post-install Integrations &amp; Webhooks</h3>
+              <p>Set up Silo's Instant Sync Webhook, install and pair the optional <strong>Miru Companion Plugin</strong> (<code>silo-plugin-miru</code>) for bidirectional reported issues, connect Seerr, and configure signed outbound webhooks.</p>
+              <p><a href="/miru/integrations/">Open the Integrations guide →</a></p>
+            </article>
 
-          <div class="guide-sub" id="silo-webhook" tabindex="-1">
-            <div class="install-subsection-head">
-              <h3>Silo Instant Sync Webhook</h3>
-              <p>Triggers immediate media request syncs (plus optional catalog nudges) via Silo's built-in Server Notification Channels. Available during <strong>Add Server</strong> or anytime under <strong>Admin → Integrations → Silo → Instant Sync Webhook</strong>.</p>
-            </div>
-
-            <div class="grid grid-2">
-              <article class="card">
-                <h3>One-click auto-configuration</h3>
-                <p>Requires an unscoped Silo admin API key and <code>MIRU_ENCRYPTION_KEY</code> (32+ characters) in Miru:</p>
-                <ol class="auth-steps">
-                  <li><strong>Allow private IPs (if needed)</strong> <span>If Miru resolves to a private/LAN IP, open Silo <strong>Settings → Notifications</strong> (<code>/admin/settings/notifications</code>) → <strong>Personal webhooks → Advanced</strong> and enable <strong>Allow webhooks to private addresses</strong></span></li>
-                  <li><strong>Confirm HTTPS Base URL</strong> <span>Enter the <code>https://</code> URL where Silo can reach Miru (Silo rejects plain <code>http://</code> here)</span></li>
-                  <li><strong>Auto-configure in Silo</strong> <span>Miru registers a signed <code>generic</code> Server Notification Channel, saves the signing secret encrypted at rest, and runs a live test ping</span></li>
-                </ol>
-              </article>
-
-              <article class="card">
-                <h3>Lifecycle, options &amp; scoped keys</h3>
-                <p>Once paired, manage everything from the same card in <strong>Admin → Integrations → Silo</strong>: send live tests, change the Base URL or topics in place, atomically rotate the signing secret on both Silo and Miru, or remove the channel cleanly.</p>
-                <p><strong>Catalog sync toggle:</strong> Optional under <strong>Advanced options</strong> and off by default, since Silo already pushes live library events over WebSocket.</p>
-                <p><strong>Scoped <code>admin:monitor:read</code> keys:</strong> Set up manually under <strong>Admin → Webhooks → Inbound</strong> with the <code>Silo</code> classifier and <code>HMAC-SHA256</code> using <code>Silo (X-Silo-Signature)</code> (<code>silo_v1</code>).</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="guide-sub" id="silo-plugin" tabindex="-1">
-            <div class="install-subsection-head">
-              <h3>Silo Miru Companion Plugin (<code>silo-plugin-miru</code>)</h3>
-              <p>The optional <a href="https://github.com/hononeko/silo-plugin-miru" target="_blank" rel="noopener noreferrer">Miru Companion Plugin</a> (<code>hononeko.miru</code>, supporting <code>linux/amd64</code>, <code>linux/arm64</code>, and <code>darwin/arm64</code>) adds instant reported issues, bidirectional <strong>Resolve / Dismiss / Reopen</strong>, admin replies &amp; internal notes, and real-time catalog and session wakeups over internal <code>http://</code> or <code>https://</code>.</p>
-            </div>
-
-            <div class="grid grid-2">
-              <article class="card">
-                <h3>Step 1 · Install in Silo</h3>
-                <p>Add the custom catalog repository so Silo verifies SHA-256 checksums, pulls matching multi-arch binaries, and surfaces updates automatically:</p>
-                <div class="code-bar">
-                  <span>Silo Plugin Repository URL</span>
-                  <button class="copy copy-sm" type="button" data-copy="#silo-catalog-url">Copy</button>
-                </div>
-                <pre class="term term-sm term-wrap" id="silo-catalog-url" tabindex="0">https://raw.githubusercontent.com/hononeko/silo-plugin-miru/catalog/manifest.json</pre>
-                <ol class="auth-steps">
-                  <li><strong>Add repository</strong> <span>In Silo, open <strong>Settings → Plugins → Repositories</strong> (<code>/admin/settings/plugins</code>), click <strong>Add repository</strong>, and paste the URL above</span></li>
-                  <li><strong>Install &amp; enable</strong> <span>Open the <strong>Catalog</strong> tab, install <strong>Miru Companion</strong> (<code>hononeko.miru</code>), and confirm it is <strong>Enabled</strong></span></li>
-                </ol>
-                <p class="guide-note">Air-gapped host? Upload the verified <code>plugin-&lt;os&gt;-&lt;arch&gt;</code> binary from <a href="https://github.com/hononeko/silo-plugin-miru/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
-              </article>
-
-              <article class="card">
-                <h3>Step 2 · Pair from Miru (one-click)</h3>
-                <p>Recommended whenever Miru connects to Silo with an unscoped admin API key (no Miru admin API key is ever handed to Silo):</p>
-                <ol class="auth-steps">
-                  <li><strong>Check plugin status</strong> <span>Open <strong>Admin → Integrations → Silo → Miru Companion Plugin</strong> and click <strong>Recheck</strong> if Miru still shows the install prompt</span></li>
-                  <li><strong>Confirm Miru Base URL</strong> <span>Both internal <code>http://</code> (LAN, Docker, or Kubernetes DNS such as <code>http://miru:8080</code>) and <code>https://</code> URLs work</span></li>
-                  <li><strong>Pair companion plugin</strong> <span>Miru creates a scoped <code>miru_v1</code> (or <code>bearer_token</code>) endpoint, sets <strong>Send issues to → Miru</strong> in Silo, configures Event Push, and verifies connectivity</span></li>
-                </ol>
-              </article>
-            </div>
-
-            <div class="guide-callout" role="note">
-              <strong>Pre-existing issues stay view-only:</strong> Silo attaches an issue to the active issue tracker only when the issue is created. Issues reported while Silo's <strong>Send issues to</strong> was set to <code>Silo only</code> remain read-only in Miru; every new issue reported after pairing becomes interactive immediately.
-            </div>
-
-            <div class="faq-list import-list guide-manual-list">
-              <details class="faq-item" id="silo-plugin-manual">
-                <summary class="faq-q"><span>Manual pairing for scoped keys (<code>admin:monitor:read</code>) or custom setups</span></summary>
-                <div class="faq-a">
-                  <p>If Miru uses a scoped Silo API key (or you prefer configuring Silo by hand), create the inbound endpoint in Miru and map its credentials into Silo's issue tracker and Event Push forms.</p>
-
-                  <h3>1. Create a <code>miru_v1</code> inbound endpoint in Miru</h3>
-                  <p>Click <strong>Manual setup</strong> in <strong>Admin → Integrations → Silo → Miru Companion Plugin</strong> (this pre-selects the <code>Silo</code> classifier, <code>HMAC-SHA256</code> with <code>Miru (X-Miru-Signature-256)</code> (<code>miru_v1</code>), and <code>Reported Issues</code>, <code>Library Catalog</code>, and <code>Live Sessions</code> topics). If <code>MIRU_ENCRYPTION_KEY</code> is not set, choose <strong>Bearer Token</strong> instead — never choose <code>Silo (X-Silo-Signature)</code> (<code>silo_v1</code>). After saving, copy the <strong>Miru Inbound Endpoint ID</strong> (UUID) and <strong>Webhook Secret</strong> from the one-time banner.</p>
-
-                  <h3>2. Add Miru as Silo's active issue tracker</h3>
-                  <p>In Silo, open <strong>Settings → Issues</strong> (<code>/admin/settings/issues</code>), turn on <strong>Allow issues</strong>, click <strong>+ Add tracker → Miru</strong>, and fill in:</p>
-                  <div class="api-table-wrap guide-table-wrap" tabindex="0" role="region" aria-label="Silo Add issue tracker field mapping">
-                    <table class="api-table guide-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">Silo field</th>
-                          <th scope="col">Value to enter</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <th scope="row">URL</th>
-                          <td data-label="Value to enter">Miru Base URL reachable from Silo (e.g. <code>http://miru:8080</code> or <code>https://miru.example.com</code>)</td>
-                        </tr>
-                        <tr>
-                          <th scope="row">API key</th>
-                          <td data-label="Value to enter">Miru's <strong>Webhook Secret</strong> from step 1 <em>(not a Miru admin API key)</em></td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Miru Inbound Endpoint ID</th>
-                          <td data-label="Value to enter">Endpoint UUID copied from Miru's one-time secret banner</td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Authentication mode</th>
-                          <td data-label="Value to enter">Match Miru: <code>HMAC-SHA256 — miru_v1 (recommended)</code> or <code>Bearer token</code></td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Comments &amp; replies</th>
-                          <td data-label="Value to enter">Enable <strong>Share comments with the tracker</strong> and <strong>Show the tracker's messages to reporters</strong></td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Allow private/LAN Miru URLs</th>
-                          <td data-label="Value to enter">Keep enabled for loopback, RFC 1918 LAN, Docker, or Kubernetes service DNS</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p>Click <strong>Save</strong> (Silo runs a live check against <code>/api/v1/webhooks/inbound/{endpointId}/issue-tracker/test</code>), then under <strong>General → Send issues to</strong> switch from <code>Silo only</code> to your <strong>Miru</strong> tracker.</p>
-
-                  <h3>3. Enable Real-Time Event Push (optional)</h3>
-                  <p>Open Silo <strong>Settings → Plugins → Miru Companion → Settings</strong>, enable <strong>Event push</strong>, enter the same Miru Base URL, Endpoint ID, Webhook Secret, and Authentication mode, choose library/scan and playback session categories, and save.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-
-          <div class="guide-sub" id="seerr-integration" tabindex="-1">
-            <div class="install-subsection-head">
-              <h3>Seerr (Overseerr / Jellyseerr)</h3>
-              <p>Connect Seerr, Overseerr, or Jellyseerr to sync standalone media requests and reported issues, unlock <strong>Zombie Requests</strong> cleanup and <strong>Request-to-Play Funnel</strong> analytics, and add browser deep-links in media details and <code>/profile</code>.</p>
-            </div>
-
-            <div class="grid grid-2">
-              <article class="card">
-                <h3>Step 1 · Connect the Seerr API</h3>
-                <p>Enable the opt-in integration with <code>ENABLE_SEERR_INTEGRATION=true</code> and <code>MIRU_ENCRYPTION_KEY</code> (32+ chars), or preconfigure via <code>SEERR_URL</code> and <code>SEERR_API_KEY</code>:</p>
-                <ol class="auth-steps">
-                  <li><strong>Admin → Integrations → Seerr</strong> <span>Enter your internal <strong>Base URL</strong> (for example <code>http://seerr:5055</code> — omit <code>/api/v1</code>)</span></li>
-                  <li><strong>Paste Seerr API Key</strong> <span>Copy from Seerr under <strong>Settings → General → API Key</strong>, click <strong>Test Connection</strong>, and save</span></li>
-                  <li><strong>Optional deep-links</strong> <span>Set a browser-reachable <strong>External URL</strong> for “Open in Seerr” links (keeping internal Base URLs private)</span></li>
-                </ol>
-              </article>
-
-              <article class="card">
-                <h3>Step 2 · Instant sync via Inbound Webhooks</h3>
-                <p>Trigger immediate request and issue syncs whenever Seerr fires a notification instead of waiting for scheduled polls:</p>
-                <ol class="auth-steps">
-                  <li><strong>Create an inbound endpoint</strong> <span>Click <strong>Open Inbound Webhooks</strong> on the Seerr card (or open <strong>Admin → Webhooks → Inbound</strong>) with <code>Generic</code> classifier, <code>Bearer Token</code> auth, and <strong>Media Requests</strong> / <strong>Reported Issues</strong> topics</span></li>
-                  <li><strong>Copy URL &amp; Bearer header</strong> <span>Copy the <strong>Receiver URL</strong> and click <strong>Copy Bearer header</strong> (<code>Bearer &lt;secret&gt;</code>)</span></li>
-                  <li><strong>Configure Seerr</strong> <span>In Seerr <strong>Settings → Notifications → Webhook</strong>, paste the URL into <strong>Webhook URL</strong>, paste <code>Bearer &lt;secret&gt;</code> into <strong>Authorization Header</strong>, select request/issue notification types, and save</span></li>
-                </ol>
-              </article>
-            </div>
-
-            <p class="guide-note">Want Seerr's watch-history lookups and “Open in Tautulli” links backed by Miru too? Follow the <a href="/miru/migrate/#integrations">Seerr <code>/api/v2</code> snippet in the Migration Guide</a>. Looking to send alerts <em>out</em> of Miru? See <a href="https://github.com/hononeko/miru/blob/main/docs/webhooks.md" target="_blank" rel="noopener noreferrer">30+ signed outbound webhook events</a>.</p>
+            <article class="card">
+              <h3>Tautulli Compatibility &amp; REST API</h3>
+              <p>Repoint Kometa, Seerr, Maintainerr, Homepage, Homarr, and Home Assistant to <code>/tautulli/&lt;slug&gt;/api/v2</code>, or build native automations against Miru's OpenAPI 3.1 REST and SSE endpoints.</p>
+              <p><a href="/miru/migrate/">Migration guide →</a> · <a href="/miru/api/">REST &amp; SSE API →</a></p>
+            </article>
           </div>
         </section>
       </div>
@@ -845,6 +664,7 @@ MEDIA_SERVER_JF_TOKEN: ${JELLYFIN_API_KEY}</pre>
       <nav aria-label="Footer">
         <a href="/miru/">miru</a>
         <a href="https://demo.miru.hononeko.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        <a href="/miru/integrations/">Integrations</a>
         <a href="/miru/migrate/">Migration Guide</a>
         <a href="/miru/api/">API Docs</a>
         <a href="/sshx/">sshx</a>

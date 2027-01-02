@@ -1,5 +1,16 @@
 // Copy buttons: <button class="copy" data-copy="#id"> copies the text of the element it points to.
 let liveRegion;
+let suppressDrawerScroll = false;
+
+function openDrawerWithoutFollow(details) {
+  if (!(details instanceof HTMLDetailsElement) || details.open) return;
+  suppressDrawerScroll = true;
+  details.open = true;
+  setTimeout(() => {
+    suppressDrawerScroll = false;
+  }, 0);
+}
+
 function announce(message) {
   if (!liveRegion) {
     liveRegion = document.createElement("span");
@@ -13,6 +24,8 @@ function announce(message) {
     liveRegion.textContent = message;
   });
 }
+
+const isApplePlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
 for (const button of document.querySelectorAll("button.copy[data-copy], button.copy[data-copy-text]")) {
   const label = button.textContent;
@@ -29,13 +42,29 @@ for (const button of document.querySelectorAll("button.copy[data-copy], button.c
       button.dataset.copied = "";
       announce(button.dataset.copyText ? "Agent setup prompt copied to clipboard" : "Command copied to clipboard");
     } catch {
+      const shortcut = isApplePlatform ? "⌘C" : "Ctrl+C";
+      const spokenShortcut = isApplePlatform ? "Command C" : "Control C";
+      button.textContent = `Press ${shortcut}`;
       if (source) {
-        button.textContent = "Press Ctrl+C";
         getSelection()?.selectAllChildren(source);
-        announce("Command selected. Press Control C to copy");
+        announce(`Command selected. Press ${spokenShortcut} to copy`);
       } else {
-        window.prompt("Copy this prompt:", text);
-        announce("Copy the prompt from the dialog");
+        const host = button.parentElement;
+        let field = host?.querySelector("input.copy-fallback");
+        if (!field && host) {
+          field = document.createElement("input");
+          field.type = "text";
+          field.readOnly = true;
+          field.className = "copy-fallback";
+          field.setAttribute("aria-label", "Copyable setup prompt");
+          host.append(field);
+        }
+        if (field) {
+          field.value = text;
+          field.focus();
+          field.select();
+          announce(`Prompt selected. Press ${spokenShortcut} to copy`);
+        }
       }
     }
     timer = setTimeout(() => {
@@ -45,14 +74,27 @@ for (const button of document.querySelectorAll("button.copy[data-copy], button.c
   });
 }
 
-// Sticky documentation index rail: mobile auto-collapse, drawer opening, and scrollspy
-// (native CSS scroll-target-group when supported, with IntersectionObserver fallback).
+// Sticky documentation index rail: responsive drawer state, keyboard focus, active chapter label, and scrollspy
+// (native CSS scroll-target-group when supported, with geometry-based scroll fallback for Firefox/Safari).
 const docsRail = document.querySelector(".api-rail");
 if (docsRail) {
   const narrowQuery = window.matchMedia("(max-width: 1020px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobileRail = docsRail.querySelector(".api-rail-mobile");
-  if (mobileRail && narrowQuery.matches) {
-    mobileRail.open = false;
+  const mobileToggle = docsRail.querySelector(".api-rail-toggle");
+  let currentLabelEl = mobileToggle?.querySelector("[data-rail-current]") || null;
+  if (mobileToggle && !currentLabelEl) {
+    currentLabelEl = document.createElement("span");
+    currentLabelEl.className = "api-rail-current";
+    currentLabelEl.dataset.railCurrent = "";
+    mobileToggle.append(currentLabelEl);
+  }
+
+  if (mobileRail) {
+    mobileRail.open = !narrowQuery.matches;
+    narrowQuery.addEventListener("change", (event) => {
+      mobileRail.open = !event.matches;
+    });
   }
 
   const railLinks = new Map(
@@ -70,36 +112,65 @@ if (docsRail) {
       if (updateClass) link.classList.toggle("is-active", active);
       if (active) {
         link.setAttribute("aria-current", "location");
+        if (currentLabelEl) {
+          currentLabelEl.textContent = (link.querySelector("span")?.textContent || link.textContent || "").trim();
+        }
       } else {
         link.removeAttribute("aria-current");
       }
     }
   };
 
-  const syncAriaCurrent = () => {
-    const current = docsRail.querySelector(".api-rail-nav a[data-rail-sec]:target-current");
-    const activeId = current?.dataset.railSec || orderedIds[0];
-    if (activeId) setActiveRail(activeId, false);
+  const targets = orderedIds
+    .map((id) => ({ id, el: document.getElementById(id) }))
+    .filter((entry) => entry.el !== null);
+
+  const resolveActiveByGeometry = () => {
+    if (targets.length === 0) return orderedIds[0];
+    const doc = document.documentElement;
+    const atBottom =
+      window.innerHeight + window.scrollY >= (doc.scrollHeight || 0) - 4 &&
+      window.scrollY > 0;
+    if (atBottom) return targets[targets.length - 1].id;
+    const activationLine = narrowQuery.matches ? 104 : 120;
+    let activeId = targets[0].id;
+    for (const { id, el } of targets) {
+      if (el.getBoundingClientRect().top <= activationLine) {
+        activeId = id;
+      }
+    }
+    return activeId;
   };
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const syncAriaCurrent = () => {
+    const mobileClosed = Boolean(mobileRail && narrowQuery.matches && !mobileRail.open);
+    if (!mobileClosed) {
+      for (const link of railLinks.values()) link.classList.remove("is-active");
+    }
+    const current = mobileClosed
+      ? null
+      : docsRail.querySelector(".api-rail-nav a[data-rail-sec]:target-current");
+    const activeId = current?.dataset.railSec || resolveActiveByGeometry();
+    if (activeId) setActiveRail(activeId, mobileClosed);
+  };
+
   for (const link of docsRail.querySelectorAll(".api-rail-nav a")) {
     link.addEventListener("click", (event) => {
       const href = link.getAttribute("href") || "";
       if (href.startsWith("#")) {
         const targetId = href.slice(1);
         const target = document.getElementById(targetId);
-        if (target instanceof HTMLDetailsElement) target.open = true;
-        if (mobileRail && narrowQuery.matches && target) {
+        const isDetails = target instanceof HTMLDetailsElement;
+        if (isDetails) openDrawerWithoutFollow(target);
+        if (target && (isDetails || (mobileRail && narrowQuery.matches))) {
           event.preventDefault();
-          mobileRail.open = false;
+          if (mobileRail && narrowQuery.matches) mobileRail.open = false;
           if (window.location.hash !== href) {
             history.pushState(null, "", href);
           }
           target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
-          if (target.hasAttribute("tabindex")) {
-            target.focus({ preventScroll: true });
-          }
+          const focusTarget = isDetails ? target.querySelector("summary") : target.hasAttribute("tabindex") ? target : null;
+          focusTarget?.focus({ preventScroll: true });
         }
         if (supportsScrollTargetGroup) {
           requestAnimationFrame(() => requestAnimationFrame(syncAriaCurrent));
@@ -129,31 +200,28 @@ if (docsRail) {
     window.addEventListener("scroll", scheduleSync, { passive: true });
     document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
     window.addEventListener("hashchange", scheduleSync);
+    mobileRail?.addEventListener("toggle", scheduleSync);
   } else if (railLinks.size > 0) {
+    let fallbackRaf = 0;
+    const scheduleFallback = () => {
+      if (fallbackRaf) return;
+      fallbackRaf = requestAnimationFrame(() => {
+        fallbackRaf = 0;
+        const activeId = resolveActiveByGeometry();
+        if (activeId) setActiveRail(activeId, true);
+      });
+    };
+
     const initialHash = window.location.hash.slice(1);
-    const initialId = initialHash && railLinks.has(initialHash) ? initialHash : orderedIds[0];
-    if (initialId) setActiveRail(initialId, true);
-    if ("IntersectionObserver" in window) {
-      const visibleIds = new Set();
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              visibleIds.add(entry.target.id);
-            } else {
-              visibleIds.delete(entry.target.id);
-            }
-          }
-          const topVisible = orderedIds.find((id) => visibleIds.has(id));
-          if (topVisible) setActiveRail(topVisible, true);
-        },
-        { rootMargin: "-8% 0px -55% 0px", threshold: 0 },
-      );
-      for (const id of orderedIds) {
-        const target = document.getElementById(id);
-        if (target) observer.observe(target);
-      }
+    if (initialHash && railLinks.has(initialHash)) {
+      setActiveRail(initialHash, true);
+    } else if (orderedIds[0]) {
+      setActiveRail(orderedIds[0], true);
     }
+    window.addEventListener("load", scheduleFallback, { once: true });
+    window.addEventListener("scroll", scheduleFallback, { passive: true });
+    window.addEventListener("resize", scheduleFallback, { passive: true });
+    window.addEventListener("hashchange", scheduleFallback);
   }
 }
 
@@ -846,18 +914,25 @@ if (showcase) {
 }
 
 // Open a collapsible <details> section automatically when linked directly via URL hash.
-const openHashedDetails = () => {
+const hashReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const openHashedDetails = (shouldScroll = false) => {
   const id = window.location.hash.slice(1);
   if (!id) return;
   const target = document.getElementById(id);
-  if (target instanceof HTMLDetailsElement) target.open = true;
+  if (target instanceof HTMLDetailsElement) {
+    openDrawerWithoutFollow(target);
+    if (shouldScroll) {
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: hashReducedMotion.matches ? "instant" : "smooth" });
+      });
+    }
+  }
 };
-openHashedDetails();
-window.addEventListener("hashchange", openHashedDetails);
+openHashedDetails(false);
+window.addEventListener("hashchange", () => openHashedDetails(true));
 
 // Smoothly scroll the viewport along with expanding FAQ, import, and feature collapsibles without pushing the header off-screen.
 const disclosureDrawers = [...document.querySelectorAll(".faq-item, .feat-card")];
-let suppressDrawerScroll = false;
 
 const featuresToggle = document.querySelector("[data-features-toggle]");
 if (featuresToggle) {
@@ -905,9 +980,11 @@ if (disclosureDrawers.length > 0) {
     typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("interpolate-size", "allow-keywords");
 
   const nudgeIntoView = (details, behavior = "instant") => {
+    const topMargin =
+      window.matchMedia("(max-width: 1020px)").matches && document.querySelector(".api-rail") ? 76 : TOP_MARGIN;
     const rect = details.getBoundingClientRect();
     const overflowBottom = rect.bottom + BOTTOM_MARGIN - window.innerHeight;
-    const maxScrollDown = Math.max(0, rect.top - TOP_MARGIN);
+    const maxScrollDown = Math.max(0, rect.top - topMargin);
     const delta = Math.min(overflowBottom, maxScrollDown);
     if (delta > 0.5) {
       window.scrollBy({ top: delta, behavior });

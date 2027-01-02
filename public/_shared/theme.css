@@ -38,6 +38,10 @@
   --border: #d6dcd6;
   --accent: var(--tabby);
   --accent-text: var(--tabby-deep);
+  --focus-ring: var(--tabby-deep);
+  --callout-warn-bg: color-mix(in srgb, var(--tabby) 7%, var(--surface));
+  --callout-warn-border: color-mix(in srgb, var(--tabby-deep) 36%, var(--border));
+  --callout-badge-bg: color-mix(in srgb, var(--tabby) 16%, var(--surface));
   --on-accent: #16302a;
   --hero-text: #16302a;
   --hero-lede: #16302a;
@@ -152,6 +156,10 @@
     --border: #1e3026;
     --accent: #f08a3c;
     --accent-text: #f4a259;
+    --focus-ring: var(--accent);
+    --callout-warn-bg: color-mix(in srgb, var(--accent) 10%, var(--surface));
+    --callout-warn-border: color-mix(in srgb, var(--accent) 42%, var(--border));
+    --callout-badge-bg: color-mix(in srgb, var(--accent) 18%, var(--surface));
     --on-accent: #1a0e05;
     --hero-text: #e7ebe4;
     --hero-lede: #d6dcd6;
@@ -242,6 +250,10 @@
   --border: #1e3026;
   --accent: #f08a3c;
   --accent-text: #f4a259;
+  --focus-ring: var(--accent);
+  --callout-warn-bg: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  --callout-warn-border: color-mix(in srgb, var(--accent) 42%, var(--border));
+  --callout-badge-bg: color-mix(in srgb, var(--accent) 18%, var(--surface));
   --on-accent: #1a0e05;
   --hero-text: #e7ebe4;
   --hero-lede: #d6dcd6;
@@ -373,7 +385,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -442,6 +454,33 @@ pre {
   border-radius: 6px;
   padding: 0.1em 0.35em;
   overflow-wrap: anywhere;
+}
+
+a:has(> code) {
+  text-decoration: none;
+}
+
+a > code {
+  border-bottom: 1.5px solid currentColor;
+  border-bottom-left-radius: 2px;
+  border-bottom-right-radius: 2px;
+}
+
+a:hover > code {
+  border-bottom-width: 2px;
+}
+
+.copy-fallback {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
 }
 
 .wrap {
@@ -1211,20 +1250,33 @@ main section {
   margin: 16px 0 0;
   font-size: 0.92rem;
   color: var(--muted);
-  max-width: 70ch;
+  max-width: 64ch;
 }
 
-.card h3 {
+.guide-note strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.card :is(h3, h4) {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
 }
 
-.card h3::before {
+.card :is(h3, h4)::before {
   content: "";
   flex: none;
   width: 10px;
   height: 10px;
+  margin-top: 0.35em;
   border-radius: 3px;
   background: var(--accent);
   transform: rotate(45deg);
@@ -2854,7 +2906,7 @@ pre.term .p {
   cursor: pointer;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.95rem;
@@ -2863,6 +2915,18 @@ pre.term .p {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
+}
+
+.api-rail-current {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 56%;
 }
 
 .api-rail-toggle::after {
@@ -2950,7 +3014,7 @@ pre.term .p {
 }
 
 .api-rail-nav a[data-rail-sec]:is(:target-current, .is-active)::before {
-  background: var(--accent);
+  background: var(--focus-ring);
   transform: scale(1.15);
 }
 
@@ -2966,9 +3030,8 @@ pre.term .p {
 .rail-ext {
   margin-left: auto;
   flex: none;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: var(--muted);
-  opacity: 0.78;
 }
 
 .api-main {
@@ -3039,6 +3102,11 @@ pre.term .p {
 .auth-steps span {
   color: var(--muted);
   font-size: 0.86rem;
+}
+
+.auth-steps span strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .api-note {
@@ -3711,24 +3779,49 @@ pre.term-sm {
     grid-template-columns: minmax(0, 1fr);
   }
   .api-rail {
-    position: static;
+    position: sticky;
+    top: 8px;
+    z-index: 20;
     max-height: none;
+    overflow: visible;
     border-right: none;
     padding-right: 0;
   }
   .api-rail-toggle {
     display: flex;
+    box-shadow: var(--shadow);
   }
   .api-rail-nav {
-    margin-top: 10px;
-    padding: 14px;
+    margin-top: 8px;
+    padding: 12px;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .api-main section,
+  .install-subsection,
+  .guide-sub,
+  .guide-main .faq-item[id] {
+    scroll-margin-top: 76px;
   }
   .api-guide-band,
   .ep-body {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1020px), (pointer: coarse) {
+  .api-rail-nav a {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  .copy-sm {
+    min-height: 40px;
+    min-width: 44px;
+    padding: 8px 12px;
   }
 }
 
@@ -3752,6 +3845,9 @@ pre.term-sm {
   }
   .api-page {
     padding-top: 14px;
+  }
+  .guide-page {
+    padding-bottom: 92px;
   }
   .api-shell {
     gap: 16px;
@@ -3896,6 +3992,16 @@ pre.term-sm {
 .faq-q:hover,
 .faq-item[open] > .faq-q {
   background: var(--surface-2);
+}
+
+.faq-q code {
+  padding: 0.05em 0.3em;
+}
+
+.faq-q:hover code,
+.faq-item[open] > .faq-q code {
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .faq-a {
@@ -4044,8 +4150,8 @@ pre.term-sm {
 }
 
 .seg-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
 }
 
 .seg-btn:active {
@@ -4097,7 +4203,7 @@ pre.term-sm {
 }
 
 .install-subsection-head {
-  max-width: 72ch;
+  max-width: 64ch;
   margin-bottom: 18px;
 }
 
@@ -4120,8 +4226,9 @@ pre.term-sm {
   margin-bottom: 24px;
 }
 
-.guide-main .section-head p {
-  max-width: 72ch;
+.guide-main .section-head p,
+.guide-main .card > p {
+  max-width: 64ch;
 }
 
 .guide-main .grid-2 {
@@ -4138,7 +4245,7 @@ pre.term-sm {
 
 .guide-main [tabindex="-1"]:focus-visible > .section-head h2,
 .guide-main [tabindex="-1"]:focus-visible > .install-subsection-head h3 {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
   border-radius: 6px;
   width: fit-content;
@@ -4165,15 +4272,73 @@ pre.term-sm {
   font-size: 0.92rem;
   line-height: 1.55;
   color: var(--muted);
-  max-width: 72ch;
+  max-width: 100%;
+}
+
+.guide-callout-warn {
+  background: var(--callout-warn-bg);
+  border-color: var(--callout-warn-border);
+}
+
+.guide-callout p {
+  margin: 0;
+  max-width: 64ch;
+}
+
+.guide-callout p + p {
+  margin-top: 8px;
 }
 
 .guide-callout strong {
   color: var(--text);
 }
 
+.callout-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--callout-badge-bg);
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  vertical-align: 1px;
+}
+
+.guide-spec-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-spec-list li {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.guide-spec-list li strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
 .guide-manual-list {
   margin-top: 18px;
+}
+
+.faq-a .guide-table-wrap {
+  margin: 14px 0 16px;
 }
 
 .guide-table-wrap {
@@ -4232,26 +4397,47 @@ pre.term-sm {
   }
 
   .guide-table th[scope="row"] {
-    padding: 0 0 8px;
+    padding: 0 0 6px;
     border-bottom: none;
     font-size: 0.92rem;
   }
 
   .guide-table td {
-    padding: 6px 0;
+    padding: 5px 0;
     border-bottom: none;
   }
 
-  .guide-table td::before {
+  .guide-table td[data-label]::before {
     content: attr(data-label);
     display: block;
     font-family: var(--font-display);
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.01em;
     color: var(--muted);
     margin-bottom: 2px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .api-main section,
+  .install-subsection,
+  .guide-sub,
+  .guide-main .faq-item[id] {
+    scroll-margin-top: 76px;
+  }
+}
+
+@media (max-width: 1020px), (pointer: coarse) {
+  .seg-btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .install-controls .seg-track {
+    flex-wrap: wrap;
+    overflow-x: visible;
   }
 }
 
@@ -4259,22 +4445,29 @@ pre.term-sm {
   max-width: 100%;
 }
 
-.import-list .faq-a p {
-  max-width: 72ch;
+.import-list .faq-a p,
+.import-list .feature-list li {
+  max-width: 64ch;
 }
 
-.import-list .faq-a h3 {
+.import-list .faq-a :is(h3, h4) {
+  font-family: var(--font-display);
   font-size: 1rem;
+  font-weight: 700;
   margin: 18px 0 6px;
   color: var(--text);
 }
 
-.import-list .faq-a h3:first-child {
+.import-list .faq-a :is(h3, h4):first-child {
   margin-top: 0;
 }
 
 .import-list .faq-a .code-bar {
   margin-top: 14px;
+}
+
+.guide-noscript {
+  margin: 12px 0 18px;
 }
 
 /* Interactive Miru Hero-First Showcase: standalone elevated screenshot + floating secondary dock + borderless rail */
