@@ -198,6 +198,7 @@ describe("site layout", () => {
       ...[...SITES, "hub"].map((s) => `public/${s}/index.html`),
       "public/miru/api/index.html",
       "public/miru/guide/index.html",
+      "public/miru/integrations/index.html",
       "public/miru/migrate/index.html",
       "public/_shared/404.html",
     ];
@@ -229,6 +230,7 @@ describe("site layout", () => {
         ...[...SITES, "hub"].map((s) => `public/${s}/index.html`),
         "public/miru/api/index.html",
         "public/miru/guide/index.html",
+        "public/miru/integrations/index.html",
         "public/miru/migrate/index.html",
         "public/_shared/404.html",
       ]) {
@@ -289,6 +291,7 @@ describe("discovery", () => {
       "https://hononeko.app/",
       ...[...SITES].map((s) => `https://hononeko.app/${s}/`),
       "https://hononeko.app/miru/guide/",
+      "https://hononeko.app/miru/integrations/",
       "https://hononeko.app/miru/migrate/",
       "https://hononeko.app/miru/api/",
     ];
@@ -432,8 +435,25 @@ describe("discovery", () => {
     expect(html).toContain('class="bench-caveats"');
   });
 
-  test("hononeko.app/miru/guide/ includes AI agent prompt, all 6 install panels, and collapsible importers", () => {
+  test("hononeko.app/miru/guide/ includes sticky index sidebar, AI agent prompt, all 6 install panels, collapsible importers, and post-install handoff", () => {
     const html = readFileSync("public/miru/guide/index.html", "utf8");
+    expect(html).toContain('class="api-rail guide-rail"');
+    expect(html).toContain('class="api-rail-mobile"');
+    const railSections = [
+      "install",
+      "connect",
+      "import",
+      "import-server",
+      "import-tautulli",
+      "import-tracearr",
+      "next-steps",
+    ];
+    for (const id of railSections) {
+      expect(html, `rail link ${id}`).toContain(`data-rail-sec="${id}"`);
+      expect(html, `target section ${id}`).toContain(`id="${id}"`);
+    }
+    expect(html).toContain("<noscript>");
+    expect(html).toContain('href="/miru/integrations/"');
     expect(html).toContain('href="/miru/prompt.md"');
     expect(html).toContain(
       'data-copy-text="Fetch and follow the setup instructions for miru from https://hononeko.app/miru/prompt.md"',
@@ -449,6 +469,31 @@ describe("discovery", () => {
     expect(html).toContain('<details class="faq-item" id="import-tautulli">');
     expect(html).toContain('<details class="faq-item" id="import-tracearr">');
     expect(html).toContain("miru import server");
+  });
+
+  test("hononeko.app/miru/integrations/ includes sticky index sidebar, Silo webhook & Companion Plugin docs, Seerr setup, and webhooks", () => {
+    const html = readFileSync("public/miru/integrations/index.html", "utf8");
+    expect(html).toContain('class="api-rail guide-rail"');
+    expect(html).toContain('class="api-rail-mobile"');
+    const railSections = [
+      "silo-overview",
+      "silo-webhook",
+      "silo-plugin",
+      "seerr-integration",
+      "webhooks",
+    ];
+    for (const id of railSections) {
+      expect(html, `rail link ${id}`).toContain(`data-rail-sec="${id}"`);
+      expect(html, `target section ${id}`).toContain(`id="${id}"`);
+    }
+    expect(html).toContain("https://raw.githubusercontent.com/hononeko/silo-plugin-miru/catalog/manifest.json");
+    expect(html).toContain("https://github.com/hononeko/silo-plugin-miru");
+    expect(html).toContain("/admin/settings/notifications");
+    expect(html).toContain("silo_v1");
+    expect(html).toContain("miru_v1");
+    expect(html).toContain('id="silo-webhook-manual"');
+    expect(html).toContain('id="silo-plugin-manual"');
+    expect(html).toContain("ENABLE_SEERR_INTEGRATION=true");
   });
 
   test("hononeko.app/miru/migrate/ documents all 16 supported Tautulli API v2 commands", () => {
@@ -528,6 +573,7 @@ describe("discovery", () => {
   test.each([
     ["public/miru/api/index.html", "https://hononeko.app/miru/api/"],
     ["public/miru/guide/index.html", "https://hononeko.app/miru/guide/"],
+    ["public/miru/integrations/index.html", "https://hononeko.app/miru/integrations/"],
     ["public/miru/migrate/index.html", "https://hononeko.app/miru/migrate/"],
   ])("%s (%s) meets layout, CSP, and discovery rules", (file, expectedUrl) => {
     const html = readFileSync(file, "utf8");
@@ -551,6 +597,7 @@ describe("discovery", () => {
       ...[...SITES, "hub"].map((s) => `public/${s}/index.html`),
       "public/miru/api/index.html",
       "public/miru/guide/index.html",
+      "public/miru/integrations/index.html",
       "public/miru/migrate/index.html",
       "public/_shared/404.html",
     ];
@@ -566,6 +613,7 @@ describe("discovery", () => {
       ...[...SITES, "hub"].map((s) => `public/${s}/index.html`),
       "public/miru/api/index.html",
       "public/miru/guide/index.html",
+      "public/miru/integrations/index.html",
       "public/miru/migrate/index.html",
       "public/_shared/404.html",
     ];
@@ -587,6 +635,7 @@ describe("discovery", () => {
     const allPages = [
       ...[...SITES, "hub"].map((s) => `public/${s}/index.html`),
       "public/miru/guide/index.html",
+      "public/miru/integrations/index.html",
       "public/miru/migrate/index.html",
       "public/miru/api/index.html",
     ];
@@ -604,6 +653,7 @@ describe("discovery", () => {
     for (const page of [
       "public/miru/index.html",
       "public/miru/guide/index.html",
+      "public/miru/integrations/index.html",
       "public/miru/migrate/index.html",
       "public/miru/api/index.html",
     ]) {

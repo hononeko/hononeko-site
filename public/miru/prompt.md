@@ -122,4 +122,6 @@ Tell the user to open `http://localhost:8080` (or their configured Ingress/HTTPR
 - Database backups (SQLite hot backups & encrypted S3): https://github.com/hononeko/miru/blob/main/docs/backups.md
 - Tautulli compatibility API: https://github.com/hononeko/miru/blob/main/docs/tautulli-api.md
 - Upgrading from 1.x to 2.0: https://github.com/hononeko/miru/blob/main/docs/upgrading/2.0.md
-- Webhooks: https://github.com/hononeko/miru/blob/main/docs/webhooks.md
+- Post-Install Integrations Guide: https://hononeko.app/miru/integrations/
+- Silo Companion Plugin (`silo-plugin-miru`): https://github.com/hononeko/silo-plugin-miru
+- Webhooks (outbound & inbound): https://github.com/hononeko/miru/blob/main/docs/webhooks.md
