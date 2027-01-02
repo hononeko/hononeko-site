@@ -432,8 +432,26 @@ describe("discovery", () => {
     expect(html).toContain('class="bench-caveats"');
   });
 
-  test("hononeko.app/miru/guide/ includes AI agent prompt, all 6 install panels, and collapsible importers", () => {
+  test("hononeko.app/miru/guide/ includes sticky index sidebar, AI agent prompt, all 6 install panels, collapsible importers, and Integrations docs", () => {
     const html = readFileSync("public/miru/guide/index.html", "utf8");
+    expect(html).toContain('class="api-rail guide-rail"');
+    expect(html).toContain('class="api-rail-mobile"');
+    const railSections = [
+      "install",
+      "connect",
+      "import",
+      "import-server",
+      "import-tautulli",
+      "import-tracearr",
+      "integrations",
+      "silo-webhook",
+      "silo-plugin",
+      "seerr-integration",
+    ];
+    for (const id of railSections) {
+      expect(html, `rail link ${id}`).toContain(`data-rail-sec="${id}"`);
+      expect(html, `target section ${id}`).toContain(`id="${id}"`);
+    }
     expect(html).toContain('href="/miru/prompt.md"');
     expect(html).toContain(
       'data-copy-text="Fetch and follow the setup instructions for miru from https://hononeko.app/miru/prompt.md"',
@@ -449,6 +467,12 @@ describe("discovery", () => {
     expect(html).toContain('<details class="faq-item" id="import-tautulli">');
     expect(html).toContain('<details class="faq-item" id="import-tracearr">');
     expect(html).toContain("miru import server");
+    expect(html).toContain("https://raw.githubusercontent.com/hononeko/silo-plugin-miru/catalog/manifest.json");
+    expect(html).toContain("https://github.com/hononeko/silo-plugin-miru");
+    expect(html).toContain("/admin/settings/notifications");
+    expect(html).toContain("silo_v1");
+    expect(html).toContain("miru_v1");
+    expect(html).toContain('id="silo-plugin-manual"');
   });
 
   test("hononeko.app/miru/migrate/ documents all 16 supported Tautulli API v2 commands", () => {

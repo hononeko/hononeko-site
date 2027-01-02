@@ -45,7 +45,119 @@ for (const button of document.querySelectorAll("button.copy[data-copy], button.c
   });
 }
 
-// API reference explorer: instant search, method & auth tier filtering, expand/collapse, and section tracking.
+// Sticky documentation index rail: mobile auto-collapse, drawer opening, and scrollspy
+// (native CSS scroll-target-group when supported, with IntersectionObserver fallback).
+const docsRail = document.querySelector(".api-rail");
+if (docsRail) {
+  const narrowQuery = window.matchMedia("(max-width: 1020px)");
+  const mobileRail = docsRail.querySelector(".api-rail-mobile");
+  if (mobileRail && narrowQuery.matches) {
+    mobileRail.open = false;
+  }
+
+  const railLinks = new Map(
+    [...docsRail.querySelectorAll("[data-rail-sec]")].map((a) => [a.dataset.railSec, a]),
+  );
+  const orderedIds = [...railLinks.keys()];
+  const supportsScrollTargetGroup =
+    typeof CSS !== "undefined" &&
+    typeof CSS.supports === "function" &&
+    CSS.supports("scroll-target-group: auto");
+
+  const setActiveRail = (id, updateClass = true) => {
+    for (const [secId, link] of railLinks) {
+      const active = secId === id;
+      if (updateClass) link.classList.toggle("is-active", active);
+      if (active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  };
+
+  const syncAriaCurrent = () => {
+    const current = docsRail.querySelector(".api-rail-nav a[data-rail-sec]:target-current");
+    const activeId = current?.dataset.railSec || orderedIds[0];
+    if (activeId) setActiveRail(activeId, false);
+  };
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  for (const link of docsRail.querySelectorAll(".api-rail-nav a")) {
+    link.addEventListener("click", (event) => {
+      const href = link.getAttribute("href") || "";
+      if (href.startsWith("#")) {
+        const targetId = href.slice(1);
+        const target = document.getElementById(targetId);
+        if (target instanceof HTMLDetailsElement) target.open = true;
+        if (mobileRail && narrowQuery.matches && target) {
+          event.preventDefault();
+          mobileRail.open = false;
+          if (window.location.hash !== href) {
+            history.pushState(null, "", href);
+          }
+          target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
+          if (target.hasAttribute("tabindex")) {
+            target.focus({ preventScroll: true });
+          }
+        }
+        if (supportsScrollTargetGroup) {
+          requestAnimationFrame(() => requestAnimationFrame(syncAriaCurrent));
+        } else if (railLinks.has(targetId)) {
+          setActiveRail(targetId, true);
+        }
+      } else if (mobileRail && narrowQuery.matches) {
+        mobileRail.open = false;
+      }
+    });
+  }
+
+  if (supportsScrollTargetGroup && railLinks.size > 0) {
+    for (const link of railLinks.values()) link.classList.remove("is-active");
+    let railRaf = 0;
+    const scheduleSync = () => {
+      if (railRaf) return;
+      railRaf = requestAnimationFrame(() => {
+        railRaf = requestAnimationFrame(() => {
+          railRaf = 0;
+          syncAriaCurrent();
+        });
+      });
+    };
+    scheduleSync();
+    window.addEventListener("load", scheduleSync, { once: true });
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
+    window.addEventListener("hashchange", scheduleSync);
+  } else if (railLinks.size > 0) {
+    const initialHash = window.location.hash.slice(1);
+    const initialId = initialHash && railLinks.has(initialHash) ? initialHash : orderedIds[0];
+    if (initialId) setActiveRail(initialId, true);
+    if ("IntersectionObserver" in window) {
+      const visibleIds = new Set();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              visibleIds.add(entry.target.id);
+            } else {
+              visibleIds.delete(entry.target.id);
+            }
+          }
+          const topVisible = orderedIds.find((id) => visibleIds.has(id));
+          if (topVisible) setActiveRail(topVisible, true);
+        },
+        { rootMargin: "-8% 0px -55% 0px", threshold: 0 },
+      );
+      for (const id of orderedIds) {
+        const target = document.getElementById(id);
+        if (target) observer.observe(target);
+      }
+    }
+  }
+}
+
+// API reference explorer: instant search, method & auth tier filtering, and expand/collapse.
 const explorer = document.querySelector("[data-api-explorer]");
 if (explorer) {
   const searchInput = document.getElementById("api-search");
@@ -61,12 +173,6 @@ if (explorer) {
 
   let activeMethod = "ALL";
   let activeAuth = "ALL";
-
-  // Collapse the mobile jump menu on narrow viewports by default so content leads immediately.
-  const mobileRail = document.querySelector(".api-rail-mobile");
-  if (mobileRail && window.matchMedia("(max-width: 1020px)").matches) {
-    mobileRail.open = false;
-  }
 
   function applyFilters() {
     const query = (searchInput?.value || "").trim().toLowerCase();
@@ -135,31 +241,6 @@ if (explorer) {
     expandBtn.setAttribute("aria-pressed", String(nextOpen));
     expandBtn.textContent = nextOpen ? "Collapse visible" : "Expand visible";
   });
-
-  // Highlight active section in the sticky left rail, starting with Authentication at scrollY = 0.
-  const railLinks = new Map(
-    [...document.querySelectorAll("[data-rail-sec]")].map((a) => [a.dataset.railSec, a]),
-  );
-  const setActiveRail = (id) => {
-    for (const a of railLinks.values()) a.classList.remove("is-active");
-    railLinks.get(id)?.classList.add("is-active");
-  };
-  if (railLinks.has("authentication")) setActiveRail("authentication");
-  if ("IntersectionObserver" in window && railLinks.size > 0) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          setActiveRail(entry.target.id);
-        }
-      },
-      { rootMargin: "-8% 0px -65% 0px", threshold: 0 },
-    );
-    for (const id of railLinks.keys()) {
-      const target = document.getElementById(id);
-      if (target) observer.observe(target);
-    }
-  }
 }
 
 // Progressive animated screenshots: start with the lightweight static WebP for fast LCP,
